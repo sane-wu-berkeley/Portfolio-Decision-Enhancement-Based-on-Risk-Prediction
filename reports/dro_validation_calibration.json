@@ -1,0 +1,108 @@
+{
+  "scope": "Rolling-mean validation-only fixed-radius calibration",
+  "plan": {
+    "purpose": "Choose one Wasserstein radius from rolling-mean validation decisions only, then apply it to all frozen test predictors",
+    "unchanged_test_setting_source": "config/decision_diagnostic.json",
+    "residual_warmup": "2010-2011 validation forecasts; begin calibration only after 500 fully completed residual vectors exist",
+    "calibration_period": "first eligible date in 2012 through last eligible date in 2014",
+    "decision_grid": "every fifth eligible calibration decision date, nonoverlapping five-day holdings",
+    "radius_scale": "median Euclidean norm of latest 252 completed rolling-mean residual vectors at first calibration decision",
+    "fixed_radius_scale_multipliers": [
+      0.0,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+    ],
+    "adaptive_radius_rule": "epsilon_t = epsilon_0 * clip(mean(latest 20 residual norms) / max(median(latest 252 residual norms), 1e-8), 0.5, 2)",
+    "selection": "Select epsilon_0 by highest realized mean net five-day return minus 0.5 times realized CVaR_0.95 of net five-day loss on rolling-mean validation holdings; break ties toward smaller radius",
+    "fixed_risk_aversion": 0.5,
+    "fixed_cvar_confidence": 0.95,
+    "fixed_transaction_cost_per_absolute_weight_traded": 0.001,
+    "max_joint_residual_vectors": 500,
+    "common_residual_source": "rolling-mean out-of-sample residual vectors completed by each decision close"
+  },
+  "first_calibration_decision": "2012-01-04",
+  "last_calibration_decision": "2014-12-19",
+  "decision_count": 150,
+  "first_decision_residual_vectors_available": 500,
+  "radius_scale_at_first_calibration_decision": 0.06510211986948397,
+  "candidate_results": [
+    {
+      "multiplier": 0.0,
+      "radius": 0.0,
+      "metrics": {
+        "final_wealth_per_initial_dollar": 1.643668969561409,
+        "annualized_growth_over_evaluated_trading_days": 0.1817173821522351,
+        "mean_net_five_day_return": 0.0034368988696618754,
+        "realized_cvar_95_five_day_loss": 0.030266892073221086,
+        "realized_mean_minus_lambda_cvar_95": -0.011696547166948668,
+        "five_day_excess_sharpe_annualized": 1.5782144600514778,
+        "max_daily_close_drawdown": -0.06761451995321777,
+        "mean_l1_turnover_per_rebalance": 0.038397868526898964,
+        "total_l1_turnover": 5.759680279034845
+      }
+    },
+    {
+      "multiplier": 0.01,
+      "radius": 0.0006510211986948398,
+      "metrics": {
+        "final_wealth_per_initial_dollar": 1.6545187668176302,
+        "annualized_growth_over_evaluated_trading_days": 0.18433261784866084,
+        "mean_net_five_day_return": 0.0034671232565048234,
+        "realized_cvar_95_five_day_loss": 0.03034267362001032,
+        "realized_mean_minus_lambda_cvar_95": -0.011704213553500337,
+        "five_day_excess_sharpe_annualized": 1.6935670969319494,
+        "max_daily_close_drawdown": -0.06700226249664432,
+        "mean_l1_turnover_per_rebalance": 0.023610598536044077,
+        "total_l1_turnover": 3.541589780406611
+      }
+    },
+    {
+      "multiplier": 0.02,
+      "radius": 0.0013020423973896795,
+      "metrics": {
+        "final_wealth_per_initial_dollar": 1.6930904254190253,
+        "annualized_growth_over_evaluated_trading_days": 0.19353877218981919,
+        "mean_net_five_day_return": 0.0036220891906594936,
+        "realized_cvar_95_five_day_loss": 0.030696941535311537,
+        "realized_mean_minus_lambda_cvar_95": -0.011726381576996275,
+        "five_day_excess_sharpe_annualized": 1.7626982446543025,
+        "max_daily_close_drawdown": -0.07049100533422759,
+        "mean_l1_turnover_per_rebalance": 0.01914673019073335,
+        "total_l1_turnover": 2.872009528610003
+      }
+    },
+    {
+      "multiplier": 0.05,
+      "radius": 0.0032551059934741986,
+      "metrics": {
+        "final_wealth_per_initial_dollar": 1.70425878685084,
+        "annualized_growth_over_evaluated_trading_days": 0.19617836193670612,
+        "mean_net_five_day_return": 0.003670998689095583,
+        "realized_cvar_95_five_day_loss": 0.030992606478421433,
+        "realized_mean_minus_lambda_cvar_95": -0.011825304550115134,
+        "five_day_excess_sharpe_annualized": 1.7462661752919557,
+        "max_daily_close_drawdown": -0.07582108205412108,
+        "mean_l1_turnover_per_rebalance": 0.013414385259687012,
+        "total_l1_turnover": 2.012157788953052
+      }
+    },
+    {
+      "multiplier": 0.1,
+      "radius": 0.006510211986948397,
+      "metrics": {
+        "final_wealth_per_initial_dollar": 1.7033261166518832,
+        "annualized_growth_over_evaluated_trading_days": 0.19595837003116068,
+        "mean_net_five_day_return": 0.0036775262060155267,
+        "realized_cvar_95_five_day_loss": 0.031853270627939106,
+        "realized_mean_minus_lambda_cvar_95": -0.012249109107954027,
+        "five_day_excess_sharpe_annualized": 1.6741145123215224,
+        "max_daily_close_drawdown": -0.07764684145414846,
+        "mean_l1_turnover_per_rebalance": 0.008186180879765232,
+        "total_l1_turnover": 1.2279271319647849
+      }
+    }
+  ],
+  "selected_candidate_index": 0
+}

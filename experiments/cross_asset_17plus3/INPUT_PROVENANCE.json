@@ -1,0 +1,49 @@
+{
+  "source_equity_returns": "/Users/sanewu/Desktop/242/Team5_Portfolio_Project/experiments/industry17_cap20/data/industry17_returns_through_2026_09.csv",
+  "source_equity_sha256": "7c63bcefdf7383cb8d5dc46561a39ae20458ad7166190f2cf82117dfb1ebacf6",
+  "cross_asset_panel": "/Users/sanewu/Desktop/242/Team5_Portfolio_Project/experiments/cross_asset_feasibility/cross_asset_returns.csv",
+  "cross_asset_panel_sha256": "5bac1323684ca99a845fa216484735441b823d6296bfcdb02db0e9d4a37524ca",
+  "vix_source": "/Users/sanewu/Desktop/242/Team5_Portfolio_Project/experiments/industry17_cap20/data/VIXCLS_through_2026_09.csv",
+  "vix_sha256": "2ca6080f7be64148aa2982e7d1f32288f36610f35a50dc7637831fbcb12cda8b",
+  "full_mixed_sha256": "d4ba6b86f5dec7a56d66ab68bfd8dc7f1b8ea9ba14853f9cf3bc589a8a4e451c",
+  "assets": [
+    "Food",
+    "Mines",
+    "Oil",
+    "Clths",
+    "Durbl",
+    "Chems",
+    "Cnsum",
+    "Cnstr",
+    "Steel",
+    "FabPr",
+    "Machn",
+    "Cars",
+    "Trans",
+    "Utils",
+    "Rtail",
+    "Finan",
+    "Other",
+    "Cash1Y",
+    "Bond10Y",
+    "Gold"
+  ],
+  "asset_count": 20,
+  "first_date": "2000-01-04",
+  "last_date": "2026-09-30",
+  "restricted_input_manifest": {
+    "train_validation_returns.csv": {
+      "rows": 3772,
+      "min": "2000-01-04",
+      "max": "2014-12-31",
+      "sha256": "fcd889aa45b854479dce81cf063dd9fd2919b8b3aa6f0c2e18270a309f38966a"
+    },
+    "train_validation_vix.csv": {
+      "rows": 6522,
+      "min": "1990-01-02",
+      "max": "2014-12-31",
+      "sha256": "fc082df10d99456c4ce5e6cd9d99a80acc29f0212d6dcc7c725af9f9cdcac130"
+    }
+  },
+  "cross_asset_data_caveat": "1Y/10Y are yield-derived approximations; gold price has a provider splice."
+}

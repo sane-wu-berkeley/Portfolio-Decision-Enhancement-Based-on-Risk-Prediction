@@ -1,0 +1,8 @@
+{
+  "concentration_cap": 0.15,
+  "decision_time_l1_turnover_budget": 0.05,
+  "matching_source": "2012-2014 rolling-mean validation; no test data used for control strength",
+  "reference_positive_dro_radius": 0.0032551059934741986,
+  "reference_radius_grid_index": 3,
+  "calibration_report": "reports/control_validation_matching.json"
+}

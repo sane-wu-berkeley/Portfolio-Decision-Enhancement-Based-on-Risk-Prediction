@@ -1,0 +1,201 @@
+{
+  "scope": "Validation-only mechanism strength matching",
+  "plan": {
+    "purpose": "Explore whether a representative positive DRO radius acts mainly through diversification or lower turnover",
+    "status": "Exploratory mechanism analysis; primary validation-selected DRO radius remains zero",
+    "reference_positive_radius_grid_index": 3,
+    "reference_radius_reason": "Middle positive radius from the predeclared validation grid, selected as a mechanism reference without using its test performance",
+    "concentration_cap_candidates": [
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.4,
+      0.6,
+      1.0
+    ],
+    "decision_time_l1_turnover_budget_candidates": [
+      0.01,
+      0.02,
+      0.03,
+      0.04,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8,
+      2.0
+    ],
+    "cap_selection": "On 2012-2014 rolling-mean validation decisions, choose cap with mean sum of squared portfolio weights nearest the reference DRO policy; ties favor weaker cap",
+    "turnover_budget_selection": "On the same validation decisions, choose budget with mean realized L1 turnover nearest the reference DRO policy; ties favor weaker budget",
+    "uncertainty_regime": "High when mean Euclidean norm of latest 20 completed rolling-mean residual vectors divided by median norm of latest 252 exceeds 1; low otherwise",
+    "unchanged_test_setting_source": "config/decision_diagnostic.json",
+    "scenario_source": "Same latest 500 completed rolling-mean residual vectors as existing nominal and DRO comparisons"
+  },
+  "reference_radius": 0.0032551059934741986,
+  "reference_validation_result": {
+    "first_execution_date": "2012-01-05",
+    "last_exit_date": "2014-12-30",
+    "decision_count": 150,
+    "results": {
+      "reference_dro": {
+        "final_wealth_per_initial_dollar": 1.70425878685084,
+        "annualized_growth_over_evaluated_trading_days": 0.19617836193670612,
+        "mean_net_five_day_return": 0.003670998689095583,
+        "realized_cvar_95_five_day_loss": 0.030992606478421433,
+        "realized_mean_minus_lambda_cvar_95": -0.011825304550115134,
+        "five_day_excess_sharpe_annualized": 1.7462661752919557,
+        "max_daily_close_drawdown": -0.07582108205412108,
+        "mean_l1_turnover_per_rebalance": 0.013414385259687012,
+        "total_l1_turnover": 2.012157788953052
+      }
+    }
+  },
+  "target_concentration_hhi": 0.1370541671046361,
+  "target_mean_l1_turnover": 0.013414385259687012,
+  "candidate_control_results": {
+    "decision_count": 150,
+    "first_execution_date": "2012-01-05",
+    "last_exit_date": "2014-12-30",
+    "results": {
+      "cap_0": {
+        "final_wealth_per_initial_dollar": 1.7458287733612343,
+        "mean_net_five_day_return": 0.0038325079280892823,
+        "realized_cvar_95_five_day_loss": 0.029538271137694652,
+        "realized_mean_minus_lambda_cvar_95": -0.010936627640758045,
+        "mean_l1_turnover_per_rebalance": 0.014674924863422204,
+        "mean_concentration_hhi": 0.14237624867576804
+      },
+      "cap_1": {
+        "final_wealth_per_initial_dollar": 1.7274937209106578,
+        "mean_net_five_day_return": 0.003759234180980389,
+        "realized_cvar_95_five_day_loss": 0.03051761645224181,
+        "realized_mean_minus_lambda_cvar_95": -0.011499574045140517,
+        "mean_l1_turnover_per_rebalance": 0.021954509388167807,
+        "mean_concentration_hhi": 0.19193606540080183
+      },
+      "cap_2": {
+        "final_wealth_per_initial_dollar": 1.6851413740517935,
+        "mean_net_five_day_return": 0.003592649342854415,
+        "realized_cvar_95_five_day_loss": 0.030147590403273278,
+        "realized_mean_minus_lambda_cvar_95": -0.011481145858782224,
+        "mean_l1_turnover_per_rebalance": 0.027133408264479967,
+        "mean_concentration_hhi": 0.23729912067981374
+      },
+      "cap_3": {
+        "final_wealth_per_initial_dollar": 1.6687241918309228,
+        "mean_net_five_day_return": 0.003528961002763757,
+        "realized_cvar_95_five_day_loss": 0.03030698163165997,
+        "realized_mean_minus_lambda_cvar_95": -0.011624529813066229,
+        "mean_l1_turnover_per_rebalance": 0.030832728991622885,
+        "mean_concentration_hhi": 0.25233977296950316
+      },
+      "cap_4": {
+        "final_wealth_per_initial_dollar": 1.6258014499272522,
+        "mean_net_five_day_return": 0.0033540957860412504,
+        "realized_cvar_95_five_day_loss": 0.030560082535655772,
+        "realized_mean_minus_lambda_cvar_95": -0.011925945481786635,
+        "mean_l1_turnover_per_rebalance": 0.03473978299197115,
+        "mean_concentration_hhi": 0.312664360487916
+      },
+      "cap_5": {
+        "final_wealth_per_initial_dollar": 1.6045036173101317,
+        "mean_net_five_day_return": 0.0032697937062717893,
+        "realized_cvar_95_five_day_loss": 0.030748012140741854,
+        "realized_mean_minus_lambda_cvar_95": -0.012104212364099138,
+        "mean_l1_turnover_per_rebalance": 0.03815483709589034,
+        "mean_concentration_hhi": 0.40095577398373183
+      },
+      "cap_6": {
+        "final_wealth_per_initial_dollar": 1.6436689589643723,
+        "mean_net_five_day_return": 0.00343689882628989,
+        "realized_cvar_95_five_day_loss": 0.030266892147836733,
+        "realized_mean_minus_lambda_cvar_95": -0.011696547247628477,
+        "mean_l1_turnover_per_rebalance": 0.03839788262411354,
+        "mean_concentration_hhi": 0.6657588644928254
+      },
+      "budget_0": {
+        "final_wealth_per_initial_dollar": 1.6979880667873517,
+        "mean_net_five_day_return": 0.0036512084791399833,
+        "realized_cvar_95_five_day_loss": 0.03096476776604519,
+        "realized_mean_minus_lambda_cvar_95": -0.01183117540388261,
+        "mean_l1_turnover_per_rebalance": 0.01185761975897938,
+        "mean_concentration_hhi": 0.20536388733997607
+      },
+      "budget_1": {
+        "final_wealth_per_initial_dollar": 1.668124211930847,
+        "mean_net_five_day_return": 0.0035331544005471225,
+        "realized_cvar_95_five_day_loss": 0.031210706914685693,
+        "realized_mean_minus_lambda_cvar_95": -0.012072199056795723,
+        "mean_l1_turnover_per_rebalance": 0.019785224952454654,
+        "mean_concentration_hhi": 0.3287587556713292
+      },
+      "budget_2": {
+        "final_wealth_per_initial_dollar": 1.6487458180241692,
+        "mean_net_five_day_return": 0.003453530493362747,
+        "realized_cvar_95_five_day_loss": 0.031160020085089515,
+        "realized_mean_minus_lambda_cvar_95": -0.012126479549182011,
+        "mean_l1_turnover_per_rebalance": 0.024232240273472205,
+        "mean_concentration_hhi": 0.3578697573144625
+      },
+      "budget_3": {
+        "final_wealth_per_initial_dollar": 1.6194664615970797,
+        "mean_net_five_day_return": 0.0033328133641079265,
+        "realized_cvar_95_five_day_loss": 0.031156055397039473,
+        "realized_mean_minus_lambda_cvar_95": -0.01224521433441181,
+        "mean_l1_turnover_per_rebalance": 0.028734234326452276,
+        "mean_concentration_hhi": 0.4007965430967771
+      },
+      "budget_4": {
+        "final_wealth_per_initial_dollar": 1.5998537133320032,
+        "mean_net_five_day_return": 0.00325097724451391,
+        "realized_cvar_95_five_day_loss": 0.03100230093466355,
+        "realized_mean_minus_lambda_cvar_95": -0.012250173222817866,
+        "mean_l1_turnover_per_rebalance": 0.031339031085368195,
+        "mean_concentration_hhi": 0.42919929290499215
+      },
+      "budget_5": {
+        "final_wealth_per_initial_dollar": 1.6332817386354987,
+        "mean_net_five_day_return": 0.0033936605785200103,
+        "realized_cvar_95_five_day_loss": 0.03033586355855379,
+        "realized_mean_minus_lambda_cvar_95": -0.011774271200756886,
+        "mean_l1_turnover_per_rebalance": 0.035498264801853585,
+        "mean_concentration_hhi": 0.6261392816932023
+      },
+      "budget_6": {
+        "final_wealth_per_initial_dollar": 1.6605935871821251,
+        "mean_net_five_day_return": 0.0035061078599741584,
+        "realized_cvar_95_five_day_loss": 0.030440544511363618,
+        "realized_mean_minus_lambda_cvar_95": -0.01171416439570765,
+        "mean_l1_turnover_per_rebalance": 0.037809428819077645,
+        "mean_concentration_hhi": 0.644785808683599
+      },
+      "budget_7": {
+        "final_wealth_per_initial_dollar": 1.6694252209129732,
+        "mean_net_five_day_return": 0.003541664512568991,
+        "realized_cvar_95_five_day_loss": 0.030447100385024933,
+        "realized_mean_minus_lambda_cvar_95": -0.011681885679943476,
+        "mean_l1_turnover_per_rebalance": 0.03813609989920199,
+        "mean_concentration_hhi": 0.6565466704624212
+      },
+      "budget_8": {
+        "final_wealth_per_initial_dollar": 1.661233551302973,
+        "mean_net_five_day_return": 0.003509551832179818,
+        "realized_cvar_95_five_day_loss": 0.030291289101853247,
+        "realized_mean_minus_lambda_cvar_95": -0.011636092718746806,
+        "mean_l1_turnover_per_rebalance": 0.03782439743914356,
+        "mean_concentration_hhi": 0.6559501302440337
+      },
+      "budget_9": {
+        "final_wealth_per_initial_dollar": 1.6436689589643723,
+        "mean_net_five_day_return": 0.00343689882628989,
+        "realized_cvar_95_five_day_loss": 0.030266892147836733,
+        "realized_mean_minus_lambda_cvar_95": -0.011696547247628477,
+        "mean_l1_turnover_per_rebalance": 0.03839788262411354,
+        "mean_concentration_hhi": 0.6657588644928254
+      }
+    }
+  },
+  "selected_cap_index": 0,
+  "selected_turnover_budget_index": 0
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "/Users/sanewu/Desktop/242/Team5_Portfolio_Project/experiments/cross_asset_17plus3",
+  "copied_files": {
+    "frozen_params.json": {
+      "sha256": "5b2e24db1046885927926a70cd8ff1670356cd790531c731d741c795e8a4f052",
+      "parent_sha256": "5b2e24db1046885927926a70cd8ff1670356cd790531c731d741c795e8a4f052"
+    },
+    "validation_forecasts.csv": {
+      "sha256": "2ce11df50da6737a5055536bfc5c656eb25b66eef5375705a11f136646515fee",
+      "parent_sha256": "2ce11df50da6737a5055536bfc5c656eb25b66eef5375705a11f136646515fee"
+    },
+    "test_forecasts.csv": {
+      "sha256": "0e697c907e43c533f94100703937ac17296655a68a72039dd89a55026de9317a",
+      "parent_sha256": "0e697c907e43c533f94100703937ac17296655a68a72039dd89a55026de9317a"
+    },
+    "data/train_validation_returns.csv": {
+      "sha256": "fcd889aa45b854479dce81cf063dd9fd2919b8b3aa6f0c2e18270a309f38966a",
+      "parent_sha256": "fcd889aa45b854479dce81cf063dd9fd2919b8b3aa6f0c2e18270a309f38966a"
+    },
+    "data/train_validation_vix.csv": {
+      "sha256": "fc082df10d99456c4ce5e6cd9d99a80acc29f0212d6dcc7c725af9f9cdcac130",
+      "parent_sha256": "fc082df10d99456c4ce5e6cd9d99a80acc29f0212d6dcc7c725af9f9cdcac130"
+    },
+    "data/mixed_returns_through_2026_09.csv": {
+      "sha256": "d4ba6b86f5dec7a56d66ab68bfd8dc7f1b8ea9ba14853f9cf3bc589a8a4e451c",
+      "parent_sha256": "d4ba6b86f5dec7a56d66ab68bfd8dc7f1b8ea9ba14853f9cf3bc589a8a4e451c"
+    },
+    "data/VIXCLS_through_2026_09.csv": {
+      "sha256": "2ca6080f7be64148aa2982e7d1f32288f36610f35a50dc7637831fbcb12cda8b",
+      "parent_sha256": "2ca6080f7be64148aa2982e7d1f32288f36610f35a50dc7637831fbcb12cda8b"
+    }
+  },
+  "status": "exploratory isolated sensitivity"
+}

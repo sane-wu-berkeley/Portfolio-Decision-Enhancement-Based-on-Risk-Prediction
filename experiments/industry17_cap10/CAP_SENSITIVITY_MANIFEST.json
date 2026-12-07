@@ -1,0 +1,13 @@
+{
+  "design": "17-industry 10% single-industry-cap matched sensitivity",
+  "changed_parameter": {
+    "asset_cap": {
+      "from": 0.2,
+      "to": 0.1
+    }
+  },
+  "source_20pct_frozen_params_sha256": "28fec1a8b7a38b3b6c2d48f88ad696446afaeefb272166748a5782a95c76cf22",
+  "source_20pct_test_forecasts_sha256": "00b663c23ca132c5fc310bb10f1d17d8d90abb221c8fac6fe3caa962f7813b68",
+  "radius_note": "DRO radius selected under 20% cap and held fixed",
+  "forecast_note": "Saved precomputed forecasts reused byte-for-byte; no model refit"
+}

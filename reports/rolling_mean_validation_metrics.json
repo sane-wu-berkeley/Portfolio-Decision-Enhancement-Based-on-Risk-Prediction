@@ -1,0 +1,94 @@
+{
+  "model": "five-calendar-year historical mean, refitted monthly",
+  "validation_period": [
+    "2010-01-04",
+    "2014-12-22"
+  ],
+  "prediction_timing": "At the first decision close of each month, use only labels with exit_date <= refit_date; freeze that mean through the month.",
+  "return_units": "decimal",
+  "monthly_refits": 60,
+  "completed_labels_per_industry_range": [
+    1246,
+    1252
+  ],
+  "overall": {
+    "n": 12520,
+    "mae": 0.018140403775750484,
+    "rmse": 0.024708497501921573,
+    "mean_error_actual_minus_prediction": 0.0012478896870049875
+  },
+  "by_industry": {
+    "Durbl": {
+      "n": 1252,
+      "mae": 0.027658269212945397,
+      "rmse": 0.036218179577001214,
+      "mean_error_actual_minus_prediction": 0.0013343026486881005
+    },
+    "Enrgy": {
+      "n": 1252,
+      "mae": 0.022421747481623865,
+      "rmse": 0.03044854073499895,
+      "mean_error_actual_minus_prediction": -0.00013743126491193235
+    },
+    "HiTec": {
+      "n": 1252,
+      "mae": 0.018834499542419114,
+      "rmse": 0.02484362442864568,
+      "mean_error_actual_minus_prediction": 0.0009228570838663644
+    },
+    "Hlth": {
+      "n": 1252,
+      "mae": 0.015312987783875307,
+      "rmse": 0.020180893857720508,
+      "mean_error_actual_minus_prediction": 0.0018583837692319695
+    },
+    "Manuf": {
+      "n": 1252,
+      "mae": 0.018814685898964335,
+      "rmse": 0.025423142944075623,
+      "mean_error_actual_minus_prediction": 0.0010715935873522135
+    },
+    "NoDur": {
+      "n": 1252,
+      "mae": 0.012850836769833033,
+      "rmse": 0.016963510013736208,
+      "mean_error_actual_minus_prediction": 0.000979062310603274
+    },
+    "Other": {
+      "n": 1252,
+      "mae": 0.020036202850471283,
+      "rmse": 0.026605967337944472,
+      "mean_error_actual_minus_prediction": 0.0023340309972764302
+    },
+    "Shops": {
+      "n": 1252,
+      "mae": 0.015116922231758596,
+      "rmse": 0.01967708571004181,
+      "mean_error_actual_minus_prediction": 0.001411916288257442
+    },
+    "Telcm": {
+      "n": 1252,
+      "mae": 0.01647701865625708,
+      "rmse": 0.021602754088346166,
+      "mean_error_actual_minus_prediction": 0.0015548056626627504
+    },
+    "Utils": {
+      "n": 1252,
+      "mae": 0.013880867329356847,
+      "rmse": 0.01859873969501638,
+      "mean_error_actual_minus_prediction": 0.0011493757870232636
+    }
+  },
+  "first_refit": {
+    "month": "2010-01",
+    "refit_date": "2010-01-04",
+    "window_start": "2005-01-04",
+    "completed_labels_per_industry": 1252
+  },
+  "last_refit": {
+    "month": "2014-12",
+    "refit_date": "2014-12-01",
+    "window_start": "2009-12-01",
+    "completed_labels_per_industry": 1247
+  }
+}

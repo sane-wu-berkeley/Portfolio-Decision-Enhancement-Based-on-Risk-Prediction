@@ -1,0 +1,125 @@
+% Compile with tectonic. Analysis report; prototype implementation is pending.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,titlesec}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\tabcolsep}{4pt}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.4em}{}
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+{\Large\bfseries Can Better Risk Forecasts Improve Cross-Asset Portfolio Decisions?}\par
+\vspace{2pt}
+{\small INDENG 242A Team 5 --- Consolidated analysis report --- December 2026}\par
+{\small Sane Wu, Cia Chen, Yiyang Luo, Cynthia Cui, Chern Hui Er}
+\end{center}
+\vspace{-4pt}
+\textbf{Abstract.} We forecast next-five-day realized risk and compare portfolio decisions in two mixed universes: ten or seventeen Kenneth French industry portfolios, each augmented by approximate one-year and ten-year Treasury returns and gold. Ridge improves pooled risk mean absolute error (MAE) over a trailing-five-day estimate by 0.085 and 0.108 percentage points, respectively, over 2015--September 2026. Under matched long-only optimizations, better risk inputs generally reduce turnover and improve wealth relative to the trailing-risk policy. However, loosening a per-asset cap from 10\% toward no cap shifts portfolios toward the approximate one-year Treasury, lowering realized tail loss while often lowering wealth. In the 20-asset universe, validation selects zero Wasserstein radius, so DRO and nominal CVaR coincide. In the 13-asset universe, a positive radius produces small, statistically uncertain wealth differences. All later-period comparisons are exploratory because the broader project inspected those dates. This is an analysis report; the interactive prototype remains to be built.
+
+\section{Question and data}
+The intended user is a research portfolio manager choosing a fully invested, long-only allocation every five trading days. We ask whether a more accurate short-horizon risk forecast improves realized portfolio outcomes under an otherwise identical decision rule, and how a per-asset weight limit changes that assessment. The two universes contain (i) ten value-weighted industry portfolios plus three assets (13 total), and (ii) seventeen industry portfolios plus the same three assets (20 total). Industry returns and the risk-free series come from Kenneth French's Data Library [1], VIX from FRED [2], and the three added series from the sources in [3]. We use data from 2000 through September 30, 2026. The two Treasury series are \emph{yield-derived return approximations}, not total-return prices; ``Cash1Y'' is not a risk-free account. Gold spot prices have an underlying-source change around 2015. These series support a research backtest, not a claim about executable investment returns.
+
+Let $r_{i,d}$ be asset $i$'s daily return. Information through close $t$ informs an assumed trade at close $t+1$, earning returns on $t+2,\ldots,t+6$. The forecast target is the realized daily root-mean-square return over those five earned days,
+\begin{equation}
+v_{i,t}=\left(\frac15\sum_{h=2}^{6}r_{i,t+h}^{2}\right)^{1/2}.
+\label{eq:target}
+\end{equation}
+This measures return magnitude rather than direction. Features available at $t$ include trailing 5/20/60-day risk, recent returns and downside variation, cross-asset summaries, asset identity, and VIX level and change. The 2000--2009 window supplies initial training, 2010--2014 supplies validation, and 2015--September 2026 is the exploratory test. Models are refitted monthly on trailing five-calendar-year windows; scalers, PCA, and LASSO screens are fitted on the available training slice. A training observation enters only after its five-day outcome is complete.
+
+\section{Forecast models and evidence}
+The simple reference is observed trailing-five-day RMS risk. We compare it with three substantively different model families: pooled Ridge regression, histogram gradient boosting, and a small multilayer perceptron (MLP). Ridge, boosting, and MLP predict log risk and then exponentiate. LASSO and a two-component PCA-Ridge model are additional checks. Ridge's L2 penalty and the PCA count were chosen using validation data for each universe; LASSO's L1 penalty was chosen by expanding time-series cross-validation within 2000--2009. Fixed nonlinear settings came from an earlier pilot, so their later comparison is not a historically pristine model competition. We evaluate MAE and QLIKE, $\log(\hat v^2)+v^2/\hat v^2$, on the original unsmoothed target. The three added assets have smaller risk errors, so Table~\ref{tab:forecast} separates industry and added-asset MAE.
+
+\begin{table}[h]
+\centering\small
+\caption{Exploratory 2015--September 2026 forecast errors. MAE is in percentage points; lower is better.}
+\label{tab:forecast}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Universe & Predictor & All-asset MAE & Industry MAE & Added-asset MAE & All-asset QLIKE\\\midrule
+13 assets & Trailing 5d & 0.404 & 0.471 & 0.180 & -7.559\\
+& Ridge & 0.318 & 0.371 & 0.144 & -8.556\\
+& Boosting & 0.337 & 0.395 & 0.145 & -8.517\\
+& MLP & 0.325 & 0.379 & 0.143 & -3.674\\
+& LASSO & 0.311 & 0.362 & 0.142 & -8.612\\
+& PCA-Ridge (2) & 0.316 & 0.367 & 0.146 & -8.585\\[2pt]
+20 assets & Trailing 5d & 0.473 & 0.524 & 0.180 & -7.285\\
+& Ridge & 0.364 & 0.403 & 0.144 & -8.158\\
+& Boosting & 0.391 & 0.434 & 0.148 & -8.061\\
+& MLP & 0.373 & 0.414 & 0.144 & -8.026\\
+& LASSO & 0.370 & 0.410 & 0.142 & -8.137\\
+& PCA-Ridge (2) & 0.362 & 0.401 & 0.146 & -8.149\\\bottomrule
+\end{tabular}
+\end{table}
+
+Paired moving-block 95\% intervals for Ridge minus trailing-five-day MAE are $-0.085$ [$-0.101,-0.066$] percentage points in the 13-asset universe and $-0.108$ [$-0.123,-0.092$] in the 20-asset universe. The 13-asset LASSO point estimate beats Ridge by 0.007 percentage points, but its interval [$-0.024,+0.002$] includes zero. The 20-asset LASSO is 0.006 percentage points worse, with interval [$-0.006,+0.014$]. Ridge is the interpretable common main input; the other models show that increased complexity does not consistently improve prediction.
+
+\section{From forecasts to decisions}
+All risk predictors share the same rolling mean-return input $\hat\mu_t$. At each rebalance, the latest 500 completed joint residual vectors form location-scale scenarios,
+\begin{equation}
+\widetilde R_{s,t}=\hat\mu_t+\hat v_t\odot
+\frac{R_s-\hat\mu_s}{v_s^{\mathrm{trail}}}.
+\label{eq:scenario}
+\end{equation}
+Whole asset vectors preserve historical cross-asset dependence, while the location-scale step remains an approximation. For target weights $w_i\geq0$, $\sum_iw_i=1$, and $w_i\leq c$, the decision minimizes 95\% five-day scenario loss CVaR plus assumed proportional trading cost. Nominal CVaR uses the empirical scenario distribution. Wasserstein DRO takes the worst CVaR over a type-1 Wasserstein ball of radius $\varepsilon$ [4,5]. The 13-asset validation selected $\varepsilon=0.001$, the top of the prespecified grid; the 20-asset validation selected $\varepsilon=0$. Both choices used a 20\% per-asset cap and were then held across the five cap comparisons. All assets, including Treasury approximations and gold, face the same cap $c\in\{10\%,15\%,20\%,30\%,\text{none}\}$. With 13 or 20 assets, every capped case is feasible.
+
+The decision benchmark is nominal CVaR fed the simple trailing-risk forecast, under the \emph{same cap}, assets, dates, 500 scenarios, and assumed cost. We also compare Ridge-fed nominal CVaR with Ridge-fed DRO. Realized results use the earned five-day returns, not generated scenarios. At the base 10-basis-point cost per unit of absolute weight traded, Table~\ref{tab:decisions} reports wealth from an initial 1, worst-5\% five-day net-loss CVaR, and mean $L_1$ turnover. No even-split allocation or equal-weight policy is included.
+
+\begin{table}[h]
+\centering\small
+\caption{Exploratory matched portfolio outcomes, 2015--September 2026, 10 bp cost.}
+\label{tab:decisions}
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+Universe & Per-asset cap & Trailing wealth & Ridge wealth & DRO wealth & Ridge CVaR & Ridge turnover & Ridge max DD\\\midrule
+13 assets & 10\% & 2.553 & 2.853 & 2.890 & 4.110\% & 0.069 & -24.69\%\\
+& 15\% & 2.090 & 2.362 & 2.417 & 3.286\% & 0.099 & -20.96\%\\
+& 20\% & 1.799 & 2.011 & 2.091 & 2.755\% & 0.107 & -17.37\%\\
+& 30\% & 1.408 & 1.718 & 1.760 & 1.937\% & 0.091 & -10.42\%\\
+& No cap & 1.186 & 1.192 & 1.231 & 0.743\% & 0.023 & -9.36\%\\[2pt]
+20 assets & 10\% & 2.129 & 2.813 & 2.813 & 4.107\% & 0.101 & -24.53\%\\
+& 15\% & 1.809 & 2.337 & 2.337 & 3.165\% & 0.106 & -19.00\%\\
+& 20\% & 1.640 & 2.067 & 2.067 & 2.618\% & 0.098 & -16.16\%\\
+& 30\% & 1.371 & 1.838 & 1.838 & 1.862\% & 0.081 & -10.17\%\\
+& No cap & 1.176 & 1.200 & 1.200 & 0.743\% & 0.022 & -9.63\%\\\bottomrule
+\end{tabular}
+\end{table}
+
+Under every cap, Ridge-fed nominal CVaR has higher observed wealth than trailing-risk nominal CVaR. At 20\%, for example, the 13-asset gain is $2.011-1.799=0.212$ and the 20-asset gain is $2.067-1.640=0.427$. Across caps, Ridge usually lowers turnover substantially: at 20\%, 0.107 versus 0.556 in 13 assets and 0.098 versus 0.628 in 20 assets. These are matched historical associations, not causal effects of deployment.
+
+The cap is consequential. In both universes, loosening it shifts mean nominal Ridge weight from industries toward the approximate one-year Treasury. With no cap, that asset receives 93.1\% on average; the no-cap wealth falls to about 1.2 while observed CVaR falls to 0.743\%. Thus the largest wealth under the tightest cap does not identify a universally best cap: it exposes a risk-return tradeoff shaped by an approximate Treasury series. At 20 assets, the no-cap minus 20\%-cap Ridge wealth difference is $-0.867$ with paired interval [$-1.815,-0.220$]; the corresponding CVaR difference is $-1.875$ percentage points [$-2.908,-1.130$]. The 13-asset intervals are likewise negative for both wealth and CVaR. The cap grid was inspected after earlier analyses, so these intervals remain exploratory.
+
+The 20-asset nominal and DRO paths are identical under every cap because the selected radius is zero. In 13 assets, positive-radius DRO increases observed 10-bp wealth by 0.037--0.080 over nominal Ridge at caps of 10--30\%, but each same-cap paired wealth interval includes zero. The selected radius lies at the grid boundary, and no evidence establishes a universal DRO gain. The 10-bp results should therefore be read as forecast-input and cap comparisons first, with DRO as a separate robustness check.
+
+\section{Sensitivity, limitations, and status}
+Re-solving at assumed costs of 0, 5, 10, and 25 bp retains the broad cap pattern (Table~\ref{tab:cost}). Cost sensitivity is nonlinear because the optimizer changes weights as well as the deduction. At a fixed 20\% cap, changing the optimizer's CVaR confidence from 0.90 to 0.95 to exploratory 0.99 gives nominal Ridge wealth of 1.977, 2.011, and 2.077 in 13 assets, and 2.147, 2.067, and 2.142 in 20 assets. The realized CVaR values at those distinct confidence levels are not directly comparable because each defines a different tail. The separate 20-asset, fixed-15\%-cap SNR experiment tested target smoothing, PCA, LASSO screening followed by Ridge, simple forecast averaging, and volatility-scaled features. None showed a paired MAE or nominal-wealth interval excluding zero in its favor versus Ridge; smoothing improved QLIKE in an unadjusted exploratory interval. These additions do not justify replacing the main Ridge input.
+
+\begin{table}[h]
+\centering\small
+\caption{Reoptimized nominal Ridge terminal wealth by assumed cost, shown at the representative 20\% cap and no cap.}
+\label{tab:cost}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Cost & 13 assets, 20\% & 13 assets, no cap & 20 assets, 20\% & 20 assets, no cap\\\midrule
+0 bp & 2.165 & 1.208 & 2.197 & 1.213\\
+5 bp & 2.084 & 1.198 & 2.106 & 1.202\\
+10 bp & 2.011 & 1.192 & 2.067 & 1.200\\
+25 bp & 1.929 & 1.177 & 1.987 & 1.188\\\bottomrule
+\end{tabular}
+\end{table}
+
+Key limits are the Treasury duration approximations, the gold source splice, assumed execution and proportional costs, nontraded French research portfolios, overlapping target windows, and scenario-distribution error. The short 2026 portion contains only 37 decisions. Bootstrap intervals condition on saved forecast and policy paths; they do not repeat model selection, account for the asset-source errors, correct for multiple comparisons, or erase prior inspection of 2015--2025. We make no live-profitability, causal, or general-method-superiority claim.
+
+\textbf{Prototype status and reproduction.} The required interactive prototype has not yet been implemented. The planned proof of concept will load frozen forecast and backtest outputs so users can choose universe, cap, forecast input, nominal versus DRO, and cost, then inspect resulting weights and historical wealth, CVaR, turnover, and drawdown. The final submitted report should replace this paragraph with the actual interface and run instructions after implementation. Reproducible data and scripts are in the \texttt{cross\_asset\_feasibility}, \texttt{cross\_asset\_10plus3}, \texttt{cross\_asset\_17plus3}, and \texttt{cross\_asset\_17plus3\_snr} experiment folders.
+
+\textbf{AI use.} ChatGPT assisted experiment framing, code and methodology review, and drafting this report; ChatGPT and Claude assisted earlier project outlines. The team is responsible for checking all calculations, sources, and claims before submission.
+
+\section*{References}
+\begingroup\small\setlength{\parskip}{1pt}
+[1] Kenneth R. French, \href{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html}{Data Library}, daily 10- and 17-industry portfolio returns and daily risk-free rates.\par
+[2] CBOE, \href{https://fred.stlouisfed.org/series/VIXCLS}{VIXCLS daily close via FRED}.\par
+[3] Federal Reserve H.15 via FRED, \href{https://fred.stlouisfed.org/series/DGS1}{DGS1} and \href{https://fred.stlouisfed.org/series/DGS10}{DGS10}; \href{https://www.goldprice.com/gold-price-history}{GoldPrice.com daily XAU/USD spot history}. Construction and source notes are in \texttt{cross\_asset\_feasibility/DATA\_SOURCES.md}.\par
+[4] R. T. Rockafellar and S. Uryasev (2000), ``\href{https://doi.org/10.21314/JOR.2000.038}{Optimization of Conditional Value-at-Risk},'' \emph{Journal of Risk} 2(3), 21--41.\par
+[5] P. Mohajerin Esfahani and D. Kuhn (2018), ``\href{https://doi.org/10.1007/s10107-017-1172-1}{Data-Driven Distributionally Robust Optimization Using the Wasserstein Metric},'' \emph{Mathematical Programming} 171, 115--166.
+\endgroup
+\end{document}

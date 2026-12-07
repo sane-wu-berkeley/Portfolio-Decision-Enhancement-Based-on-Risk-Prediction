@@ -1,0 +1,26 @@
+{
+  "source_hashes": {
+    "frozen_params.json": "87dd9a6641c1deaf39fcc602f3b0c9bef85a985a7ab3409373aba46633be0235",
+    "validation_forecasts.csv": "a8094c17bcd586f45cc24ad8a98ce78aa85185189d4bf3f45d9811c020417a80",
+    "test_forecasts.csv": "a71224f4b49809e1b6464682e0fa163b752a31f9c5e3206aee9b29e41c7c21f4",
+    "industry_returns_through_2026_09.csv": "c036ccc72e0e69a82588dbb9dfaa3c0e400795175215d17f9b7c7d3699c76d04"
+  },
+  "model_selection": "reused frozen 10-industry clean rerun",
+  "radius_note": "DRO radius selected under the original 15% industry cap; held fixed for all sensitivity settings",
+  "policies": [
+    "equal",
+    "nominal_trailing",
+    "nominal_ridge",
+    "dro_ridge",
+    "nominal_gradient_boosting",
+    "nominal_mlp",
+    "nominal_lasso",
+    "nominal_pca"
+  ],
+  "caps": {
+    "cap20": 0.2,
+    "cap30": 0.3,
+    "no_cap": null
+  },
+  "no_cluster_constraint": true
+}

@@ -1,0 +1,17 @@
+{
+  "validation": {
+    "decision_rows": 1650,
+    "capped_rows": 1200,
+    "errors": []
+  },
+  "test": {
+    "decision_rows": 6072,
+    "capped_rows": 4416,
+    "errors": []
+  },
+  "holdout": {
+    "decision_rows": 407,
+    "capped_rows": 296,
+    "errors": []
+  }
+}

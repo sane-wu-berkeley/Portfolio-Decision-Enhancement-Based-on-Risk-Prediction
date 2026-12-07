@@ -1,0 +1,272 @@
+{
+  "combined_2015_2026": {
+    "period": "combined_2015_2026",
+    "cap": null,
+    "cost": 0.001,
+    "first_decision": "2015-01-02",
+    "last_exit": "2026-09-29",
+    "decision_count": 590,
+    "metrics": {
+      "equal": {
+        "decisions": 590,
+        "terminal_wealth": 3.7606863803086914,
+        "mean_net_5d_return": 0.002546868897435157,
+        "cvar_95_net_loss": 0.06182055942193305,
+        "mean_l1_turnover": 0.014267502268818646,
+        "daily_max_drawdown": -0.3674092581468137,
+        "excess_sharpe_annualized": 0.6255296106052232,
+        "mean_minus_half_cvar": -0.028363410813531366
+      },
+      "nominal_trailing": {
+        "decisions": 590,
+        "terminal_wealth": 1.9918619949813035,
+        "mean_net_5d_return": 0.001492534041279938,
+        "cvar_95_net_loss": 0.059013613814837176,
+        "mean_l1_turnover": 1.2708272345500684,
+        "daily_max_drawdown": -0.3778017881627418,
+        "excess_sharpe_annualized": 0.30226310985150356,
+        "mean_minus_half_cvar": -0.02801427286613865
+      },
+      "nominal_ridge": {
+        "decisions": 590,
+        "terminal_wealth": 2.797004492107273,
+        "mean_net_5d_return": 0.0020235803299485343,
+        "cvar_95_net_loss": 0.054249565559000894,
+        "mean_l1_turnover": 0.18001508872545882,
+        "daily_max_drawdown": -0.3899893708248069,
+        "excess_sharpe_annualized": 0.48537259507593483,
+        "mean_minus_half_cvar": -0.025101202449551913
+      },
+      "dro_ridge": {
+        "decisions": 590,
+        "terminal_wealth": 2.723208252781109,
+        "mean_net_5d_return": 0.001977845710078166,
+        "cvar_95_net_loss": 0.05430310549844755,
+        "mean_l1_turnover": 0.1728066816610031,
+        "daily_max_drawdown": -0.3883809146220327,
+        "excess_sharpe_annualized": 0.4720032466144411,
+        "mean_minus_half_cvar": -0.02517370703914561
+      },
+      "nominal_gradient_boosting": {
+        "decisions": 590,
+        "terminal_wealth": 2.353488611249862,
+        "mean_net_5d_return": 0.001725605863317601,
+        "cvar_95_net_loss": 0.05604687503060542,
+        "mean_l1_turnover": 0.2948727240536811,
+        "daily_max_drawdown": -0.3968976337471253,
+        "excess_sharpe_annualized": 0.40036234531852494,
+        "mean_minus_half_cvar": -0.02629783165198511
+      },
+      "nominal_mlp": {
+        "decisions": 590,
+        "terminal_wealth": 2.7183175575990375,
+        "mean_net_5d_return": 0.0019818600526372767,
+        "cvar_95_net_loss": 0.054052403743768476,
+        "mean_l1_turnover": 0.2070049059145804,
+        "daily_max_drawdown": -0.4002222626795835,
+        "excess_sharpe_annualized": 0.4669707042592525,
+        "mean_minus_half_cvar": -0.02504434181924696
+      },
+      "nominal_lasso": {
+        "decisions": 590,
+        "terminal_wealth": 2.7964972149717195,
+        "mean_net_5d_return": 0.0020053484416141095,
+        "cvar_95_net_loss": 0.056239872309119324,
+        "mean_l1_turnover": 0.18138714794069924,
+        "daily_max_drawdown": -0.37509131029454457,
+        "excess_sharpe_annualized": 0.4991900536759064,
+        "mean_minus_half_cvar": -0.02611458771294555
+      },
+      "nominal_pca": {
+        "decisions": 590,
+        "terminal_wealth": 2.617390190562128,
+        "mean_net_5d_return": 0.0018965388527158928,
+        "cvar_95_net_loss": 0.05601382102149372,
+        "mean_l1_turnover": 0.1829542690701624,
+        "daily_max_drawdown": -0.3966973168934088,
+        "excess_sharpe_annualized": 0.46213171187232566,
+        "mean_minus_half_cvar": -0.026110371658030967
+      }
+    }
+  },
+  "historical_2015_2025": {
+    "period": "historical_2015_2025",
+    "cap": null,
+    "cost": 0.001,
+    "first_decision": "2015-01-02",
+    "last_exit": "2025-12-24",
+    "decision_count": 552,
+    "metrics": {
+      "equal": {
+        "decisions": 552,
+        "terminal_wealth": 3.518418980345478,
+        "mean_net_5d_return": 0.0025981723698491636,
+        "cvar_95_net_loss": 0.06365208674725926,
+        "mean_l1_turnover": 0.013892239581095478,
+        "daily_max_drawdown": -0.3674092581468137,
+        "excess_sharpe_annualized": 0.627961628309564,
+        "mean_minus_half_cvar": -0.029227871003780468
+      },
+      "nominal_trailing": {
+        "decisions": 552,
+        "terminal_wealth": 1.9313043813764563,
+        "mean_net_5d_return": 0.0015294877564646448,
+        "cvar_95_net_loss": 0.060670233694369684,
+        "mean_l1_turnover": 1.26807622491351,
+        "daily_max_drawdown": -0.3778017881627418,
+        "excess_sharpe_annualized": 0.31172643149964235,
+        "mean_minus_half_cvar": -0.028805629090720198
+      },
+      "nominal_ridge": {
+        "decisions": 552,
+        "terminal_wealth": 2.6739232690902663,
+        "mean_net_5d_return": 0.002077188108191848,
+        "cvar_95_net_loss": 0.05619476504006228,
+        "mean_l1_turnover": 0.18442789460533993,
+        "daily_max_drawdown": -0.3899893708248069,
+        "excess_sharpe_annualized": 0.49375698691967507,
+        "mean_minus_half_cvar": -0.026020194411839292
+      },
+      "dro_ridge": {
+        "decisions": 552,
+        "terminal_wealth": 2.602673232338461,
+        "mean_net_5d_return": 0.002027849571240629,
+        "cvar_95_net_loss": 0.05620615951110746,
+        "mean_l1_turnover": 0.17700581769894658,
+        "daily_max_drawdown": -0.3883809146220327,
+        "excess_sharpe_annualized": 0.4796659539913674,
+        "mean_minus_half_cvar": -0.0260752301843131
+      },
+      "nominal_gradient_boosting": {
+        "decisions": 552,
+        "terminal_wealth": 2.263969896792799,
+        "mean_net_5d_return": 0.0017694375340148313,
+        "cvar_95_net_loss": 0.05803695006773442,
+        "mean_l1_turnover": 0.2975411968136115,
+        "daily_max_drawdown": -0.3968976337471253,
+        "excess_sharpe_annualized": 0.4087676736745376,
+        "mean_minus_half_cvar": -0.02724903749985238
+      },
+      "nominal_mlp": {
+        "decisions": 552,
+        "terminal_wealth": 2.5872958101394,
+        "mean_net_5d_return": 0.0020245863341100427,
+        "cvar_95_net_loss": 0.05596662308715992,
+        "mean_l1_turnover": 0.21291476585833038,
+        "daily_max_drawdown": -0.4002222626795835,
+        "excess_sharpe_annualized": 0.4723496402508057,
+        "mean_minus_half_cvar": -0.025958725209469916
+      },
+      "nominal_lasso": {
+        "decisions": 552,
+        "terminal_wealth": 2.6652439776991916,
+        "mean_net_5d_return": 0.0020520780743062818,
+        "cvar_95_net_loss": 0.05822944952120849,
+        "mean_l1_turnover": 0.1861124583285003,
+        "daily_max_drawdown": -0.37509131029454457,
+        "excess_sharpe_annualized": 0.506294525493309,
+        "mean_minus_half_cvar": -0.027062646686297962
+      },
+      "nominal_pca": {
+        "decisions": 552,
+        "terminal_wealth": 2.504690884177965,
+        "mean_net_5d_return": 0.0019432806950498804,
+        "cvar_95_net_loss": 0.05803534497997589,
+        "mean_l1_turnover": 0.18839319256265413,
+        "daily_max_drawdown": -0.3966973168934088,
+        "excess_sharpe_annualized": 0.4698911489672156,
+        "mean_minus_half_cvar": -0.027074391794938063
+      }
+    }
+  },
+  "short_2026": {
+    "period": "short_2026",
+    "cap": null,
+    "cost": 0.001,
+    "first_decision": "2026-01-02",
+    "last_exit": "2026-09-30",
+    "decision_count": 37,
+    "metrics": {
+      "equal": {
+        "decisions": 37,
+        "terminal_wealth": 1.062944835835181,
+        "mean_net_5d_return": 0.001710851434351862,
+        "cvar_95_net_loss": 0.018277045901214428,
+        "mean_l1_turnover": 0.018523977586543085,
+        "daily_max_drawdown": -0.056532912584383754,
+        "excess_sharpe_annualized": 0.6738666127449467,
+        "mean_minus_half_cvar": -0.007427671516255352
+      },
+      "nominal_trailing": {
+        "decisions": 37,
+        "terminal_wealth": 1.0335997802282164,
+        "mean_net_5d_return": 0.0010092739056352436,
+        "cvar_95_net_loss": 0.028056280192251815,
+        "mean_l1_turnover": 1.266333302614755,
+        "daily_max_drawdown": -0.06129342007598615,
+        "excess_sharpe_annualized": 0.1593006555858565,
+        "mean_minus_half_cvar": -0.013018866190490664
+      },
+      "nominal_ridge": {
+        "decisions": 37,
+        "terminal_wealth": 1.0363840485192228,
+        "mean_net_5d_return": 0.0010418123266007458,
+        "cvar_95_net_loss": 0.023458956230709094,
+        "mean_l1_turnover": 0.15214479505782003,
+        "daily_max_drawdown": -0.06123561942813016,
+        "excess_sharpe_annualized": 0.2167916642180781,
+        "mean_minus_half_cvar": -0.0106876657887538
+      },
+      "dro_ridge": {
+        "decisions": 37,
+        "terminal_wealth": 1.0413710658279258,
+        "mean_net_5d_return": 0.0011711051414465164,
+        "cvar_95_net_loss": 0.023568723920111334,
+        "mean_l1_turnover": 0.14473344661959162,
+        "daily_max_drawdown": -0.061403061770518685,
+        "excess_sharpe_annualized": 0.2918996258683188,
+        "mean_minus_half_cvar": -0.01061325681860915
+      },
+      "nominal_gradient_boosting": {
+        "decisions": 37,
+        "terminal_wealth": 1.0212961358970511,
+        "mean_net_5d_return": 0.0006474172727396147,
+        "cvar_95_net_loss": 0.023258670500722445,
+        "mean_l1_turnover": 0.27816461225945815,
+        "daily_max_drawdown": -0.06609454967702977,
+        "excess_sharpe_annualized": -0.008404888781026723,
+        "mean_minus_half_cvar": -0.010981917977621608
+      },
+      "nominal_mlp": {
+        "decisions": 37,
+        "terminal_wealth": 1.0426726182074662,
+        "mean_net_5d_return": 0.0012081891423562506,
+        "cvar_95_net_loss": 0.02310234163841235,
+        "mean_l1_turnover": 0.15840312236106324,
+        "daily_max_drawdown": -0.06108148071824593,
+        "excess_sharpe_annualized": 0.30646056831589513,
+        "mean_minus_half_cvar": -0.010342981676849924
+      },
+      "nominal_lasso": {
+        "decisions": 37,
+        "terminal_wealth": 1.0373276231445603,
+        "mean_net_5d_return": 0.0010663196199677892,
+        "cvar_95_net_loss": 0.023526816788063565,
+        "mean_l1_turnover": 0.14809155282213488,
+        "daily_max_drawdown": -0.061532017557994534,
+        "excess_sharpe_annualized": 0.23092735730586722,
+        "mean_minus_half_cvar": -0.010697088774063994
+      },
+      "nominal_pca": {
+        "decisions": 37,
+        "terminal_wealth": 1.038325499798229,
+        "mean_net_5d_return": 0.0010891616749915962,
+        "cvar_95_net_loss": 0.02228291821476902,
+        "mean_l1_turnover": 0.13760523117921597,
+        "daily_max_drawdown": -0.06233450481115077,
+        "excess_sharpe_annualized": 0.2492687335383066,
+        "mean_minus_half_cvar": -0.010052297432392915
+      }
+    }
+  }
+}

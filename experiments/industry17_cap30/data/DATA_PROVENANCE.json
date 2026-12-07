@@ -1,0 +1,52 @@
+{
+  "industry_source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/17_Industry_Portfolios_daily_CSV.zip",
+  "factor_source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip",
+  "vix_source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+  "source_vintage": "202609 CRSP archive and frozen VIX snapshot",
+  "industry_zip_sha256": "c20b1ccb5bc22b7137938854499f81c74a88694e95af224bf8d0189c0f846f34",
+  "factor_zip_sha256": "96c23b88e651cbfff3740a53f8225e59ee39893371e96385a1d8125ec2cd9c89",
+  "vix_snapshot_sha256": "2ca6080f7be64148aa2982e7d1f32288f36610f35a50dc7637831fbcb12cda8b",
+  "full_returns_sha256": "7c63bcefdf7383cb8d5dc46561a39ae20458ad7166190f2cf82117dfb1ebacf6",
+  "industry_count": 17,
+  "industry_names": [
+    "Food",
+    "Mines",
+    "Oil",
+    "Clths",
+    "Durbl",
+    "Chems",
+    "Cnsum",
+    "Cnstr",
+    "Steel",
+    "FabPr",
+    "Machn",
+    "Cars",
+    "Trans",
+    "Utils",
+    "Rtail",
+    "Finan",
+    "Other"
+  ],
+  "study_rows": 6726,
+  "min_date": "2000-01-03",
+  "max_date": "2026-09-30",
+  "value_weighted": true,
+  "return_unit": "decimal",
+  "missing_codes_found": 0,
+  "restricted_selection_input": {
+    "train_validation_returns.csv": {
+      "rows": 3773,
+      "min": "2000-01-03",
+      "max": "2014-12-31",
+      "sha256": "b9ac01d89b60a9c7d01a21a7f1454849a2891dd7051b143b0c8cad0691931ec4"
+    },
+    "train_validation_vix.csv": {
+      "rows": 3913,
+      "min": "2000-01-03",
+      "max": "2014-12-31",
+      "sha256": "2c31070a3f41ffe5930f79432c02b4f9b8f68de1d2a87a0184a7b0546c9ba544"
+    }
+  },
+  "reference_10industry_forecast_results.json_sha256": "6875292396eb84f597ffdc521de413e176f292428f7fafb4de90f5773cf4065e",
+  "reference_10industry_decision_results.json_sha256": "891f3681e63ec2974ccfcf62ef49df19d04af8ba18c3e6d995d2976fc7eeadb5"
+}

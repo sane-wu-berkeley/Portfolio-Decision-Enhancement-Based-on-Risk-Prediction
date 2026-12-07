@@ -1,0 +1,88 @@
+% Compile with Tectonic or pdfLaTeX. Two pages, black and white.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.70in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+{\large\bfseries INDENG 242A Team 5: Project Status and Next Steps}\\[2pt]
+\textbf{When Should We Trust Return Forecasts?}\\
+Robust Portfolio Allocation under Prediction Errors and Transaction Costs\\[2pt]
+\small Sane Wu, Cia Chen, Yiyang Luo, Cynthia Cui, Chern Hui Er \quad|\quad December 3, 2026
+\end{center}
+\vspace{-5pt}
+
+\section{Question and data}
+We ask whether a more accurate five-trading-day return forecast improves portfolio decisions, and whether distributionally robust optimization (DRO) helps once tail risk and trading costs are included. The data are Kenneth French's ten daily value-weighted industry returns and daily risk-free rate. The frozen 202609 CRSP vintage contains 6,539 matched trading dates in 2000--2025, with no missing-value codes in the selected period. Features use trailing 5/20/60-day momentum and volatility plus cross-industry summaries. The ten industry series are research portfolios, not directly tradable funds; execution prices and costs are assumptions.
+
+\section{Work completed}
+The data audit, feature panel, and reproducible scripts are in the project folder. We corrected a timing mismatch: information through close $t$ supports execution at close $t+1$, so the five earned daily returns are $t+2$ through $t+6$. Training uses only labels whose exit date has passed. We fit rolling mean, ridge, random forest, and a small neural network with monthly refits and five-calendar-year training windows. Settings were selected on 2010--2014 validation data and frozen before 2015--2025 forecasting; later test outcomes enter only later refits after completion.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Frozen predictor} & \textbf{Test MAE} & \textbf{Test RMSE}\\
+\midrule
+Rolling mean & \textbf{2.081\%} & \textbf{3.097\%}\\
+Ridge & 2.084\% & 3.106\%\\
+Random forest & 2.147\% & 3.208\%\\
+Neural network & 2.086\% & 3.108\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-5pt}
+These are errors in five-day return percentage points. The simple rolling mean had the lowest pooled test error; validation gains from more complex models did not persist. Forecast vectors nevertheless produced sizable allocation differences under matched scenarios (mean L1 weight distance from the rolling-mean allocation: ridge 0.49, forest 1.12, neural network 0.54).
+
+\section{Portfolio findings and interpretation}
+On 552 nonoverlapping five-day test holdings, rebalanced equal weights ended at \$3.52 per initial dollar, versus \$1.95 for the rolling-mean nominal optimizer, \$1.90 for ridge, \$1.14 for forest, and \$1.74 for the neural network, under the stated 10-basis-point proportional cost. Equal weight had higher realized wealth but also more measured tail loss than rolling-mean nominal; no single metric settles the risk--return comparison.
+
+For DRO, a validation-only mean--CVaR criterion selected \textbf{zero Wasserstein radius}. Positive radii often reduced turnover and increased wealth, but did not improve that validation criterion. Their test results are sensitivity findings, not a revised selected policy. A 15\% weight cap and a low-turnover control, matched on validation data, reproduced much of a representative positive-radius DRO policy's behavior. An ex-ante recent-error signal marked 329 high- and 223 low-uncertainty test decisions; forecast and allocation disagreements were larger in the high group, without a clear adaptive-DRO utility advantage. These retrospective findings are descriptive and do not establish live profitability or a statistically reliable winner.
+
+\newpage
+\section{Priority work before the final report}
+{\small\begin{tabularx}{\linewidth}{@{}L{0.07\linewidth}Y L{0.25\linewidth}@{}}
+\toprule
+\textbf{Order} & \textbf{Action} & \textbf{Reviewable output}\\
+\midrule
+1 & Re-run matched policies at assumed costs of 0/5/10/25 basis points and CVaR levels 0.90/0.95 (0.99 exploratory because tails are sparse). Keep each date, asset set, and forecast fixed. & Sensitivity tables and paired uncertainty intervals.\\
+2 & Compare the common residual bank used to isolate forecast effects with each model's own fully completed residual vectors. Check whether conclusions depend on scenario construction. & Scenario comparison and documented date filters.\\
+3 & Turn the mechanism results into clear figures: forecast disagreement $\rightarrow$ weight changes $\rightarrow$ turnover and net outcomes; show concentration, drawdown, and high/low prior-error periods. & Report-ready figures and concise interpretation.\\
+4 & Finish the local prototype, independent checks, slides, and report. State the validation-selected zero radius first; label positive-radius and regime analyses exploratory. & Runnable demonstration, slides, code, final report.\\
+\bottomrule
+\end{tabularx}}
+
+\section{Suggested division of work}
+Sane has coordinated the implementation to date. The assignments below are \emph{proposed handoffs}, pending team agreement. Each lead should verify the inherited files and share changes for team review.
+
+{\small\begin{tabularx}{\linewidth}{@{}L{0.16\linewidth}L{0.19\linewidth}Y@{}}
+\toprule
+\textbf{Member} & \textbf{Proposed lead} & \textbf{Specific responsibility and handoff}\\
+\midrule
+Sane Wu & Integration and DRO & Freeze the primary analysis, check the Wasserstein reformulation and radius selection, coordinate results, and assemble the final narrative.\\
+Cia Chen & Data and provenance & Independently audit French files, units, dates, missing codes, and 202609 vintage; document research-portfolio and execution-cost limitations.\\
+Yiyang Luo & Prediction models & Re-run the four predictors, verify train-only scaling and completed-label filters, prepare model-error and forecast-disagreement figures.\\
+Cynthia Cui & Backtest and inference & Audit next-close holdings, drift and costs; run cost/CVaR sensitivity, model-specific residual scenarios, and paired block-bootstrap comparisons.\\
+Chern Hui Er & Prototype and presentation & Build the local dashboard and figures, prepare the demonstration and slides, and check that displayed results match saved reports.\\
+\bottomrule
+\end{tabularx}}
+
+\section{Milestones and reporting rules}
+Aim for a minimal reproducible prototype by \textbf{December 4}; presentation is scheduled for \textbf{December 7--11 or 14--18}. The final report is due \textbf{December 18, 2026, 11:59 p.m. Pacific}. Earlier internal milestones have passed, so prioritize verified analysis and a working demo. The 2015--2025 results have already been inspected: keep existing test settings fixed and describe new test breakdowns as exploratory. Record AI assistance for code and drafting; the team is responsible for independent review and the submitted claims.
+
+\vfill
+{\footnotesize\emph{Project evidence:} frozen raw archives, scripts, validation and test reports in \texttt{Team5\_Portfolio\_Project}. Primary data: \href{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html}{Kenneth French Data Library}.}
+\end{document}

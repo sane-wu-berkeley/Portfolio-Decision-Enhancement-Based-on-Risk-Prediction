@@ -1,0 +1,58 @@
+combined_2015_2026 cost=0.001: 100/590
+combined_2015_2026 cost=0.001: 200/590
+combined_2015_2026 cost=0.001: 300/590
+combined_2015_2026 cost=0.001: 400/590
+combined_2015_2026 cost=0.001: 500/590
+combined_2015_2026 cost=0.001: 590/590
+combined_2015_2026 cost=0.001: 100/590
+combined_2015_2026 cost=0.001: 200/590
+combined_2015_2026 cost=0.001: 300/590
+combined_2015_2026 cost=0.001: 400/590
+combined_2015_2026 cost=0.001: 500/590
+combined_2015_2026 cost=0.001: 590/590
+historical_2015_2025 cost=0.001: 100/552
+historical_2015_2025 cost=0.001: 200/552
+historical_2015_2025 cost=0.001: 300/552
+historical_2015_2025 cost=0.001: 400/552
+historical_2015_2025 cost=0.001: 500/552
+historical_2015_2025 cost=0.001: 552/552
+short_2026 cost=0.001: 37/37
+combined_2015_2026 cost=0: 100/590
+combined_2015_2026 cost=0: 200/590
+combined_2015_2026 cost=0: 300/590
+combined_2015_2026 cost=0: 400/590
+combined_2015_2026 cost=0: 500/590
+combined_2015_2026 cost=0: 590/590
+combined_2015_2026 cost=0.0005: 100/590
+combined_2015_2026 cost=0.0005: 200/590
+combined_2015_2026 cost=0.0005: 300/590
+combined_2015_2026 cost=0.0005: 400/590
+combined_2015_2026 cost=0.0005: 500/590
+combined_2015_2026 cost=0.0005: 590/590
+combined_2015_2026 cost=0.0025: 100/590
+combined_2015_2026 cost=0.0025: 200/590
+combined_2015_2026 cost=0.0025: 300/590
+combined_2015_2026 cost=0.0025: 400/590
+combined_2015_2026 cost=0.0025: 500/590
+combined_2015_2026 cost=0.0025: 590/590
+{
+  "selected_validation_policy": "dro_pca_ridge",
+  "dro_radius": 0.00025,
+  "baseline_reproduction": {
+    "equal": {
+      "terminal_wealth": 0.0,
+      "cvar_95_net_loss": 0.0,
+      "mean_l1_turnover": 0.0
+    },
+    "nominal_ridge": {
+      "terminal_wealth": 0.0,
+      "cvar_95_net_loss": 0.0,
+      "mean_l1_turnover": 0.0
+    }
+  },
+  "test_decisions": {
+    "combined_2015_2026": 590,
+    "historical_2015_2025": 552,
+    "short_2026": 37
+  }
+}

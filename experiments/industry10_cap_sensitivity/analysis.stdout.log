@@ -1,0 +1,17 @@
+{
+  "cap20": {
+    "equal": 3.7607,
+    "nominal_ridge": 3.5307,
+    "dro_ridge": 3.4931
+  },
+  "cap30": {
+    "equal": 3.7607,
+    "nominal_ridge": 2.8099,
+    "dro_ridge": 2.8452
+  },
+  "no_cap": {
+    "equal": 3.7607,
+    "nominal_ridge": 2.797,
+    "dro_ridge": 2.7232
+  }
+}

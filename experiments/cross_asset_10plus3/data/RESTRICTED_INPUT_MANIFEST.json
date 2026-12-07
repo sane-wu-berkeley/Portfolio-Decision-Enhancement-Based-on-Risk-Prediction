@@ -1,0 +1,14 @@
+{
+  "train_validation_returns.csv": {
+    "rows": 3772,
+    "min": "2000-01-04",
+    "max": "2014-12-31",
+    "sha256": "33fad23c72c779c4f7f6902ee654b51a0ef45b4132f4913613e6cc56eca1949b"
+  },
+  "train_validation_vix.csv": {
+    "rows": 6522,
+    "min": "1990-01-02",
+    "max": "2014-12-31",
+    "sha256": "fc082df10d99456c4ce5e6cd9d99a80acc29f0212d6dcc7c725af9f9cdcac130"
+  }
+}

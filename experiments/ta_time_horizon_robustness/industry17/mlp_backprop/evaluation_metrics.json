@@ -1,0 +1,94 @@
+{
+  "universe": "industry17",
+  "phase": "evaluation",
+  "source_max": "2026-09-30",
+  "architecture": {
+    "hidden_layer_sizes": [
+      16
+    ],
+    "activation": "relu",
+    "solver": "adam",
+    "alpha": 10.0,
+    "max_iter": 120,
+    "early_stopping": true,
+    "validation_fraction": 0.1,
+    "n_iter_no_change": 8,
+    "random_state": 42,
+    "target": "log_h_day_daily_RMS"
+  },
+  "horizons": {
+    "1": {
+      "dates": 2951,
+      "asset_rows": 50167,
+      "trailing_mae": 0.008853100643849542,
+      "mlp_mae": 0.006644957296114657,
+      "mlp_rmse": 0.011033918693784313
+    },
+    "2": {
+      "dates": 2950,
+      "asset_rows": 50150,
+      "trailing_mae": 0.007098697077669037,
+      "mlp_mae": 0.0053785991878910425,
+      "mlp_rmse": 0.008803684250071471
+    },
+    "5": {
+      "dates": 2947,
+      "asset_rows": 50099,
+      "trailing_mae": 0.00524468065585872,
+      "mlp_mae": 0.004122725093211671,
+      "mlp_rmse": 0.0070357033179175915
+    },
+    "10": {
+      "dates": 2942,
+      "asset_rows": 50014,
+      "trailing_mae": 0.004435125699843504,
+      "mlp_mae": 0.0035805922454221523,
+      "mlp_rmse": 0.006246977828209399
+    },
+    "15": {
+      "dates": 2937,
+      "asset_rows": 49929,
+      "trailing_mae": 0.0041446466099990574,
+      "mlp_mae": 0.003454331746942913,
+      "mlp_rmse": 0.006322155763259985
+    },
+    "20": {
+      "dates": 2932,
+      "asset_rows": 49844,
+      "trailing_mae": 0.004013389861591043,
+      "mlp_mae": 0.003252835175371675,
+      "mlp_rmse": 0.00587959129104449
+    },
+    "30": {
+      "dates": 2922,
+      "asset_rows": 49674,
+      "trailing_mae": 0.003922645951061489,
+      "mlp_mae": 0.0031884350761114916,
+      "mlp_rmse": 0.005745489411434206
+    }
+  },
+  "windows": {
+    "3": {
+      "dates": 2947,
+      "asset_rows": 50099,
+      "trailing_mae": 0.00524468065585872,
+      "mlp_mae": 0.004157474449531151,
+      "mlp_rmse": 0.007043027905302592
+    },
+    "5": {
+      "dates": 2947,
+      "asset_rows": 50099,
+      "trailing_mae": 0.00524468065585872,
+      "mlp_mae": 0.004122725093211671,
+      "mlp_rmse": 0.0070357033179175915
+    },
+    "10": {
+      "dates": 2947,
+      "asset_rows": 50099,
+      "trailing_mae": 0.00524468065585872,
+      "mlp_mae": 0.003994756714102698,
+      "mlp_rmse": 0.006399405052223844
+    }
+  },
+  "blocks": {}
+}

@@ -1,0 +1,13 @@
+{
+  "matrix_cells": 16,
+  "regimes": {
+    "high": 329,
+    "low": 223
+  },
+  "diagnostic_groups": [
+    "realized_cross_industry_dispersion",
+    "rolling_nominal_loss",
+    "rolling_nominal_turnover",
+    "prior_error_state"
+  ]
+}

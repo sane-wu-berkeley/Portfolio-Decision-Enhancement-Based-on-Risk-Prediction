@@ -1,0 +1,267 @@
+{
+  "validation_period": [
+    "2010-01-04",
+    "2014-12-22"
+  ],
+  "features": [
+    "momentum_5",
+    "volatility_5",
+    "momentum_20",
+    "volatility_20",
+    "momentum_60",
+    "volatility_60",
+    "cross_momentum_5_mean",
+    "cross_momentum_5_std"
+  ],
+  "monthly_refits": 60,
+  "training_window": "Previous five calendar years of decision dates, completed outcomes only at each refit close",
+  "random_forest_scaling": "None; forest inputs and targets remain in source decimal units",
+  "mlp_scaling": "StandardScaler for features and mean/SD scaling for targets, fitted only on each eligible training window; predictions inverse-transformed to decimal returns",
+  "mlp_fit": "One hidden layer of eight tanh units, lbfgs solver, 800-iteration/function-call cap, fixed seed, no internal random validation split",
+  "selection_rule": "Lowest pooled 2010-2014 validation MAE within each model family; tie breaks by RMSE then configuration name",
+  "model_candidates": {
+    "random_forest": {
+      "shallow": {
+        "n_estimators": 40,
+        "max_depth": 5,
+        "min_samples_leaf": 20
+      },
+      "moderate": {
+        "n_estimators": 40,
+        "max_depth": 8,
+        "min_samples_leaf": 10
+      }
+    },
+    "mlp": {
+      "regularized": {
+        "hidden_layer_sizes": [
+          8
+        ],
+        "alpha": 10.0
+      },
+      "more_regularized": {
+        "hidden_layer_sizes": [
+          8
+        ],
+        "alpha": 100.0
+      }
+    }
+  },
+  "fit_counts": {
+    "random_forest": {
+      "shallow": 600,
+      "moderate": 600
+    },
+    "mlp": {
+      "regularized": 600,
+      "more_regularized": 600
+    }
+  },
+  "mlp_convergence_warnings": {
+    "regularized": 0,
+    "more_regularized": 0
+  },
+  "selected": {
+    "random_forest": {
+      "configuration": "shallow",
+      "overall": {
+        "n": 12520,
+        "mae": 0.018244394136162325,
+        "rmse": 0.024940149128994928,
+        "mean_error_actual_minus_prediction": 0.0011993443171741745
+      },
+      "by_industry": {
+        "Durbl": {
+          "n": 1252,
+          "mae": 0.02812844090630965,
+          "rmse": 0.03673531097811943,
+          "mean_error_actual_minus_prediction": 0.0021278096097409847
+        },
+        "Enrgy": {
+          "n": 1252,
+          "mae": 0.02267545557824449,
+          "rmse": 0.03123832270975156,
+          "mean_error_actual_minus_prediction": -0.002128190419720807
+        },
+        "HiTec": {
+          "n": 1252,
+          "mae": 0.01924417311690289,
+          "rmse": 0.02517376347036029,
+          "mean_error_actual_minus_prediction": 0.0016408681036136576
+        },
+        "Hlth": {
+          "n": 1252,
+          "mae": 0.015463438383419247,
+          "rmse": 0.020500584489437514,
+          "mean_error_actual_minus_prediction": 0.002275314082991246
+        },
+        "Manuf": {
+          "n": 1252,
+          "mae": 0.018864794959001858,
+          "rmse": 0.02557649864648219,
+          "mean_error_actual_minus_prediction": 0.0022988583462342574
+        },
+        "NoDur": {
+          "n": 1252,
+          "mae": 0.012860559604689958,
+          "rmse": 0.017018016440136886,
+          "mean_error_actual_minus_prediction": 0.0009381086690747434
+        },
+        "Other": {
+          "n": 1252,
+          "mae": 0.019985046632317066,
+          "rmse": 0.026474445418093892,
+          "mean_error_actual_minus_prediction": 0.0017665269007830497
+        },
+        "Shops": {
+          "n": 1252,
+          "mae": 0.014819248854474545,
+          "rmse": 0.019364583077088673,
+          "mean_error_actual_minus_prediction": 0.001292706776931008
+        },
+        "Telcm": {
+          "n": 1252,
+          "mae": 0.016547371645153484,
+          "rmse": 0.021729578035248814,
+          "mean_error_actual_minus_prediction": 0.0008550904146630242
+        },
+        "Utils": {
+          "n": 1252,
+          "mae": 0.013855411681110038,
+          "rmse": 0.018680848739063897,
+          "mean_error_actual_minus_prediction": 0.0009263506874305813
+        }
+      }
+    },
+    "mlp": {
+      "configuration": "more_regularized",
+      "overall": {
+        "n": 12520,
+        "mae": 0.018099007086234124,
+        "rmse": 0.024676270530238666,
+        "mean_error_actual_minus_prediction": 0.001185415939045645
+      },
+      "by_industry": {
+        "Durbl": {
+          "n": 1252,
+          "mae": 0.027664241769497982,
+          "rmse": 0.03620312912455272,
+          "mean_error_actual_minus_prediction": 0.001531126129410168
+        },
+        "Enrgy": {
+          "n": 1252,
+          "mae": 0.022367656957639773,
+          "rmse": 0.030471319283939202,
+          "mean_error_actual_minus_prediction": -0.0006036439777801629
+        },
+        "HiTec": {
+          "n": 1252,
+          "mae": 0.01881166614293269,
+          "rmse": 0.024809125741681988,
+          "mean_error_actual_minus_prediction": 0.000839754240882292
+        },
+        "Hlth": {
+          "n": 1252,
+          "mae": 0.015319511774522412,
+          "rmse": 0.02015542043501639,
+          "mean_error_actual_minus_prediction": 0.0020972958194678992
+        },
+        "Manuf": {
+          "n": 1252,
+          "mae": 0.018755539670147682,
+          "rmse": 0.02542534320400269,
+          "mean_error_actual_minus_prediction": 0.0010595555970218111
+        },
+        "NoDur": {
+          "n": 1252,
+          "mae": 0.012815589917111975,
+          "rmse": 0.01694984642033923,
+          "mean_error_actual_minus_prediction": 0.0008649289009849964
+        },
+        "Other": {
+          "n": 1252,
+          "mae": 0.01995802339131385,
+          "rmse": 0.026498713724736323,
+          "mean_error_actual_minus_prediction": 0.0022522179383937086
+        },
+        "Shops": {
+          "n": 1252,
+          "mae": 0.015014773066330025,
+          "rmse": 0.019591339274834172,
+          "mean_error_actual_minus_prediction": 0.001226108929749292
+        },
+        "Telcm": {
+          "n": 1252,
+          "mae": 0.01641949710493686,
+          "rmse": 0.02153362020442959,
+          "mean_error_actual_minus_prediction": 0.0013522200620246175
+        },
+        "Utils": {
+          "n": 1252,
+          "mae": 0.013863571067908004,
+          "rmse": 0.018569791303441364,
+          "mean_error_actual_minus_prediction": 0.0012345957503018278
+        }
+      }
+    }
+  },
+  "candidate_overall_metrics": {
+    "random_forest": {
+      "shallow": {
+        "n": 12520,
+        "mae": 0.018244394136162325,
+        "rmse": 0.024940149128994928,
+        "mean_error_actual_minus_prediction": 0.0011993443171741745
+      },
+      "moderate": {
+        "n": 12520,
+        "mae": 0.018483287561718627,
+        "rmse": 0.025275145710522057,
+        "mean_error_actual_minus_prediction": 0.0014956158052431385
+      }
+    },
+    "mlp": {
+      "regularized": {
+        "n": 12520,
+        "mae": 0.019084245660519687,
+        "rmse": 0.026203568814183176,
+        "mean_error_actual_minus_prediction": 0.001657456615100125
+      },
+      "more_regularized": {
+        "n": 12520,
+        "mae": 0.018099007086234124,
+        "rmse": 0.024676270530238666,
+        "mean_error_actual_minus_prediction": 0.001185415939045645
+      }
+    }
+  },
+  "baseline_same_rows": {
+    "n": 12520,
+    "mae": 0.018140403775750484,
+    "rmse": 0.024708497501921573,
+    "mean_error_actual_minus_prediction": 0.0012478896870049875
+  },
+  "ridge_same_rows": {
+    "n": 12520,
+    "mae": 0.018095988471807743,
+    "rmse": 0.024683443121617445,
+    "mean_error_actual_minus_prediction": 0.0011834864025579254
+  },
+  "first_refit": {
+    "month": "2010-01",
+    "refit_date": "2010-01-04",
+    "window_start": "2005-01-04",
+    "completed_labels_per_industry": 1252
+  },
+  "last_refit": {
+    "month": "2014-12",
+    "refit_date": "2014-12-01",
+    "window_start": "2009-12-01",
+    "completed_labels_per_industry": 1247
+  },
+  "test_period_used": false,
+  "library_versions": {
+    "numpy": "2.5.5",
+    "scikit_learn": "1.9.1"
+  }
+}

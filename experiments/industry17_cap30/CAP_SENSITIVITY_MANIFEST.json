@@ -1,0 +1,25 @@
+{
+  "design": "Matched 17-industry 20%-versus-30% single-industry cap sensitivity",
+  "changed_parameter": {
+    "asset_cap": {
+      "from": 0.2,
+      "to": 0.3
+    }
+  },
+  "unchanged_settings": [
+    "data vintage",
+    "risk target",
+    "training dates",
+    "validation dates",
+    "test dates",
+    "forecast model settings",
+    "DRO radius",
+    "K-means K",
+    "CVaR confidence",
+    "cost grid"
+  ],
+  "parent_frozen_params_sha256": "28fec1a8b7a38b3b6c2d48f88ad696446afaeefb272166748a5782a95c76cf22",
+  "parent_validation_forecasts_sha256": "68127f4750cef20bda2c2a2520849f33d22c379e7ebf5da66ea9ff21829d7e72",
+  "parent_test_forecasts_sha256": "00b663c23ca132c5fc310bb10f1d17d8d90abb221c8fac6fe3caa962f7813b68",
+  "radius_note": "The 0.00025 DRO radius was selected under the earlier 20% cap and is not reselected here."
+}

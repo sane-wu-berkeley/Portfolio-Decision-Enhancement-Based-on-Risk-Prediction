@@ -1,0 +1,10 @@
+{
+  "industry_dates": 6726,
+  "start": "2000-01-03",
+  "end": "2026-09-30",
+  "industry_2026_days": 187,
+  "vix_source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+  "vix_sha256": "2ca6080f7be64148aa2982e7d1f32288f36610f35a50dc7637831fbcb12cda8b",
+  "industry_source": "frozen 202609 CRSP archive in data/raw",
+  "industry_file_sha256": "c036ccc72e0e69a82588dbb9dfaa3c0e400795175215d17f9b7c7d3699c76d04"
+}

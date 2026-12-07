@@ -1,0 +1,82 @@
+{
+  "15%": {
+    "wealth_difference": {
+      "estimate": -0.0836491510180255,
+      "lower_95": -0.6900268913971462,
+      "upper_95": 1.0819193324168959,
+      "excludes_zero": false
+    },
+    "cvar_difference": {
+      "estimate": 0.0028379312658045677,
+      "lower_95": 0.0012915094473056109,
+      "upper_95": 0.004169540865236171,
+      "excludes_zero": true
+    },
+    "turnover_difference": {
+      "estimate": -0.02440481183815105,
+      "lower_95": -0.03603888823747059,
+      "upper_95": -0.01297457345478463,
+      "excludes_zero": true
+    }
+  },
+  "20%": {
+    "wealth_difference": {
+      "estimate": 0.01646467245830996,
+      "lower_95": -0.9528381601376495,
+      "upper_95": 1.8947685863162402,
+      "excludes_zero": false
+    },
+    "cvar_difference": {
+      "estimate": 0.004710090774647048,
+      "lower_95": 0.0022125422080429375,
+      "upper_95": 0.006823641360111892,
+      "excludes_zero": true
+    },
+    "turnover_difference": {
+      "estimate": -0.04687658636662203,
+      "lower_95": -0.06344329741602084,
+      "upper_95": -0.03092319813562625,
+      "excludes_zero": true
+    }
+  },
+  "30%": {
+    "wealth_difference": {
+      "estimate": 0.20631609881761426,
+      "lower_95": -1.0472000264825707,
+      "upper_95": 2.361619941512512,
+      "excludes_zero": false
+    },
+    "cvar_difference": {
+      "estimate": 0.007136029443238649,
+      "lower_95": 0.0036647788170265016,
+      "upper_95": 0.01020154788450626,
+      "excludes_zero": true
+    },
+    "turnover_difference": {
+      "estimate": -0.05322393634619314,
+      "lower_95": -0.0679203420207643,
+      "upper_95": -0.038594643120200195,
+      "excludes_zero": true
+    }
+  },
+  "none": {
+    "wealth_difference": {
+      "estimate": 0.49203044131615137,
+      "lower_95": -1.1033631591016142,
+      "upper_95": 3.0597104808406432,
+      "excludes_zero": false
+    },
+    "cvar_difference": {
+      "estimate": 0.007340062794595398,
+      "lower_95": 0.0013118328939390686,
+      "upper_95": 0.012117536260801132,
+      "excludes_zero": true
+    },
+    "turnover_difference": {
+      "estimate": -0.06255263799037054,
+      "lower_95": -0.07951387832233549,
+      "upper_95": -0.0463632425711239,
+      "excludes_zero": true
+    }
+  }
+}

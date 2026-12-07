@@ -1,0 +1,217 @@
+{
+  "warning": "Different industry partitions and targets; side-by-side values are descriptive, not paired treatment effects.",
+  "forecast": {
+    "combined_2015_2026": {
+      "trailing_5d": {
+        "industry10_mae": 0.0047091791785666024,
+        "industry17_mae": 0.00524468065585872,
+        "industry10_qlike": -7.381209497429869,
+        "industry17_qlike": -7.131840879267184
+      },
+      "ridge": {
+        "industry10_mae": 0.003746359119748354,
+        "industry17_mae": 0.00402385730057582,
+        "industry10_qlike": -7.749494936505473,
+        "industry17_qlike": -7.665214684477382
+      },
+      "gradient_boosting": {
+        "industry10_mae": 0.004058336209205392,
+        "industry17_mae": 0.004413405053962067,
+        "industry10_qlike": -7.724187130636148,
+        "industry17_qlike": -7.532502425078614
+      },
+      "mlp": {
+        "industry10_mae": 0.003840452154857799,
+        "industry17_mae": 0.004122725093211671,
+        "industry10_qlike": -7.154222213581593,
+        "industry17_qlike": -7.587573386807718
+      },
+      "lasso": {
+        "industry10_mae": 0.0036507272711136054,
+        "industry17_mae": 0.004125173309528583,
+        "industry10_qlike": -7.87774168122754,
+        "industry17_qlike": -7.630124433906779
+      },
+      "pca2": {
+        "industry10_mae": 0.0037204531752705267,
+        "industry17_mae": 0.004028297334003131,
+        "industry10_qlike": -7.855732602767961,
+        "industry17_qlike": -7.649298720778066
+      },
+      "pca3": {
+        "industry10_mae": 0.003718315657562426,
+        "industry17_mae": 0.004017614732510401,
+        "industry10_qlike": -7.856705391626418,
+        "industry17_qlike": -7.660888302636044
+      }
+    },
+    "historical_2015_2025": {
+      "trailing_5d": {
+        "industry10_mae": 0.004686120015339365,
+        "industry17_mae": 0.0052167918511869145,
+        "industry10_qlike": -7.390453071274644,
+        "industry17_qlike": -7.139859466854723
+      },
+      "ridge": {
+        "industry10_mae": 0.003749632208836432,
+        "industry17_mae": 0.004017318606405413,
+        "industry10_qlike": -7.750692217538604,
+        "industry17_qlike": -7.679760313010168
+      },
+      "gradient_boosting": {
+        "industry10_mae": 0.004075945932576396,
+        "industry17_mae": 0.004421966193104134,
+        "industry10_qlike": -7.7278101920854585,
+        "industry17_qlike": -7.541501418423249
+      },
+      "mlp": {
+        "industry10_mae": 0.0038494725167928564,
+        "industry17_mae": 0.004125393344325446,
+        "industry10_qlike": -7.116655386959108,
+        "industry17_qlike": -7.5965745024496965
+      },
+      "lasso": {
+        "industry10_mae": 0.0036509459781767736,
+        "industry17_mae": 0.004117058717940091,
+        "industry10_qlike": -7.887951629329867,
+        "industry17_qlike": -7.643952376600912
+      },
+      "pca2": {
+        "industry10_mae": 0.00371932089951505,
+        "industry17_mae": 0.004012769795530432,
+        "industry10_qlike": -7.869543500619975,
+        "industry17_qlike": -7.667322645469679
+      },
+      "pca3": {
+        "industry10_mae": 0.0037159068099238057,
+        "industry17_mae": 0.004001079734839888,
+        "industry10_qlike": -7.871449238452746,
+        "industry17_qlike": -7.679572747348144
+      }
+    },
+    "short_2026": {
+      "trailing_5d": {
+        "industry10_mae": 0.005061563960260174,
+        "industry17_mae": 0.005670870897417907,
+        "industry10_qlike": -7.239951346851711,
+        "industry17_qlike": -7.009302684421147
+      },
+      "ridge": {
+        "industry10_mae": 0.0036963405318056813,
+        "industry17_mae": 0.00412378010762194,
+        "industry10_qlike": -7.7311983655792735,
+        "industry17_qlike": -7.442931764468053
+      },
+      "gradient_boosting": {
+        "industry10_mae": 0.003789228502883863,
+        "industry17_mae": 0.004282575712155684,
+        "industry10_qlike": -7.668820346278174,
+        "industry17_qlike": -7.3949818969501
+      },
+      "mlp": {
+        "industry10_mae": 0.003702605076888913,
+        "industry17_mae": 0.004081949498843151,
+        "industry10_qlike": -7.728309740862216,
+        "industry17_qlike": -7.450020426223681
+      },
+      "lasso": {
+        "industry10_mae": 0.0036473850405239682,
+        "industry17_mae": 0.004249178615240015,
+        "industry10_qlike": -7.721715623487018,
+        "industry17_qlike": -7.418809022348926
+      },
+      "pca2": {
+        "industry10_mae": 0.0037377563506277005,
+        "industry17_mae": 0.004265585573867687,
+        "industry10_qlike": -7.644677666532217,
+        "industry17_qlike": -7.373861285987989
+      },
+      "pca3": {
+        "industry10_mae": 0.003755127108216692,
+        "industry17_mae": 0.004270298730060903,
+        "industry10_qlike": -7.631393345650599,
+        "industry17_qlike": -7.375356954162747
+      }
+    }
+  },
+  "decision": {
+    "combined_2015_2026": {
+      "equal": {
+        "industry10_wealth": 3.7606863803086914,
+        "industry17_wealth": 3.8435901565128923,
+        "industry10_cvar": 0.06182055942193305,
+        "industry17_cvar": 0.06697822666253891
+      },
+      "nominal_trailing": {
+        "industry10_wealth": 2.868853003520791,
+        "industry17_wealth": 2.1031993096241366,
+        "industry10_cvar": 0.058128414440553874,
+        "industry17_cvar": 0.05797368119115776
+      },
+      "nominal_ridge": {
+        "industry10_wealth": 3.684524571824832,
+        "industry17_wealth": 3.427525307781769,
+        "industry10_cvar": 0.0571369377042613,
+        "industry17_cvar": 0.055265101353165154
+      },
+      "dro_ridge": {
+        "industry10_wealth": 3.6572701475035285,
+        "industry17_wealth": 3.346343144427267,
+        "industry10_cvar": 0.057131223286861016,
+        "industry17_cvar": 0.05548859769058475
+      }
+    },
+    "historical_2015_2025": {
+      "equal": {
+        "industry10_wealth": 3.518418980345478,
+        "industry17_wealth": 3.6370479564155733,
+        "industry10_cvar": 0.06365208674725926,
+        "industry17_cvar": 0.06889392398345866
+      },
+      "nominal_trailing": {
+        "industry10_wealth": 2.793191828171005,
+        "industry17_wealth": 1.9892475074302944,
+        "industry10_cvar": 0.05998946492076059,
+        "industry17_cvar": 0.05964097272769803
+      },
+      "nominal_ridge": {
+        "industry10_wealth": 3.501610352394189,
+        "industry17_wealth": 3.3169399254850602,
+        "industry10_cvar": 0.05912654554494943,
+        "industry17_cvar": 0.057125668502957194
+      },
+      "dro_ridge": {
+        "industry10_wealth": 3.4765901039705973,
+        "industry17_wealth": 3.2398178313914303,
+        "industry10_cvar": 0.05911986317100066,
+        "industry17_cvar": 0.057381591768428886
+      }
+    },
+    "short_2026": {
+      "equal": {
+        "industry10_wealth": 1.062944835835181,
+        "industry17_wealth": 1.0404077009702402,
+        "industry10_cvar": 0.018277045901214428,
+        "industry17_cvar": 0.02685332700799159
+      },
+      "nominal_trailing": {
+        "industry10_wealth": 1.0374620343782404,
+        "industry17_wealth": 1.0538458759493157,
+        "industry10_cvar": 0.020935183856642947,
+        "industry17_cvar": 0.022625055347138046
+      },
+      "nominal_ridge": {
+        "industry10_wealth": 1.0471942665653835,
+        "industry17_wealth": 1.0270110016231093,
+        "industry10_cvar": 0.021635516733184812,
+        "industry17_cvar": 0.026079901945844308
+      },
+      "dro_ridge": {
+        "industry10_wealth": 1.0478731803058159,
+        "industry17_wealth": 1.0288747259943831,
+        "industry10_cvar": 0.0216355166754455,
+        "industry17_cvar": 0.02648749885916013
+      }
+    }
+  }
+}

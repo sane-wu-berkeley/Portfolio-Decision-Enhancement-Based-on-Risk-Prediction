@@ -1,0 +1,170 @@
+{
+  "period": "validation",
+  "status": "validation",
+  "alpha": 0.95,
+  "cost": 0.001,
+  "decision_count": 150,
+  "first_decision": "2012-01-04",
+  "last_exit": "2014-12-30",
+  "metrics": {
+    "equal": {
+      "decisions": 150,
+      "final_wealth": 1.7155077992199186,
+      "mean_net_5d_return": 0.003743690168125248,
+      "annualized_excess_sharpe": 1.5871755792642475,
+      "cvar_net_5d_loss": 0.03344967659109807,
+      "daily_max_drawdown": -0.09068822356376915,
+      "mean_l1_turnover": 0.00790995658280528,
+      "mean_minus_half_cvar": -0.012981148127423788
+    },
+    "inverse_ridge": {
+      "decisions": 150,
+      "final_wealth": 1.7252765907899275,
+      "mean_net_5d_return": 0.003767342747516528,
+      "annualized_excess_sharpe": 1.6864331913609567,
+      "cvar_net_5d_loss": 0.03175084414101949,
+      "daily_max_drawdown": -0.07572175623953248,
+      "mean_l1_turnover": 0.03923034983811183,
+      "mean_minus_half_cvar": -0.012108079322993216
+    },
+    "uncapped_nominal_ridge": {
+      "decisions": 150,
+      "final_wealth": 1.6507715398383989,
+      "mean_net_5d_return": 0.0034443122847956542,
+      "annualized_excess_sharpe": 1.7486395648301596,
+      "cvar_net_5d_loss": 0.028092156614665104,
+      "daily_max_drawdown": -0.08534347028794964,
+      "mean_l1_turnover": 0.17076954177471265,
+      "mean_minus_half_cvar": -0.010601766022536898
+    },
+    "cap_nominal_trailing": {
+      "decisions": 150,
+      "final_wealth": 1.7109996796130937,
+      "mean_net_5d_return": 0.0037032898925329016,
+      "annualized_excess_sharpe": 1.716776331910226,
+      "cvar_net_5d_loss": 0.030406204929885564,
+      "daily_max_drawdown": -0.07422696946373397,
+      "mean_l1_turnover": 0.42289572638949113,
+      "mean_minus_half_cvar": -0.01149981257240988
+    },
+    "cap_nominal_ridge": {
+      "decisions": 150,
+      "final_wealth": 1.7656497966125082,
+      "mean_net_5d_return": 0.003906630851072796,
+      "annualized_excess_sharpe": 1.8680370813226186,
+      "cvar_net_5d_loss": 0.029494828063824932,
+      "daily_max_drawdown": -0.0754233840424825,
+      "mean_l1_turnover": 0.06198883220992753,
+      "mean_minus_half_cvar": -0.01084078318083967
+    },
+    "cap_nominal_gradient_boosting": {
+      "decisions": 150,
+      "final_wealth": 1.7260605108123603,
+      "mean_net_5d_return": 0.003755932614805239,
+      "annualized_excess_sharpe": 1.787773900248422,
+      "cvar_net_5d_loss": 0.030050281746269128,
+      "daily_max_drawdown": -0.0746052694687368,
+      "mean_l1_turnover": 0.12531733271338186,
+      "mean_minus_half_cvar": -0.011269208258329326
+    },
+    "cap_nominal_mlp": {
+      "decisions": 150,
+      "final_wealth": 1.729381524369286,
+      "mean_net_5d_return": 0.003768296221516024,
+      "annualized_excess_sharpe": 1.79733741068519,
+      "cvar_net_5d_loss": 0.029371012304328786,
+      "daily_max_drawdown": -0.07492030836797092,
+      "mean_l1_turnover": 0.055296838031919496,
+      "mean_minus_half_cvar": -0.01091720993064837
+    },
+    "cap_dro_ridge_0.0001": {
+      "decisions": 150,
+      "final_wealth": 1.7618897449933741,
+      "mean_net_5d_return": 0.0038920847177512066,
+      "annualized_excess_sharpe": 1.863443159375314,
+      "cvar_net_5d_loss": 0.029449637247976237,
+      "daily_max_drawdown": -0.07475559120404296,
+      "mean_l1_turnover": 0.06012794558415967,
+      "mean_minus_half_cvar": -0.010832733906236913
+    },
+    "cap_dro_ridge_0.00025": {
+      "decisions": 150,
+      "final_wealth": 1.7620745817549728,
+      "mean_net_5d_return": 0.0038926327051410133,
+      "annualized_excess_sharpe": 1.8649893438018457,
+      "cvar_net_5d_loss": 0.029395083118678902,
+      "daily_max_drawdown": -0.07410379684927482,
+      "mean_l1_turnover": 0.05617670625608821,
+      "mean_minus_half_cvar": -0.010804908854198438
+    },
+    "cap_dro_ridge_0.0005": {
+      "decisions": 150,
+      "final_wealth": 1.7564536757114777,
+      "mean_net_5d_return": 0.0038713445449763523,
+      "annualized_excess_sharpe": 1.8539829891737534,
+      "cvar_net_5d_loss": 0.02947196738327193,
+      "daily_max_drawdown": -0.07325526802656235,
+      "mean_l1_turnover": 0.052089507926588736,
+      "mean_minus_half_cvar": -0.010864639146659612
+    },
+    "cap_dro_ridge_0.001": {
+      "decisions": 150,
+      "final_wealth": 1.7494110543329215,
+      "mean_net_5d_return": 0.0038445092350179915,
+      "annualized_excess_sharpe": 1.8407519890533615,
+      "cvar_net_5d_loss": 0.029519114729974483,
+      "daily_max_drawdown": -0.07239896818611846,
+      "mean_l1_turnover": 0.049854160646863516,
+      "mean_minus_half_cvar": -0.01091504812996925
+    }
+  },
+  "paired_intervals": {
+    "cap_nominal_ridge_minus_equal_mean_net": [
+      0.0001629406829475477,
+      -0.0005207769482319521,
+      0.0008991257068175614
+    ],
+    "cap_nominal_trailing_minus_equal_mean_net": [
+      -4.0400275592346415e-05,
+      -0.0005362613141554805,
+      0.0004831464057029396
+    ],
+    "cap_nominal_gradient_boosting_minus_equal_mean_net": [
+      1.224244667999086e-05,
+      -0.000649375743257087,
+      0.0006959412688089452
+    ],
+    "cap_nominal_mlp_minus_equal_mean_net": [
+      2.4606053390775855e-05,
+      -0.0006454039912937316,
+      0.0007470274715542296
+    ],
+    "cap_dro_ridge_0.0005_minus_equal_mean_net": [
+      0.0001276543768511044,
+      -0.0005228912672841636,
+      0.0008455755958077386
+    ],
+    "cap_dro_ridge_0.0001_minus_capped_nominal_ridge_mean_net": [
+      -1.454613332158905e-05,
+      -4.948356730947003e-05,
+      1.690099131719715e-05
+    ],
+    "cap_dro_ridge_0.00025_minus_capped_nominal_ridge_mean_net": [
+      -1.3998145931782465e-05,
+      -8.230772908164457e-05,
+      4.117185393617386e-05
+    ],
+    "cap_dro_ridge_0.0005_minus_capped_nominal_ridge_mean_net": [
+      -3.5286306096443305e-05,
+      -0.00012136364207273715,
+      4.3302837735113396e-05
+    ],
+    "cap_dro_ridge_0.001_minus_capped_nominal_ridge_mean_net": [
+      -6.212161605480438e-05,
+      -0.0001682756104468231,
+      4.002065874471609e-05
+    ]
+  },
+  "selected_radius": 0.00025,
+  "selection_criterion": "max mean net 5d return minus 0.5 times net-loss CVaR95"
+}

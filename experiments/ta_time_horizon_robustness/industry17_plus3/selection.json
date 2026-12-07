@@ -1,0 +1,566 @@
+{
+  "source_max": "2014-12-31",
+  "block": {
+    "2000-2004": {
+      "alpha": 1000.0,
+      "validation_grid": [
+        {
+          "alpha": 1.0,
+          "dates": 252,
+          "industry_rows": 5040,
+          "trailing_mae": 0.0035561343937524346,
+          "trailing_qlike": -8.097146138993205,
+          "ridge_mae": 0.002830481417418224,
+          "ridge_qlike": -8.366957502464945
+        },
+        {
+          "alpha": 10.0,
+          "dates": 252,
+          "industry_rows": 5040,
+          "trailing_mae": 0.0035561343937524346,
+          "trailing_qlike": -8.097146138993205,
+          "ridge_mae": 0.002828779874312799,
+          "ridge_qlike": -8.367166801725832
+        },
+        {
+          "alpha": 100.0,
+          "dates": 252,
+          "industry_rows": 5040,
+          "trailing_mae": 0.0035561343937524346,
+          "trailing_qlike": -8.097146138993205,
+          "ridge_mae": 0.0028134393488067505,
+          "ridge_qlike": -8.369066983855943
+        },
+        {
+          "alpha": 1000.0,
+          "dates": 252,
+          "industry_rows": 5040,
+          "trailing_mae": 0.0035561343937524346,
+          "trailing_qlike": -8.097146138993205,
+          "ridge_mae": 0.00273286438800304,
+          "ridge_qlike": -8.379031548805147
+        }
+      ],
+      "scored_year": {
+        "dates": 252,
+        "industry_rows": 5040,
+        "trailing_mae": 0.002988205305508144,
+        "trailing_qlike": -8.153344960085136,
+        "ridge_mae": 0.002303138883977456,
+        "ridge_qlike": -8.646419980136551
+      }
+    },
+    "2005-2009": {
+      "alpha": 1.0,
+      "validation_grid": [
+        {
+          "alpha": 1.0,
+          "dates": 253,
+          "industry_rows": 5060,
+          "trailing_mae": 0.007339882720216096,
+          "trailing_qlike": -6.717044802580975,
+          "ridge_mae": 0.0069050915445666595,
+          "ridge_qlike": -6.8507164415889585
+        },
+        {
+          "alpha": 10.0,
+          "dates": 253,
+          "industry_rows": 5060,
+          "trailing_mae": 0.007339882720216096,
+          "trailing_qlike": -6.717044802580975,
+          "ridge_mae": 0.006907489396104319,
+          "ridge_qlike": -6.851059504667011
+        },
+        {
+          "alpha": 100.0,
+          "dates": 253,
+          "industry_rows": 5060,
+          "trailing_mae": 0.007339882720216096,
+          "trailing_qlike": -6.717044802580975,
+          "ridge_mae": 0.006944630779857796,
+          "ridge_qlike": -6.854471217146446
+        },
+        {
+          "alpha": 1000.0,
+          "dates": 253,
+          "industry_rows": 5060,
+          "trailing_mae": 0.007339882720216096,
+          "trailing_qlike": -6.717044802580975,
+          "ridge_mae": 0.007421964583832785,
+          "ridge_qlike": -6.868426407030272
+        }
+      ],
+      "scored_year": {
+        "dates": 252,
+        "industry_rows": 5040,
+        "trailing_mae": 0.005335898022161011,
+        "trailing_qlike": -7.312455680669091,
+        "ridge_mae": 0.004434876749874673,
+        "ridge_qlike": -7.600149487469792
+      }
+    },
+    "2010-2014": {
+      "alpha": 1000.0,
+      "validation_grid": [
+        {
+          "alpha": 1.0,
+          "dates": 252,
+          "industry_rows": 5040,
+          "trailing_mae": 0.003409321211918239,
+          "trailing_qlike": -7.919177801124246,
+          "ridge_mae": 0.0024541177861989545,
+          "ridge_qlike": -8.81565472768037
+        },
+        {
+          "alpha": 10.0,
+          "dates": 252,
+          "industry_rows": 5040,
+          "trailing_mae": 0.003409321211918239,
+          "trailing_qlike": -7.919177801124246,
+          "ridge_mae": 0.0024535154270342884,
+          "ridge_qlike": -8.816432179276045
+        },
+        {
+          "alpha": 100.0,
+          "dates": 252,
+          "industry_rows": 5040,
+          "trailing_mae": 0.003409321211918239,
+          "trailing_qlike": -7.919177801124246,
+          "ridge_mae": 0.002447947639430121,
+          "ridge_qlike": -8.82331081299521
+        },
+        {
+          "alpha": 1000.0,
+          "dates": 252,
+          "industry_rows": 5040,
+          "trailing_mae": 0.003409321211918239,
+          "trailing_qlike": -7.919177801124246,
+          "ridge_mae": 0.002435672042086097,
+          "ridge_qlike": -8.852589907803344
+        }
+      ],
+      "scored_year": {
+        "dates": 246,
+        "industry_rows": 4920,
+        "trailing_mae": 0.0030854176158827402,
+        "trailing_qlike": -8.013525699234707,
+        "ridge_mae": 0.0024226439248400044,
+        "ridge_qlike": -8.927636021597664
+      }
+    }
+  },
+  "windows": {
+    "3": {
+      "alpha": 100.0,
+      "validation_grid": [
+        {
+          "alpha": 1.0,
+          "dates": 1252,
+          "industry_rows": 25040,
+          "trailing_mae": 0.0038650734439546613,
+          "trailing_qlike": -7.764840447229345,
+          "ridge_mae": 0.0030041658227634737,
+          "ridge_qlike": -8.52755477448692
+        },
+        {
+          "alpha": 10.0,
+          "dates": 1252,
+          "industry_rows": 25040,
+          "trailing_mae": 0.0038650734439546613,
+          "trailing_qlike": -7.764840447229345,
+          "ridge_mae": 0.0030038951646509204,
+          "ridge_qlike": -8.527845736998271
+        },
+        {
+          "alpha": 100.0,
+          "dates": 1252,
+          "industry_rows": 25040,
+          "trailing_mae": 0.0038650734439546613,
+          "trailing_qlike": -7.764840447229345,
+          "ridge_mae": 0.0030024653305391956,
+          "ridge_qlike": -8.529770180406098
+        },
+        {
+          "alpha": 1000.0,
+          "dates": 1252,
+          "industry_rows": 25040,
+          "trailing_mae": 0.0038650734439546613,
+          "trailing_qlike": -7.764840447229345,
+          "ridge_mae": 0.003010120883484182,
+          "ridge_qlike": -8.532238757599343
+        }
+      ]
+    },
+    "5": {
+      "alpha": 10.0,
+      "validation_grid": [
+        {
+          "alpha": 1.0,
+          "dates": 1252,
+          "industry_rows": 25040,
+          "trailing_mae": 0.0038650734439546613,
+          "trailing_qlike": -7.764840447229345,
+          "ridge_mae": 0.002993348912713035,
+          "ridge_qlike": -8.536882820647275
+        },
+        {
+          "alpha": 10.0,
+          "dates": 1252,
+          "industry_rows": 25040,
+          "trailing_mae": 0.0038650734439546613,
+          "trailing_qlike": -7.764840447229345,
+          "ridge_mae": 0.0029933009423527192,
+          "ridge_qlike": -8.536992086596063
+        },
+        {
+          "alpha": 100.0,
+          "dates": 1252,
+          "industry_rows": 25040,
+          "trailing_mae": 0.0038650734439546613,
+          "trailing_qlike": -7.764840447229345,
+          "ridge_mae": 0.00299353360866722,
+          "ridge_qlike": -8.537621870315922
+        },
+        {
+          "alpha": 1000.0,
+          "dates": 1252,
+          "industry_rows": 25040,
+          "trailing_mae": 0.0038650734439546613,
+          "trailing_qlike": -7.764840447229345,
+          "ridge_mae": 0.0030072133643469514,
+          "ridge_qlike": -8.53544965018351
+        }
+      ]
+    },
+    "10": {
+      "alpha": 1.0,
+      "validation_grid": [
+        {
+          "alpha": 1.0,
+          "dates": 1252,
+          "industry_rows": 25040,
+          "trailing_mae": 0.0038650734439546613,
+          "trailing_qlike": -7.764840447229345,
+          "ridge_mae": 0.002985085075361327,
+          "ridge_qlike": -8.540309562189346
+        },
+        {
+          "alpha": 10.0,
+          "dates": 1252,
+          "industry_rows": 25040,
+          "trailing_mae": 0.0038650734439546613,
+          "trailing_qlike": -7.764840447229345,
+          "ridge_mae": 0.0029851971158850973,
+          "ridge_qlike": -8.540347727985887
+        },
+        {
+          "alpha": 100.0,
+          "dates": 1252,
+          "industry_rows": 25040,
+          "trailing_mae": 0.0038650734439546613,
+          "trailing_qlike": -7.764840447229345,
+          "ridge_mae": 0.002986300655812639,
+          "ridge_qlike": -8.540620939146878
+        },
+        {
+          "alpha": 1000.0,
+          "dates": 1252,
+          "industry_rows": 25040,
+          "trailing_mae": 0.0038650734439546613,
+          "trailing_qlike": -7.764840447229345,
+          "ridge_mae": 0.002995589883987269,
+          "ridge_qlike": -8.539740506049311
+        }
+      ]
+    }
+  },
+  "horizons": {
+    "1": {
+      "alpha": 1000.0,
+      "validation_grid": [
+        {
+          "alpha": 1.0,
+          "dates": 1256,
+          "industry_rows": 25120,
+          "trailing_mae": 0.0070121445638834795,
+          "trailing_qlike": 718864.8815466217,
+          "ridge_mae": 0.005286174814098581,
+          "ridge_qlike": -6.606881991273863
+        },
+        {
+          "alpha": 10.0,
+          "dates": 1256,
+          "industry_rows": 25120,
+          "trailing_mae": 0.0070121445638834795,
+          "trailing_qlike": 718864.8815466217,
+          "ridge_mae": 0.005286047949609818,
+          "ridge_qlike": -6.608667808451559
+        },
+        {
+          "alpha": 100.0,
+          "dates": 1256,
+          "industry_rows": 25120,
+          "trailing_mae": 0.0070121445638834795,
+          "trailing_qlike": 718864.8815466217,
+          "ridge_mae": 0.005285136605503348,
+          "ridge_qlike": -6.622085678355788
+        },
+        {
+          "alpha": 1000.0,
+          "dates": 1256,
+          "industry_rows": 25120,
+          "trailing_mae": 0.0070121445638834795,
+          "trailing_qlike": 718864.8815466217,
+          "ridge_mae": 0.005284935796742803,
+          "ridge_qlike": -6.668712531107817
+        }
+      ]
+    },
+    "2": {
+      "alpha": 100.0,
+      "validation_grid": [
+        {
+          "alpha": 1.0,
+          "dates": 1255,
+          "industry_rows": 25100,
+          "trailing_mae": 0.005602201626105899,
+          "trailing_qlike": 64418.11246234207,
+          "ridge_mae": 0.004171357884971545,
+          "ridge_qlike": -8.275247840455554
+        },
+        {
+          "alpha": 10.0,
+          "dates": 1255,
+          "industry_rows": 25100,
+          "trailing_mae": 0.005602201626105899,
+          "trailing_qlike": 64418.11246234207,
+          "ridge_mae": 0.004171199204165691,
+          "ridge_qlike": -8.275816769272058
+        },
+        {
+          "alpha": 100.0,
+          "dates": 1255,
+          "industry_rows": 25100,
+          "trailing_mae": 0.005602201626105899,
+          "trailing_qlike": 64418.11246234207,
+          "ridge_mae": 0.0041702407743979325,
+          "ridge_qlike": -8.280119893322636
+        },
+        {
+          "alpha": 1000.0,
+          "dates": 1255,
+          "industry_rows": 25100,
+          "trailing_mae": 0.005602201626105899,
+          "trailing_qlike": 64418.11246234207,
+          "ridge_mae": 0.004176330367826524,
+          "ridge_qlike": -8.291531779844599
+        }
+      ]
+    },
+    "5": {
+      "alpha": 10.0,
+      "validation_grid": [
+        {
+          "alpha": 1.0,
+          "dates": 1252,
+          "industry_rows": 25040,
+          "trailing_mae": 0.0038650734439546613,
+          "trailing_qlike": -7.764840447229345,
+          "ridge_mae": 0.002993348912713035,
+          "ridge_qlike": -8.536882820647275
+        },
+        {
+          "alpha": 10.0,
+          "dates": 1252,
+          "industry_rows": 25040,
+          "trailing_mae": 0.0038650734439546613,
+          "trailing_qlike": -7.764840447229345,
+          "ridge_mae": 0.0029933009423527192,
+          "ridge_qlike": -8.536992086596063
+        },
+        {
+          "alpha": 100.0,
+          "dates": 1252,
+          "industry_rows": 25040,
+          "trailing_mae": 0.0038650734439546613,
+          "trailing_qlike": -7.764840447229345,
+          "ridge_mae": 0.00299353360866722,
+          "ridge_qlike": -8.537621870315922
+        },
+        {
+          "alpha": 1000.0,
+          "dates": 1252,
+          "industry_rows": 25040,
+          "trailing_mae": 0.0038650734439546613,
+          "trailing_qlike": -7.764840447229345,
+          "ridge_mae": 0.0030072133643469514,
+          "ridge_qlike": -8.53544965018351
+        }
+      ]
+    },
+    "10": {
+      "alpha": 1.0,
+      "validation_grid": [
+        {
+          "alpha": 1.0,
+          "dates": 1247,
+          "industry_rows": 24940,
+          "trailing_mae": 0.003321492594832928,
+          "trailing_qlike": -8.340288635719386,
+          "ridge_mae": 0.0025877594760069043,
+          "ridge_qlike": -8.525684135316355
+        },
+        {
+          "alpha": 10.0,
+          "dates": 1247,
+          "industry_rows": 24940,
+          "trailing_mae": 0.003321492594832928,
+          "trailing_qlike": -8.340288635719386,
+          "ridge_mae": 0.0025878843779239204,
+          "ridge_qlike": -8.525680153237975
+        },
+        {
+          "alpha": 100.0,
+          "dates": 1247,
+          "industry_rows": 24940,
+          "trailing_mae": 0.003321492594832928,
+          "trailing_qlike": -8.340288635719386,
+          "ridge_mae": 0.0025896406953450765,
+          "ridge_qlike": -8.525385837077215
+        },
+        {
+          "alpha": 1000.0,
+          "dates": 1247,
+          "industry_rows": 24940,
+          "trailing_mae": 0.003321492594832928,
+          "trailing_qlike": -8.340288635719386,
+          "ridge_mae": 0.0026107817474231485,
+          "ridge_qlike": -8.51969407965683
+        }
+      ]
+    },
+    "15": {
+      "alpha": 100.0,
+      "validation_grid": [
+        {
+          "alpha": 1.0,
+          "dates": 1242,
+          "industry_rows": 24840,
+          "trailing_mae": 0.0031235826658244123,
+          "trailing_qlike": -8.345560114349315,
+          "ridge_mae": 0.002504050091207634,
+          "ridge_qlike": -8.506118569257607
+        },
+        {
+          "alpha": 10.0,
+          "dates": 1242,
+          "industry_rows": 24840,
+          "trailing_mae": 0.0031235826658244123,
+          "trailing_qlike": -8.345560114349315,
+          "ridge_mae": 0.002503956729226657,
+          "ridge_qlike": -8.506095300046598
+        },
+        {
+          "alpha": 100.0,
+          "dates": 1242,
+          "industry_rows": 24840,
+          "trailing_mae": 0.0031235826658244123,
+          "trailing_qlike": -8.345560114349315,
+          "ridge_mae": 0.0025038019555745114,
+          "ridge_qlike": -8.505690032533735
+        },
+        {
+          "alpha": 1000.0,
+          "dates": 1242,
+          "industry_rows": 24840,
+          "trailing_mae": 0.0031235826658244123,
+          "trailing_qlike": -8.345560114349315,
+          "ridge_mae": 0.002514181852575308,
+          "ridge_qlike": -8.50008918805693
+        }
+      ]
+    },
+    "20": {
+      "alpha": 100.0,
+      "validation_grid": [
+        {
+          "alpha": 1.0,
+          "dates": 1237,
+          "industry_rows": 24740,
+          "trailing_mae": 0.0030003992158550473,
+          "trailing_qlike": -8.354610855993714,
+          "ridge_mae": 0.0024979175128366647,
+          "ridge_qlike": -8.491291932980088
+        },
+        {
+          "alpha": 10.0,
+          "dates": 1237,
+          "industry_rows": 24740,
+          "trailing_mae": 0.0030003992158550473,
+          "trailing_qlike": -8.354610855993714,
+          "ridge_mae": 0.00249775367142628,
+          "ridge_qlike": -8.491248352992468
+        },
+        {
+          "alpha": 100.0,
+          "dates": 1237,
+          "industry_rows": 24740,
+          "trailing_mae": 0.0030003992158550473,
+          "trailing_qlike": -8.354610855993714,
+          "ridge_mae": 0.0024965560142597275,
+          "ridge_qlike": -8.490735064495524
+        },
+        {
+          "alpha": 1000.0,
+          "dates": 1237,
+          "industry_rows": 24740,
+          "trailing_mae": 0.0030003992158550473,
+          "trailing_qlike": -8.354610855993714,
+          "ridge_mae": 0.002497265492294654,
+          "ridge_qlike": -8.48535485188823
+        }
+      ]
+    },
+    "30": {
+      "alpha": 1000.0,
+      "validation_grid": [
+        {
+          "alpha": 1.0,
+          "dates": 1227,
+          "industry_rows": 24540,
+          "trailing_mae": 0.0028538293566854624,
+          "trailing_qlike": -8.372358839125459,
+          "ridge_mae": 0.0025486792815859,
+          "ridge_qlike": -8.466069365034233
+        },
+        {
+          "alpha": 10.0,
+          "dates": 1227,
+          "industry_rows": 24540,
+          "trailing_mae": 0.0028538293566854624,
+          "trailing_qlike": -8.372358839125459,
+          "ridge_mae": 0.0025482009303851214,
+          "ridge_qlike": -8.46600844729584
+        },
+        {
+          "alpha": 100.0,
+          "dates": 1227,
+          "industry_rows": 24540,
+          "trailing_mae": 0.0028538293566854624,
+          "trailing_qlike": -8.372358839125459,
+          "ridge_mae": 0.0025444465433379425,
+          "ridge_qlike": -8.465388314340734
+        },
+        {
+          "alpha": 1000.0,
+          "dates": 1227,
+          "industry_rows": 24540,
+          "trailing_mae": 0.0028538293566854624,
+          "trailing_qlike": -8.372358839125459,
+          "ridge_mae": 0.002531140575508681,
+          "ridge_qlike": -8.460178414464485
+        }
+      ]
+    }
+  }
+}

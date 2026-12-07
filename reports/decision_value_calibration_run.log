@@ -1,0 +1,11 @@
+validation cost=0.001 cvar=0.95: decision 1/150
+validation cost=0.001 cvar=0.95: decision 101/150
+validation cost=0.001 cvar=0.95: decision 1/150
+validation cost=0.001 cvar=0.95: decision 101/150
+validation cost=0.001 cvar=0.95: decision 1/150
+validation cost=0.001 cvar=0.95: decision 101/150
+validation cost=0.001 cvar=0.95: decision 1/150
+validation cost=0.001 cvar=0.95: decision 101/150
+validation cost=0.001 cvar=0.95: decision 1/150
+validation cost=0.001 cvar=0.95: decision 101/150
+Frozen shrinkage weight on ML average: 0.0

@@ -1,0 +1,22 @@
+{
+  "equal": {
+    "terminal_wealth": 0.0,
+    "cvar_95_net_loss": 0.0,
+    "mean_l1_turnover": 0.0
+  },
+  "nominal_trailing": {
+    "terminal_wealth": 0.0,
+    "cvar_95_net_loss": 0.0,
+    "mean_l1_turnover": 0.0
+  },
+  "nominal_ridge": {
+    "terminal_wealth": 0.0,
+    "cvar_95_net_loss": 0.0,
+    "mean_l1_turnover": 0.0
+  },
+  "dro_ridge": {
+    "terminal_wealth": 0.0,
+    "cvar_95_net_loss": 0.0,
+    "mean_l1_turnover": 0.0
+  }
+}

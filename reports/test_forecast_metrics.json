@@ -1,0 +1,302 @@
+{
+  "period": "2015-2025",
+  "model_settings_file": "config/frozen_models.json",
+  "monthly_refits": 132,
+  "first_refit": {
+    "month": "2015-01",
+    "refit_date": "2015-01-02",
+    "window_start": "2010-01-02",
+    "completed_labels_per_industry": 1252
+  },
+  "last_refit": {
+    "month": "2025-12",
+    "refit_date": "2025-12-01",
+    "window_start": "2020-12-01",
+    "completed_labels_per_industry": 1250
+  },
+  "mlp_convergence_warnings": 0,
+  "models": {
+    "rolling_mean": {
+      "overall": {
+        "n": 27600,
+        "mae": 0.020814013033384867,
+        "rmse": 0.03097162483195658,
+        "mean_error_actual_minus_prediction": -0.00013305350794060988
+      },
+      "by_industry": {
+        "Durbl": {
+          "n": 2760,
+          "mae": 0.03768914846964045,
+          "rmse": 0.05373152615387488,
+          "mean_error_actual_minus_prediction": 0.000579926476575543
+        },
+        "Enrgy": {
+          "n": 2760,
+          "mae": 0.029034514042226248,
+          "rmse": 0.041467283677186474,
+          "mean_error_actual_minus_prediction": 0.0002826709274905423
+        },
+        "HiTec": {
+          "n": 2760,
+          "mae": 0.02192226295406502,
+          "rmse": 0.029728963037184773,
+          "mean_error_actual_minus_prediction": 0.0003155909170448532
+        },
+        "Hlth": {
+          "n": 2760,
+          "mae": 0.017436662277103783,
+          "rmse": 0.023540729380147896,
+          "mean_error_actual_minus_prediction": -0.0005447720816303296
+        },
+        "Manuf": {
+          "n": 2760,
+          "mae": 0.017740526569224067,
+          "rmse": 0.025597961649559343,
+          "mean_error_actual_minus_prediction": -0.000238756115739917
+        },
+        "NoDur": {
+          "n": 2760,
+          "mae": 0.013824575321403635,
+          "rmse": 0.01978680824001551,
+          "mean_error_actual_minus_prediction": -0.0005831647462091531
+        },
+        "Other": {
+          "n": 2760,
+          "mae": 0.018756962241981603,
+          "rmse": 0.027333460647753063,
+          "mean_error_actual_minus_prediction": -0.00015313945231014024
+        },
+        "Shops": {
+          "n": 2760,
+          "mae": 0.01777721463401769,
+          "rmse": 0.024793014532144435,
+          "mean_error_actual_minus_prediction": -0.00023278909300481024
+        },
+        "Telcm": {
+          "n": 2760,
+          "mae": 0.017293383252184744,
+          "rmse": 0.023517236302041295,
+          "mean_error_actual_minus_prediction": -0.0006120198320768159
+        },
+        "Utils": {
+          "n": 2760,
+          "mae": 0.016664880572001443,
+          "rmse": 0.024211160259503168,
+          "mean_error_actual_minus_prediction": -0.0001440820795458713
+        }
+      }
+    },
+    "ridge": {
+      "overall": {
+        "n": 27600,
+        "mae": 0.020843998058663632,
+        "rmse": 0.031060732383389283,
+        "mean_error_actual_minus_prediction": -0.0003835897311635744
+      },
+      "by_industry": {
+        "Durbl": {
+          "n": 2760,
+          "mae": 0.03789652887801416,
+          "rmse": 0.054100531463213745,
+          "mean_error_actual_minus_prediction": -0.0006607884959646352
+        },
+        "Enrgy": {
+          "n": 2760,
+          "mae": 0.02905593245131347,
+          "rmse": 0.04137195904178891,
+          "mean_error_actual_minus_prediction": 9.891958925290017e-05
+        },
+        "HiTec": {
+          "n": 2760,
+          "mae": 0.021926247428655645,
+          "rmse": 0.029743549113603822,
+          "mean_error_actual_minus_prediction": -2.4638607264226464e-05
+        },
+        "Hlth": {
+          "n": 2760,
+          "mae": 0.017425861656967113,
+          "rmse": 0.023579961879889956,
+          "mean_error_actual_minus_prediction": -0.0007466941073890151
+        },
+        "Manuf": {
+          "n": 2760,
+          "mae": 0.017768427447165978,
+          "rmse": 0.025606648821030097,
+          "mean_error_actual_minus_prediction": -0.00010705895200636198
+        },
+        "NoDur": {
+          "n": 2760,
+          "mae": 0.013756459768683544,
+          "rmse": 0.019800193108498607,
+          "mean_error_actual_minus_prediction": -0.0007730520239962578
+        },
+        "Other": {
+          "n": 2760,
+          "mae": 0.018814374851128864,
+          "rmse": 0.027412986525729894,
+          "mean_error_actual_minus_prediction": -4.825600210974672e-05
+        },
+        "Shops": {
+          "n": 2760,
+          "mae": 0.017785659481571996,
+          "rmse": 0.024895943475920102,
+          "mean_error_actual_minus_prediction": -0.000529354987948112
+        },
+        "Telcm": {
+          "n": 2760,
+          "mae": 0.017329707458899935,
+          "rmse": 0.023710210336090276,
+          "mean_error_actual_minus_prediction": -0.0007793980159772981
+        },
+        "Utils": {
+          "n": 2760,
+          "mae": 0.016680781164235586,
+          "rmse": 0.02423404896549716,
+          "mean_error_actual_minus_prediction": -0.0002655757082329906
+        }
+      }
+    },
+    "random_forest": {
+      "overall": {
+        "n": 27600,
+        "mae": 0.02146999568934869,
+        "rmse": 0.03207914897749133,
+        "mean_error_actual_minus_prediction": -0.0001071415216545521
+      },
+      "by_industry": {
+        "Durbl": {
+          "n": 2760,
+          "mae": 0.04008413117990915,
+          "rmse": 0.05706848427686363,
+          "mean_error_actual_minus_prediction": -0.0001969766803135272
+        },
+        "Enrgy": {
+          "n": 2760,
+          "mae": 0.030240183448228125,
+          "rmse": 0.04297282907980592,
+          "mean_error_actual_minus_prediction": 0.0006970814657699725
+        },
+        "HiTec": {
+          "n": 2760,
+          "mae": 0.022115589383284617,
+          "rmse": 0.029961702654137046,
+          "mean_error_actual_minus_prediction": -0.0003036470081241967
+        },
+        "Hlth": {
+          "n": 2760,
+          "mae": 0.01781549425325933,
+          "rmse": 0.02398168041693928,
+          "mean_error_actual_minus_prediction": -0.0003107861640098515
+        },
+        "Manuf": {
+          "n": 2760,
+          "mae": 0.01807904437309785,
+          "rmse": 0.025981867378044025,
+          "mean_error_actual_minus_prediction": -0.00018035129784519556
+        },
+        "NoDur": {
+          "n": 2760,
+          "mae": 0.014218318890728767,
+          "rmse": 0.020449351479696926,
+          "mean_error_actual_minus_prediction": -0.00046652852676927476
+        },
+        "Other": {
+          "n": 2760,
+          "mae": 0.01929971130645846,
+          "rmse": 0.02816160102118958,
+          "mean_error_actual_minus_prediction": 0.00016074882449245318
+        },
+        "Shops": {
+          "n": 2760,
+          "mae": 0.018005424277225655,
+          "rmse": 0.02514515083259154,
+          "mean_error_actual_minus_prediction": -0.0002285637017321352
+        },
+        "Telcm": {
+          "n": 2760,
+          "mae": 0.01776285973878571,
+          "rmse": 0.024137621087034225,
+          "mean_error_actual_minus_prediction": 4.740079542710474e-06
+        },
+        "Utils": {
+          "n": 2760,
+          "mae": 0.01707920004250926,
+          "rmse": 0.024762974180471974,
+          "mean_error_actual_minus_prediction": -0.00024713220755647624
+        }
+      }
+    },
+    "mlp": {
+      "overall": {
+        "n": 27600,
+        "mae": 0.020858436123883394,
+        "rmse": 0.031075225830073407,
+        "mean_error_actual_minus_prediction": -0.00025607429134699234
+      },
+      "by_industry": {
+        "Durbl": {
+          "n": 2760,
+          "mae": 0.038020164220730956,
+          "rmse": 0.054280034646324714,
+          "mean_error_actual_minus_prediction": -0.0005697792928459168
+        },
+        "Enrgy": {
+          "n": 2760,
+          "mae": 0.029108128863173325,
+          "rmse": 0.04145128815728013,
+          "mean_error_actual_minus_prediction": 0.0002350641002652432
+        },
+        "HiTec": {
+          "n": 2760,
+          "mae": 0.021926729180530506,
+          "rmse": 0.02974618998882037,
+          "mean_error_actual_minus_prediction": 7.08872578825387e-05
+        },
+        "Hlth": {
+          "n": 2760,
+          "mae": 0.017433373989426574,
+          "rmse": 0.023588844194393922,
+          "mean_error_actual_minus_prediction": -0.0006624962579583728
+        },
+        "Manuf": {
+          "n": 2760,
+          "mae": 0.01777581517218185,
+          "rmse": 0.025589994284328753,
+          "mean_error_actual_minus_prediction": 6.129422668928849e-05
+        },
+        "NoDur": {
+          "n": 2760,
+          "mae": 0.013768137713365084,
+          "rmse": 0.01975563896828232,
+          "mean_error_actual_minus_prediction": -0.0006393622758055951
+        },
+        "Other": {
+          "n": 2760,
+          "mae": 0.018767702564231294,
+          "rmse": 0.02732503901862812,
+          "mean_error_actual_minus_prediction": 4.192572914128447e-05
+        },
+        "Shops": {
+          "n": 2760,
+          "mae": 0.017782344919181244,
+          "rmse": 0.024866201030245283,
+          "mean_error_actual_minus_prediction": -0.0004067637972243734
+        },
+        "Telcm": {
+          "n": 2760,
+          "mae": 0.01731628799550614,
+          "rmse": 0.02364901314333782,
+          "mean_error_actual_minus_prediction": -0.0007070636359801454
+        },
+        "Utils": {
+          "n": 2760,
+          "mae": 0.016685676620506972,
+          "rmse": 0.024114334975303898,
+          "mean_error_actual_minus_prediction": 1.5551032366125395e-05
+        }
+      }
+    }
+  },
+  "test_decision_dates": 2760,
+  "test_prediction_rows_per_model": 27600
+}

@@ -1,0 +1,200 @@
+{
+  "scope": "Exploratory family of 16 nontrivial forecast-input vs rolling-mean utility comparisons across four unique decision rules at 10 bp and CVaR .95",
+  "method": "Paired 12-decision moving-block bootstrap, 1000 replications; studentized max absolute centered statistic across 16 comparisons",
+  "critical_value": 2.787775391698553,
+  "comparisons": {
+    "ridge|nominal": {
+      "observed": -0.001113071175917437,
+      "sd": 0.0007394830633688895,
+      "ordinary_interval": [
+        -0.0026125555049503046,
+        0.00026198215432190916
+      ],
+      "simultaneous_95pct_interval": [
+        -0.003174583862555089,
+        0.0009484415107202148
+      ]
+    },
+    "random_forest|nominal": {
+      "observed": -0.011740446983907523,
+      "sd": 0.003467148152254653,
+      "ordinary_interval": [
+        -0.019064940759700333,
+        -0.005470774557544999
+      ],
+      "simultaneous_95pct_interval": [
+        -0.021406077282136154,
+        -0.0020748166856788923
+      ]
+    },
+    "mlp|nominal": {
+      "observed": -0.0036835842675760934,
+      "sd": 0.001981613167616826,
+      "ordinary_interval": [
+        -0.00813119180074119,
+        -0.00042519425850716684
+      ],
+      "simultaneous_95pct_interval": [
+        -0.009207876692124101,
+        0.0018407081569719137
+      ]
+    },
+    "ml_average|nominal": {
+      "observed": -0.00521713708461399,
+      "sd": 0.002547741252736153,
+      "ordinary_interval": [
+        -0.010950991887710064,
+        -0.0009471348436838897
+      ],
+      "simultaneous_95pct_interval": [
+        -0.01231966745340708,
+        0.0018853932841791012
+      ]
+    },
+    "ridge|fixed_radius": {
+      "observed": -0.0014838992339877705,
+      "sd": 0.0005848166010139291,
+      "ordinary_interval": [
+        -0.0026502018958730503,
+        -0.0004227333515206949
+      ],
+      "simultaneous_95pct_interval": [
+        -0.003114236562951193,
+        0.00014643809497565216
+      ]
+    },
+    "random_forest|fixed_radius": {
+      "observed": -0.0059277236881710264,
+      "sd": 0.0022744361189903344,
+      "ordinary_interval": [
+        -0.010535429838806253,
+        -0.0017076969635312423
+      ],
+      "simultaneous_95pct_interval": [
+        -0.012268340730682642,
+        0.00041289335434058997
+      ]
+    },
+    "mlp|fixed_radius": {
+      "observed": -0.0012932844396899325,
+      "sd": 0.0004391117796691379,
+      "ordinary_interval": [
+        -0.002127239418255895,
+        -0.0004799825722083461
+      ],
+      "simultaneous_95pct_interval": [
+        -0.002517429453256512,
+        -6.913942612335293e-05
+      ]
+    },
+    "ml_average|fixed_radius": {
+      "observed": -0.002156900704075298,
+      "sd": 0.0009018447574603161,
+      "ordinary_interval": [
+        -0.0039618866680016605,
+        -0.00042112859994043576
+      ],
+      "simultaneous_95pct_interval": [
+        -0.004671041326055517,
+        0.0003572399179049214
+      ]
+    },
+    "ridge|weight_cap": {
+      "observed": -0.0014307375905211368,
+      "sd": 0.0008725199717323214,
+      "ordinary_interval": [
+        -0.003311176776986181,
+        3.355056015834042e-05
+      ],
+      "simultaneous_95pct_interval": [
+        -0.0038631272964820195,
+        0.0010016521154397459
+      ]
+    },
+    "random_forest|weight_cap": {
+      "observed": -0.002303348817327553,
+      "sd": 0.0010005454344288057,
+      "ordinary_interval": [
+        -0.004283191907032197,
+        -0.0003496314086774462
+      ],
+      "simultaneous_95pct_interval": [
+        -0.005092644757704516,
+        0.00048594712304940967
+      ]
+    },
+    "mlp|weight_cap": {
+      "observed": -0.0009045063002964294,
+      "sd": 0.0005480807247475817,
+      "ordinary_interval": [
+        -0.00199305139380883,
+        9.789088747843567e-05
+      ],
+      "simultaneous_95pct_interval": [
+        -0.0024324322574120457,
+        0.0006234196568191868
+      ]
+    },
+    "ml_average|weight_cap": {
+      "observed": -0.0015308339359006752,
+      "sd": 0.0008377385077918003,
+      "ordinary_interval": [
+        -0.0032697835654594055,
+        -7.525759419954047e-05
+      ],
+      "simultaneous_95pct_interval": [
+        -0.003866260732600923,
+        0.0008045928607995725
+      ]
+    },
+    "ridge|turnover_budget": {
+      "observed": 0.0006155881079627987,
+      "sd": 0.00018417255822226913,
+      "ordinary_interval": [
+        0.0002382044618373938,
+        0.0009299206797503337
+      ],
+      "simultaneous_95pct_interval": [
+        0.00010215638232458774,
+        0.0011290198336010096
+      ]
+    },
+    "random_forest|turnover_budget": {
+      "observed": 0.0007103989036030059,
+      "sd": 0.0004607670010139984,
+      "ordinary_interval": [
+        -0.00025221928214603357,
+        0.0015771497612627765
+      ],
+      "simultaneous_95pct_interval": [
+        -0.0005741160031305611,
+        0.001994913810336573
+      ]
+    },
+    "mlp|turnover_budget": {
+      "observed": 0.0005885411325498441,
+      "sd": 0.0001845168135546497,
+      "ordinary_interval": [
+        0.00018892319977491115,
+        0.0009145682513572613
+      ],
+      "simultaneous_95pct_interval": [
+        7.41497003675616e-05,
+        0.0011029325647321266
+      ]
+    },
+    "ml_average|turnover_budget": {
+      "observed": 0.0006170804725602989,
+      "sd": 0.00023194959799679576,
+      "ordinary_interval": [
+        9.763011206586088e-05,
+        0.0010356844883209332
+      ],
+      "simultaneous_95pct_interval": [
+        -2.9542908849540246e-05,
+        0.0012637038539701382
+      ]
+    }
+  },
+  "caution": "This adjustment is limited to the declared family and does not repair post-hoc test inspection or selection across other costs and confidence levels."
+}

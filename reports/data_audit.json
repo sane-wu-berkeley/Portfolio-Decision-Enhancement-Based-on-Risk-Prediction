@@ -1,0 +1,37 @@
+{
+  "data_vintage": "202609 CRSP database (as stated in both source files)",
+  "analysis_period": [
+    "2000-01-03",
+    "2025-12-31"
+  ],
+  "daily_dates": 6539,
+  "industries": [
+    "NoDur",
+    "Durbl",
+    "Manuf",
+    "Enrgy",
+    "HiTec",
+    "Telcm",
+    "Shops",
+    "Hlth",
+    "Utils",
+    "Other"
+  ],
+  "missing_or_invalid_daily_values": 0,
+  "duplicate_daily_dates": 0,
+  "unmatched_risk_free_dates": 0,
+  "return_units": "decimal; original French percentages divided by 100",
+  "panel_decision_dates_by_split": {
+    "train": 2509,
+    "validation": 1252,
+    "test": 2760
+  },
+  "panel_industry_rows": 65210,
+  "first_panel_decision_date": "2000-01-03",
+  "last_panel_decision_date": "2025-12-22",
+  "timing": "Features through decision close t; enter at close t+1; five-day return uses t+2 through t+6; exit close t+6.",
+  "source_sha256": {
+    "10_Industry_Portfolios_daily_CSV.zip": "4c79bad80b6f4eee9d08e649ce223d1c51aadd65043b65baca50b54981d38d25",
+    "F-F_Research_Data_Factors_daily_CSV.zip": "96c23b88e651cbfff3740a53f8225e59ee39893371e96385a1d8125ec2cd9c89"
+  }
+}

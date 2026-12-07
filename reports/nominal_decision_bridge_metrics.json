@@ -1,0 +1,111 @@
+{
+  "scope": "Matched, fixed-parameter nominal mean-CVaR decision diagnostic; no DRO radii or validation-calibrated portfolio parameter search",
+  "settings": {
+    "purpose": "Matched nominal mean-CVaR diagnostic of how frozen forecasts change decisions; not the final DRO sensitivity study",
+    "decision_grid": "Every fifth eligible test decision date, starting with the first date",
+    "scenario_residual_source": "Rolling-mean validation and test out-of-sample residual vectors completed by the decision close",
+    "maximum_joint_residual_vectors": 500,
+    "risk_aversion": 0.5,
+    "cvar_confidence": 0.95,
+    "transaction_cost_per_absolute_weight_traded": 0.001,
+    "ground_rule": "All policies use the same residual sample and execution dates; nominal radius is zero",
+    "parameter_status": "Illustrative fixed diagnostic settings; not selected to maximize test performance"
+  },
+  "decision_count": 552,
+  "first_decision_date": "2015-01-02",
+  "first_execution_date": "2015-01-05",
+  "last_decision_date": "2025-12-16",
+  "last_exit_date": "2025-12-24",
+  "evaluated_trading_returns": 2760,
+  "scenario_rule": "For each decision, current model forecast vector plus the same latest 500 completed rolling-mean out-of-sample residual vectors; no future exits",
+  "controlled_equal_start_l1_weight_difference_vs_rolling_mean": {
+    "ridge": {
+      "mean": 0.4940836175296461,
+      "median": 0.43242762465079126
+    },
+    "random_forest": {
+      "mean": 1.1187443753108437,
+      "median": 1.0960624762257434
+    },
+    "mlp": {
+      "mean": 0.5389053818476168,
+      "median": 0.4661585268939952
+    }
+  },
+  "controlled_forecast_l2_difference_vs_rolling_mean": {
+    "ridge": {
+      "mean": 0.008858626857629625,
+      "median": 0.007173413176185894
+    },
+    "random_forest": {
+      "mean": 0.022131563447821884,
+      "median": 0.01755080725681375
+    },
+    "mlp": {
+      "mean": 0.009099523360414391,
+      "median": 0.007341285590406041
+    }
+  },
+  "policy_results": {
+    "equal_weight": {
+      "final_wealth_per_initial_dollar": 3.5184189803455803,
+      "annualized_growth_over_evaluated_trading_days": 0.12171856360344768,
+      "mean_net_five_day_return": 0.0025981723698491636,
+      "five_day_excess_sharpe_annualized": 0.6279616283095637,
+      "realized_cvar_95_five_day_loss": 0.06365208674725929,
+      "realized_mean_minus_lambda_cvar_95": -0.029227871003780482,
+      "max_daily_close_drawdown": -0.3674092581468129,
+      "mean_l1_turnover_per_rebalance": 0.013892239581095473,
+      "total_l1_turnover": 7.668516248764701,
+      "total_assumed_cost_fractions": 0.007668516248764702
+    },
+    "rolling_mean": {
+      "final_wealth_per_initial_dollar": 1.9454565993323225,
+      "annualized_growth_over_evaluated_trading_days": 0.06264676349635101,
+      "mean_net_five_day_return": 0.0014393458147181164,
+      "five_day_excess_sharpe_annualized": 0.3482333708541747,
+      "realized_cvar_95_five_day_loss": 0.05529555567133194,
+      "realized_mean_minus_lambda_cvar_95": -0.02620843202094785,
+      "max_daily_close_drawdown": -0.35415070751770916,
+      "mean_l1_turnover_per_rebalance": 0.03473701952246244,
+      "total_l1_turnover": 19.17483477639927,
+      "total_assumed_cost_fractions": 0.01917483477639927
+    },
+    "ridge": {
+      "final_wealth_per_initial_dollar": 1.900782405473346,
+      "annualized_growth_over_evaluated_trading_days": 0.06039517067049616,
+      "mean_net_five_day_return": 0.0014278801007958672,
+      "five_day_excess_sharpe_annualized": 0.3227636149835028,
+      "realized_cvar_95_five_day_loss": 0.05749876532672688,
+      "realized_mean_minus_lambda_cvar_95": -0.027321502562567573,
+      "max_daily_close_drawdown": -0.3530580292782939,
+      "mean_l1_turnover_per_rebalance": 0.17829727494443093,
+      "total_l1_turnover": 98.42009576932585,
+      "total_assumed_cost_fractions": 0.09842009576932585
+    },
+    "random_forest": {
+      "final_wealth_per_initial_dollar": 1.1357655307590815,
+      "annualized_growth_over_evaluated_trading_days": 0.01169149088003052,
+      "mean_net_five_day_return": 0.0006799156888340904,
+      "five_day_excess_sharpe_annualized": 0.0675521640858796,
+      "realized_cvar_95_five_day_loss": 0.07725759106279825,
+      "realized_mean_minus_lambda_cvar_95": -0.037948879842565036,
+      "max_daily_close_drawdown": -0.456452177873392,
+      "mean_l1_turnover_per_rebalance": 0.7976771732311744,
+      "total_l1_turnover": 440.31779962360827,
+      "total_assumed_cost_fractions": 0.4403177996236083
+    },
+    "mlp": {
+      "final_wealth_per_initial_dollar": 1.744767546292817,
+      "annualized_growth_over_evaluated_trading_days": 0.05213554179101543,
+      "mean_net_five_day_return": 0.001291211835125075,
+      "five_day_excess_sharpe_annualized": 0.2700657535957502,
+      "realized_cvar_95_five_day_loss": 0.06236645168609224,
+      "realized_mean_minus_lambda_cvar_95": -0.029892014007921047,
+      "max_daily_close_drawdown": -0.3091653146992587,
+      "mean_l1_turnover_per_rebalance": 0.19754358855844492,
+      "total_l1_turnover": 109.0440608842616,
+      "total_assumed_cost_fractions": 0.1090440608842616
+    }
+  }
+}

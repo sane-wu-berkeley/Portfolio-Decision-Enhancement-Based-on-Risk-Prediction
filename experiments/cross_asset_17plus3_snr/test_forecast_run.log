@@ -1,0 +1,29 @@
+Test monthly refits 12/141
+Test monthly refits 24/141
+Test monthly refits 36/141
+Test monthly refits 48/141
+Test monthly refits 60/141
+Test monthly refits 72/141
+Test monthly refits 84/141
+Test monthly refits 96/141
+Test monthly refits 108/141
+Test monthly refits 120/141
+Test monthly refits 132/141
+Test monthly refits 141/141
+{
+  "test_rows": 58940,
+  "monthly_refits": 141,
+  "feature_support_months": {
+    "asset_log_rms_5": 141,
+    "asset_log_rms_20": 139,
+    "asset_log_rms_60": 141,
+    "asset_mean_5": 141,
+    "asset_mean_20": 141,
+    "log_vix": 119,
+    "log_vix_change": 141,
+    "asset_indicator_Cash1Y": 141,
+    "market_log_rms_60": 108,
+    "asset_indicator_Bond10Y": 40,
+    "asset_indicator_Steel": 3
+  }
+}

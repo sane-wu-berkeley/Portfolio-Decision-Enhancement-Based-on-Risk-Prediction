@@ -1,0 +1,263 @@
+{
+  "scope": "Exploratory saved validation predictions only; no new independent holdout.",
+  "important_limitation": "The constituent model configurations were selected using all 2010-2014 validation outcomes. Blend comparisons on these same dates are descriptive, even though each constituent prediction used only earlier completed labels at its forecast date.",
+  "blend_weights_in_model_order": {
+    "rolling_mean": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "ridge": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "random_forest": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "mlp": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "half_mean_half_ridge": [
+      0.5,
+      0.5,
+      0,
+      0
+    ],
+    "half_mean_half_mlp": [
+      0.5,
+      0,
+      0,
+      0.5
+    ],
+    "equal_four": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "three_quarters_mean_one_quarter_others": [
+      0.75,
+      0.08333333333333333,
+      0.08333333333333333,
+      0.08333333333333333
+    ]
+  },
+  "model_order": [
+    "rolling_mean",
+    "ridge",
+    "random_forest",
+    "mlp"
+  ],
+  "scores": {
+    "rolling_mean": {
+      "n": 12520,
+      "mae": 0.018140403775750484,
+      "rmse": 0.024708497501921573
+    },
+    "ridge": {
+      "n": 12520,
+      "mae": 0.018095988471807743,
+      "rmse": 0.024683443121617445
+    },
+    "random_forest": {
+      "n": 12520,
+      "mae": 0.018244394136162325,
+      "rmse": 0.024940149128994928
+    },
+    "mlp": {
+      "n": 12520,
+      "mae": 0.018099007086234124,
+      "rmse": 0.024676270530238666
+    },
+    "half_mean_half_ridge": {
+      "n": 12520,
+      "mae": 0.018106772604031124,
+      "rmse": 0.024683032204910183
+    },
+    "half_mean_half_mlp": {
+      "n": 12520,
+      "mae": 0.018111279206597105,
+      "rmse": 0.0246825122512892
+    },
+    "equal_four": {
+      "n": 12520,
+      "mae": 0.018094410486562584,
+      "rmse": 0.024659941218460324
+    },
+    "three_quarters_mean_one_quarter_others": {
+      "n": 12520,
+      "mae": 0.01811804947230357,
+      "rmse": 0.024680456818362295
+    }
+  },
+  "scores_by_period": {
+    "rolling_mean": {
+      "2010-2012": {
+        "n": 7540,
+        "mae": 0.02057876894286117,
+        "rmse": 0.027911237294217944
+      },
+      "2013-2014": {
+        "n": 4980,
+        "mae": 0.0144485818159082,
+        "rmse": 0.01885072977830042
+      }
+    },
+    "ridge": {
+      "2010-2012": {
+        "n": 7540,
+        "mae": 0.020543107999923815,
+        "rmse": 0.027909395728329376
+      },
+      "2013-2014": {
+        "n": 4980,
+        "mae": 0.014390911917190235,
+        "rmse": 0.018772174851550662
+      }
+    },
+    "random_forest": {
+      "2010-2012": {
+        "n": 7540,
+        "mae": 0.020707582412154407,
+        "rmse": 0.028171246823845846
+      },
+      "2013-2014": {
+        "n": 4980,
+        "mae": 0.014514988593796798,
+        "rmse": 0.019031203662696394
+      }
+    },
+    "mlp": {
+      "2010-2012": {
+        "n": 7540,
+        "mae": 0.020555765243017818,
+        "rmse": 0.027905059751650946
+      },
+      "2013-2014": {
+        "n": 4980,
+        "mae": 0.014379337105882909,
+        "rmse": 0.01875822210676177
+      }
+    },
+    "half_mean_half_ridge": {
+      "2010-2012": {
+        "n": 7540,
+        "mae": 0.020552697727086677,
+        "rmse": 0.027900490816970654
+      },
+      "2013-2014": {
+        "n": 4980,
+        "mae": 0.01440350444583054,
+        "rmse": 0.018790849064818392
+      }
+    },
+    "half_mean_half_mlp": {
+      "2010-2012": {
+        "n": 7540,
+        "mae": 0.020562643522556993,
+        "rmse": 0.027902745050379065
+      },
+      "2013-2014": {
+        "n": 4980,
+        "mae": 0.014399775804521285,
+        "rmse": 0.01878406292154748
+      }
+    },
+    "equal_four": {
+      "2010-2012": {
+        "n": 7540,
+        "mae": 0.020538340968009206,
+        "rmse": 0.027866777876710176
+      },
+      "2013-2014": {
+        "n": 4980,
+        "mae": 0.014394162327906452,
+        "rmse": 0.018790372351342625
+      }
+    },
+    "three_quarters_mean_one_quarter_others": {
+      "2010-2012": {
+        "n": 7540,
+        "mae": 0.02055822876827756,
+        "rmse": 0.02788445637613197
+      },
+      "2013-2014": {
+        "n": 4980,
+        "mae": 0.014423480819363028,
+        "rmse": 0.018818360452371473
+      }
+    }
+  },
+  "paired_date_block_bootstrap": {
+    "method": "2000 paired moving-block draws of 20 consecutive validation decision dates; daily mean absolute-error improvement over rolling mean, positive is better.",
+    "caution": "Descriptive intervals; model settings were selected on this validation period and intervals do not account for model or blend search.",
+    "results": {
+      "ridge": {
+        "mae_improvement_over_rolling_mean": 4.4415303942741094e-05,
+        "descriptive_95pct_interval": [
+          -2.5345349343982506e-05,
+          0.00011062867180326318
+        ]
+      },
+      "random_forest": {
+        "mae_improvement_over_rolling_mean": -0.00010399036041183789,
+        "descriptive_95pct_interval": [
+          -0.00026528521253644654,
+          7.2787026753441e-05
+        ]
+      },
+      "mlp": {
+        "mae_improvement_over_rolling_mean": 4.13966895163606e-05,
+        "descriptive_95pct_interval": [
+          -2.3809899401677685e-05,
+          9.777367505927217e-05
+        ]
+      },
+      "half_mean_half_ridge": {
+        "mae_improvement_over_rolling_mean": 3.3631171719362976e-05,
+        "descriptive_95pct_interval": [
+          -4.312431702662869e-06,
+          6.866596542172689e-05
+        ]
+      },
+      "half_mean_half_mlp": {
+        "mae_improvement_over_rolling_mean": 2.9124569153381747e-05,
+        "descriptive_95pct_interval": [
+          -3.032224309020365e-06,
+          5.693000070742299e-05
+        ]
+      },
+      "equal_four": {
+        "mae_improvement_over_rolling_mean": 4.599328918790174e-05,
+        "descriptive_95pct_interval": [
+          -1.4437752231739149e-05,
+          0.00010781554622459952
+        ]
+      },
+      "three_quarters_mean_one_quarter_others": {
+        "mae_improvement_over_rolling_mean": 2.2354303446915856e-05,
+        "descriptive_95pct_interval": [
+          1.6003772438379401e-06,
+          4.3858591008330626e-05
+        ]
+      }
+    }
+  },
+  "disagreement_diagnostic": {
+    "definition": "Daily average across industries of L2 dispersion of four predictions; accuracy is daily average rolling-mean absolute error.",
+    "dates": 1252,
+    "lowest_quartile_mean_rolling_mae": 0.013903814045455792,
+    "highest_quartile_mean_rolling_mae": 0.026808423484444538,
+    "note": "Descriptive association only. Disagreement is not a calibrated uncertainty radius or a measure of true forecast error."
+  },
+  "test_period_read": false
+}

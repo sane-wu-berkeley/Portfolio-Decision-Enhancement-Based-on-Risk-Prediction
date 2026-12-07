@@ -1,0 +1,116 @@
+{
+  "period": "validation",
+  "status": "validation",
+  "scenario_definition": "Current rolling-mean return plus 500 completed joint historical rolling-mean residual vectors divided by causal trailing volatility at their origin and multiplied by current model risk forecasts",
+  "decision_count": 150,
+  "first_decision": "2012-01-04",
+  "last_exit": "2014-12-30",
+  "parameters": {
+    "cvar_confidence": 0.95,
+    "proportional_cost": 0.001,
+    "illustrative_dro_radius": 0.0005,
+    "scenario_count": 500
+  },
+  "limits": [
+    "DRO radius is illustrative, not selected on independent validation.",
+    "2015-2025 was already inspected in the previous project.",
+    "The drawdown uses five-day block closes, not intrablock daily closes.",
+    "Historical industry returns are research constructs; execution costs are assumed."
+  ],
+  "metrics": {
+    "equal": {
+      "final_wealth": 1.7155077992199126,
+      "mean_net_5d_return": 0.0037436901681252243,
+      "cvar_95_net_5d_loss": 0.03344967659109799,
+      "max_block_close_drawdown": -0.06873841477793163,
+      "mean_l1_turnover": 0.007909956582805279,
+      "mean_max_weight": 0.09999999999999998
+    },
+    "inverse_trailing": {
+      "final_wealth": 1.710731134519402,
+      "mean_net_5d_return": 0.00371124020609178,
+      "cvar_95_net_5d_loss": 0.03164419136398276,
+      "max_block_close_drawdown": -0.058781095268636174,
+      "mean_l1_turnover": 0.26830557154567536,
+      "mean_max_weight": 0.15991003066667964
+    },
+    "inverse_ridge": {
+      "final_wealth": 1.7252765907899243,
+      "mean_net_5d_return": 0.003767342747516517,
+      "cvar_95_net_5d_loss": 0.03175084414101957,
+      "max_block_close_drawdown": -0.06252829824994066,
+      "mean_l1_turnover": 0.03923034983811183,
+      "mean_max_weight": 0.1312172701844003
+    },
+    "cvar_trailing": {
+      "final_wealth": 1.5901581447928579,
+      "mean_net_5d_return": 0.0032020792526061006,
+      "cvar_95_net_5d_loss": 0.029353529665694822,
+      "max_block_close_drawdown": -0.06510000261125404,
+      "mean_l1_turnover": 1.3095361666249483,
+      "mean_max_weight": 0.66928368871732
+    },
+    "cvar_ridge": {
+      "final_wealth": 1.6507715398382992,
+      "mean_net_5d_return": 0.003444312284795252,
+      "cvar_95_net_5d_loss": 0.02809215661466613,
+      "max_block_close_drawdown": -0.0586894382132932,
+      "mean_l1_turnover": 0.17076954177468184,
+      "mean_max_weight": 0.5634786294079149
+    },
+    "cvar_gradient_boosting": {
+      "final_wealth": 1.7092951041805784,
+      "mean_net_5d_return": 0.0036786043998707574,
+      "cvar_95_net_5d_loss": 0.027712067604842086,
+      "max_block_close_drawdown": -0.06177021836399332,
+      "mean_l1_turnover": 0.3452198826975346,
+      "mean_max_weight": 0.5340648214818424
+    },
+    "cvar_mlp": {
+      "final_wealth": 1.6960031337116934,
+      "mean_net_5d_return": 0.0036258770404859766,
+      "cvar_95_net_5d_loss": 0.027923729599569833,
+      "max_block_close_drawdown": -0.05559561832819615,
+      "mean_l1_turnover": 0.17278523142663912,
+      "mean_max_weight": 0.5406751308749356
+    },
+    "dro_ridge": {
+      "final_wealth": 1.7387253262472435,
+      "mean_net_5d_return": 0.003786906851260434,
+      "cvar_95_net_5d_loss": 0.027299946640039444,
+      "max_block_close_drawdown": -0.054508321188243,
+      "mean_l1_turnover": 0.12123327604011314,
+      "mean_max_weight": 0.3311555638437406
+    },
+    "cvar_ridge_cap15": {
+      "final_wealth": 1.7656497966124962,
+      "mean_net_5d_return": 0.003906630851072751,
+      "cvar_95_net_5d_loss": 0.02949482806382485,
+      "max_block_close_drawdown": -0.05994142501391564,
+      "mean_l1_turnover": 0.061988832209942446,
+      "mean_max_weight": 0.1499999999633215
+    }
+  },
+  "paired_intervals": {
+    "cvar_ridge_vs_cvar_trailing_mean_return": [
+      0.00024223303218915193,
+      -0.00045868326198939566,
+      0.0010160042115394613
+    ],
+    "cvar_gradient_boosting_vs_cvar_trailing_mean_return": [
+      0.000476525147264657,
+      -0.0001982473872197578,
+      0.001150729525713756
+    ],
+    "cvar_mlp_vs_cvar_trailing_mean_return": [
+      0.000423797787879876,
+      -0.00024462582915588647,
+      0.0011329827234197864
+    ],
+    "dro_ridge_vs_cvar_trailing_mean_return": [
+      0.0005848275986543339,
+      -0.00012399554853052244,
+      0.0013456531309302524
+    ]
+  }
+}

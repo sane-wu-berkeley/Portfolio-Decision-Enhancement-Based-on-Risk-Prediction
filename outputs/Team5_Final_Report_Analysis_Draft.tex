@@ -1,0 +1,140 @@
+% Compile: tectonic Team5_Final_Report_Analysis_Draft.tex
+% Analysis-complete report draft; prototype section must be updated after implementation.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.74in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,titlesec,float}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\tabcolsep}{5pt}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.45em}{}
+\titleformat{\subsection}{\small\bfseries}{\thesubsection}{0.45em}{}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+{\Large\bfseries Can Better Risk Forecasts Improve Robust Industry Portfolios?}\par
+{\small INDENG 242A Team 5 \quad Final project report --- analysis draft, December 4, 2026}\par
+{\small Sane Wu, Cia Chen, Yiyang Luo, Cynthia Cui, Chern Hui Er}
+\end{center}
+\vspace{-3pt}
+\noindent\textbf{Abstract.}
+We forecast five-day realized risk for ten U.S. industry portfolios and test whether improved forecasts change long-only allocations. A monthly refitted, HAR-style Ridge model substantially lowers risk-forecast error relative to causal volatility baselines; a training-selected LASSO offers a useful feature-selection check but no robust incremental gain. In matched historical backtests, Ridge risk inputs reduce turnover and sometimes improve downside outcomes, yet equal weights perform best in the short 2026 check. A validation-selected positive Wasserstein radius contributes little beyond a common 15\% individual-weight cap. Thus statistical forecast gains do not establish superior portfolio outcomes. This report records the completed analysis; the required interactive prototype is pending implementation.
+
+\section{Question, data, and timing}
+The intended user is a research portfolio manager allocating among ten industries without short sales or leverage. The prediction is each industry's near-term risk; the decision is a five-trading-day portfolio allocation. The central question is whether a more accurate risk signal improves realized wealth, tail loss, and turnover under a fixed decision rule, and whether distributionally robust optimization (DRO) adds value after a direct diversification control.
+
+We use value-weighted daily returns for the ten industry portfolios and the daily risk-free series from Kenneth French's Data Library [1], plus daily closing VIX from FRED [2]. The frozen September 2026 source vintage contains 6,539 matched trading dates in 2000--2025 and 187 additional dates through September 30, 2026. No industry or VIX value is missing on the matched dates. These are research portfolio returns, not executable industry-fund prices. Information through close $t$ informs an assumed trade at close $t+1$; the five earned daily returns occur at $t+2,\ldots,t+6$. The risk target is
+\begin{equation}
+v_{i,t}=\left(\frac{1}{5}\sum_{h=2}^{6}r_{i,t+h}^{2}\right)^{1/2}.
+\label{eq:target}
+\end{equation}
+This root-mean-square magnitude measures risk during the earned holding interval, not the direction of returns. Inputs available at $t$ include trailing 5/20/60-day industry and market risk, recent industry mean and downside returns, industry identity, and VIX level and change. Every model uses the same target and information set.
+
+\section{Forecast models and evaluation}
+The initial training decade is 2000--2009; validation is 2010--2014; and 2015--2025 is exploratory because earlier work inspected it. The 2026 data provide a short later check. Models are refitted monthly using trailing five-calendar-year windows and only labels whose exit date precedes the refit. Training-only scaling and split-boundary purging prevent unfinished outcomes from entering a fit. We compare a trailing-five-day risk estimate, causal EWMA, and the average of trailing 5/20/60-day risks against three substantive model families: pooled HAR-style Ridge [3], histogram gradient boosting, and a small multilayer perceptron (MLP). Ridge, boosting, and MLP predict log risk, then exponentiate. The main model was selected by validation mean absolute error (MAE); QLIKE, $\log(\hat v^2)+v^2/\hat v^2$, checks variance-scale calibration.
+
+\begin{table}[H]
+\centering\small
+\caption{Pooled MAE, percentage points of daily RMS risk (lower is better).}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Forecast & Validation 2010--14 & Exploratory 2015--25 & Short 2026 check\\\midrule
+Trailing five-day risk & 0.373 & 0.468 & 0.506\\
+EWMA ($0.94$ decay) & 0.330 & 0.427 & 0.404\\
+Average 5/20/60-day risk & 0.324 & 0.414 & 0.409\\
+HAR-style Ridge + VIX & \textbf{0.289} & 0.373 & 0.369\\
+Gradient boosting & 0.325 & 0.405 & 0.381\\
+Small MLP & 0.293 & 0.383 & 0.369\\
+LASSO (exploratory) & 0.293 & 0.365 & 0.365\\\bottomrule
+\end{tabular}
+\label{tab:forecast}
+\end{table}
+
+Ridge beat the trailing-five-day estimate by 27.1\% in 2026 MAE (0.369 versus 0.506 percentage points); the paired 20-trading-day moving-block interval for the reduction is [0.105, 0.171] percentage points. It also beat EWMA by 0.035 percentage points, with interval [0.006, 0.069]. Boosting did not exceed Ridge on MAE, while the MLP was effectively tied in 2026. Ridge's gain over the trailing baseline was only 0.7\% in the 2020 shock year, so abrupt regimes remain difficult. In the longer exploratory period, Ridge's RMSE was nearly tied with the simple 5/20/60-day average despite lower MAE.
+
+\section{Forecast-to-decision design}
+Every risk forecaster shares the same monthly rolling-mean five-day \emph{return} forecast $\hat\mu_t$. At each rebalance, the 500 most recently completed joint residual vectors supply scenarios
+\begin{equation}
+\widetilde R_{s,t}=\hat\mu_t+\hat v_t\odot\frac{R_s-\hat\mu_s}{v_s^{\rm trail}},
+\label{eq:scenario}
+\end{equation}
+where $v_s^{\rm trail}$ is the causal trailing-five-day risk at residual origin $s$. The whole ten-industry vector is retained, preserving its observed cross-industry dependence. This location-scale construction is an approximation, not a calibrated forecast distribution.
+
+For long-only weights $w$ with $\mathbf{1}^{\top}w=1$ and $w_i\leq0.15$, we minimize worst-case scenario CVaR [5] plus proportional turnover cost:
+\begin{equation}
+\min_{w}\ \sup_{W_1(Q,\widehat P_t)\leq\varepsilon}
+\operatorname{CVaR}_{0.95,Q}(-w^{\top}R)
++\kappa\lVert w-w_t^-\rVert_1 .
+\label{eq:decision}
+\end{equation}
+Here $w_t^-$ is the drifted pre-trade portfolio and $\kappa=0.001$ represents an assumed 10 basis points per unit of absolute weight traded. With unrestricted support and Euclidean transport cost, the Wasserstein term has the convex form $\varepsilon\lVert w\rVert_2/(1-0.95)$ [4]; $\varepsilon=0$ gives nominal CVaR. Validation selection among radii $0,0.0001,0.00025,0.0005,0.001$ chose $0.00025$, maximizing realized mean five-day net return minus half the realized 95\% net-loss CVaR. Both nominal and DRO receive the \emph{same} 15\% cap, so a direct comparison does not credit DRO for a cap's diversification effect. Equal weight and inverse-risk policies provide action baselines. The optimizer is risk-focused; a better risk forecast need not increase realized mean return.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Matched backtests. Wealth begins at 1; CVaR is five-day net loss (lower is better); turnover is mean L1 trade size.}
+\begin{tabular}{@{}llrrr@{}}\toprule
+Period & Policy & Wealth & CVaR & Turnover\\\midrule
+Validation 2012--14 & Equal weights & 1.716 & 3.34\% & 0.008\\
+ & Capped nominal, trailing risk & 1.711 & 3.04\% & 0.423\\
+ & Capped nominal, Ridge risk & \textbf{1.766} & 2.95\% & 0.062\\
+ & Capped DRO, Ridge risk & 1.762 & \textbf{2.94\%} & 0.056\\[2pt]
+Exploratory 2015--25 & Equal weights & \textbf{3.518} & 6.37\% & 0.014\\
+ & Capped nominal, trailing risk & 2.790 & 6.00\% & 0.414\\
+ & Capped nominal, Ridge risk & 3.514 & \textbf{5.90\%} & 0.087\\
+ & Capped DRO, Ridge risk & 3.499 & 5.90\% & 0.084\\[2pt]
+Short 2026 check & Equal weights & \textbf{1.063} & \textbf{1.83\%} & 0.019\\
+ & Capped nominal, trailing risk & 1.037 & 2.06\% & 0.435\\
+ & Capped nominal, Ridge risk & 1.048 & 2.16\% & 0.060\\
+ & Capped DRO, Ridge risk & 1.049 & 2.16\% & 0.059\\\bottomrule
+\end{tabular}
+\label{tab:decision}
+\end{table}
+
+The matched 2015--2025 comparison shows Ridge risk reduced mean turnover from 0.414 to 0.087 relative to trailing-risk input and raised terminal wealth from 2.790 to 3.514. Its mean five-day net-return gain was 0.041 percentage points, with paired 12-decision block interval [0.010, 0.071]; the 0.10 percentage-point CVaR reduction had interval $[-0.07,0.36]$, including zero. The same policy's 2026 wealth of 1.048 fell below equal weight's 1.063, while its observed CVaR was higher. The 2026 95\% CVaR is calculated from just two worst five-day blocks among 37 decisions, so it is especially uncertain. Positive-radius DRO changed the capped Ridge policy only marginally: in 2015--2025 its wealth was 3.499 versus 3.514 and CVaR rounded to 5.90\% for both. It therefore has no demonstrated material advantage here.
+
+\section{Exploratory extensions and robustness}
+\textbf{LASSO feature selection.} Four expanding, date-grouped cross-validation folds within 2000--2009 selected an L1 penalty of 0.01; training labels whose exit crossed a fold boundary were excluded. LASSO retained own-industry 5/20/60-day risk, 5/20-day mean returns, downside risk, VIX level, and VIX change on the full initial training decade, while dropping all three market-risk summary terms. VIX level was retained in every monthly refit. Its later MAE was slightly lower than Ridge's (Table~\ref{tab:forecast}), but paired intervals for the MAE reduction relative to Ridge included zero in both 2015--2025 and 2026. On 2026 the point gain was 0.0042 percentage points, interval $[-0.0026,0.0123]$, and its QLIKE was slightly worse. We retain Ridge as the validation-selected main forecast and treat LASSO as a compact interpretability check, not evidence of a causal VIX effect.
+
+\textbf{PCA and group caps.} Replacing three market-risk summaries with two or three training-fitted principal components did not improve validation or 2026 MAE; the first three components explained 92.2\% of training cross-industry risk variation on average, but fitting became slower. Training-only silhouette scores selected $K=3$ over $K=4$ for clustering industries. A nominal 40\% total cap per cluster was infeasible alongside 15\% asset caps on 94/150 validation dates, 372/552 exploratory dates, and all 37 dates in 2026; we used the smallest feasible common cap, reaching 70\% on some earlier dates. The adjusted group-cap policy increased wealth in 2015--2025 (3.826 versus 3.514 for capped nominal Ridge) while worsening CVaR (6.36\% versus 5.90\%), turnover (0.120 versus 0.087), and 2026 wealth (1.024 versus 1.048). Its evaluation utility worsened in every period. Adding DRO to that group policy changed results little. Thus neither extension improves the main decision conclusion.
+
+Across 0/5/10/25-basis-point cost assumptions and 90\%/95\% CVaR levels, capped nominal Ridge and capped Ridge DRO remained close. Changing the historical scenario count from 500 to 250 or 750 changed exploratory terminal wealth materially, underscoring scenario-model uncertainty. These checks were not used to reselect the final policy.
+
+\section{Interpretation, limitations, and prototype status}
+The positive prediction result is a robust reduction in average near-term risk error for Ridge relative to several causal baselines. The decision evidence is conditional and mixed: better risk signals can reduce optimizer turnover, but equal weights win the short 2026 check, and the selected DRO radius is nearly redundant after a common asset cap. Forecast accuracy, risk calibration, and portfolio value are separate criteria; the historical tests do not establish live profit or causal effects of acting on forecasts.
+
+The main limits are weak five-day expected-return signals, a location-scale scenario approximation, overlapping historical residual windows, repeated inspection of 2015--2025, and only 37 nonoverlapping 2026 decisions. French industry portfolios are research constructs. Executable prices, spreads, slippage, and true transaction costs are absent; cost levels are assumptions. Paired block intervals describe sampling variation but cannot undo historical selection or multiple comparisons.
+
+The training-decade top-decile risk threshold was 2.311\% daily RMS. In 2026, Ridge detected 31\% of 106 high-risk industry-period observations with 42\% precision, versus 27\% recall and precision for trailing-five-day risk. Event detection remains incomplete. Removing VIX inputs raised 2026 Ridge MAE from 0.369 to 0.379 percentage points, but the paired interval included zero; LASSO's VIX selection is not proof of an independent VIX effect.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Reoptimized wealth under assumed proportional trading costs; 95\% CVaR and the selected radius.}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Cost per L1 trade & 2015--25 nominal & 2015--25 DRO & 2026 nominal & 2026 DRO\\\midrule
+0 bp & 3.701 & 3.711 & 1.052 & 1.051\\
+5 bp & 3.614 & 3.621 & 1.047 & 1.048\\
+10 bp & 3.514 & 3.499 & 1.048 & 1.049\\
+25 bp & 3.401 & 3.363 & 1.044 & 1.046\\\bottomrule
+\end{tabular}
+\end{table}
+The sign of the nominal--DRO wealth difference varies with the cost assumption. Executable prices and actual trading frictions are unavailable for the French research portfolios; the table is a sensitivity check, not a trading recommendation.
+
+\textbf{Prototype status.} The course requires a functioning interactive demonstration. It has not yet been implemented; this is an analysis-complete draft for team review, not a claim of completed submission. The planned interface will load frozen forecast and backtest outputs and let users compare forecast models, equal weights versus matched nominal/DRO policies, cost assumptions, and observed outcomes. The final report will replace this status paragraph with the implemented interactions and reproduction command after the prototype is built.
+
+\textbf{Reproducibility and AI use.} Frozen inputs, scripts, per-date forecasts, weights, and checks are in the project folder. The main and extension experiment directories are \texttt{risk\_forecast\_final} and \texttt{lasso\_pca\_groupcap}; Python dependencies are pinned in \texttt{requirements.lock.txt}. ChatGPT assisted revised framing, methodology checks, code, and report drafting; ChatGPT and Claude assisted earlier outlines. The team must verify the submitted report, code, and presentation and remains responsible for all conclusions.
+
+\section*{References}
+\begingroup\footnotesize\setlength{\parskip}{0pt}
+[1] Kenneth R. French, \href{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html}{Data Library}, 10 Industry Portfolios (Daily) and Fama/French daily factors, September 2026 source vintage.\par
+[2] CBOE, \href{https://fred.stlouisfed.org/series/VIXCLS}{VIXCLS via FRED}, daily closing VIX.\par
+[3] F. Corsi (2009), ``\href{https://doi.org/10.1093/jjfinec/nbp001}{A Simple Approximate Long-Memory Model of Realized Volatility},'' \emph{Journal of Financial Econometrics} 7, 174--196.\par
+[4] P. Mohajerin Esfahani and D. Kuhn (2018), ``\href{https://doi.org/10.1007/s10107-017-1172-1}{Data-Driven Distributionally Robust Optimization Using the Wasserstein Metric},'' \emph{Mathematical Programming} 171, 115--166.\par
+[5] R. T. Rockafellar and S. Uryasev (2000), ``\href{https://doi.org/10.21314/JOR.2000.038}{Optimization of Conditional Value-at-Risk},'' \emph{Journal of Risk} 2(3), 21--41.
+\endgroup
+\end{document}

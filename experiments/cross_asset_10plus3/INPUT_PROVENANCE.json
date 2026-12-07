@@ -1,0 +1,42 @@
+{
+  "source_equity_returns": "/Users/sanewu/Desktop/242/Team5_Portfolio_Project/experiments/risk_forecast_final/data/industry_returns_through_2026_09.csv",
+  "source_equity_sha256": "c036ccc72e0e69a82588dbb9dfaa3c0e400795175215d17f9b7c7d3699c76d04",
+  "cross_asset_panel": "/Users/sanewu/Desktop/242/Team5_Portfolio_Project/experiments/cross_asset_feasibility/cross_asset_returns.csv",
+  "cross_asset_panel_sha256": "5bac1323684ca99a845fa216484735441b823d6296bfcdb02db0e9d4a37524ca",
+  "vix_source": "/Users/sanewu/Desktop/242/Team5_Portfolio_Project/experiments/risk_forecast_final/data/VIXCLS_through_2026_09.csv",
+  "vix_sha256": "2ca6080f7be64148aa2982e7d1f32288f36610f35a50dc7637831fbcb12cda8b",
+  "full_mixed_sha256": "401af3ebda6819b664603b642442da6ff25d7e4d15fa8dd8faecf9c8a5cdbf44",
+  "assets": [
+    "NoDur",
+    "Durbl",
+    "Manuf",
+    "Enrgy",
+    "HiTec",
+    "Telcm",
+    "Shops",
+    "Hlth",
+    "Utils",
+    "Other",
+    "Cash1Y",
+    "Bond10Y",
+    "Gold"
+  ],
+  "asset_count": 13,
+  "first_date": "2000-01-04",
+  "last_date": "2026-09-30",
+  "restricted_input_manifest": {
+    "train_validation_returns.csv": {
+      "rows": 3772,
+      "min": "2000-01-04",
+      "max": "2014-12-31",
+      "sha256": "33fad23c72c779c4f7f6902ee654b51a0ef45b4132f4913613e6cc56eca1949b"
+    },
+    "train_validation_vix.csv": {
+      "rows": 6522,
+      "min": "1990-01-02",
+      "max": "2014-12-31",
+      "sha256": "fc082df10d99456c4ce5e6cd9d99a80acc29f0212d6dcc7c725af9f9cdcac130"
+    }
+  },
+  "cross_asset_data_caveat": "1Y/10Y are yield-derived approximations; gold price has a provider splice."
+}

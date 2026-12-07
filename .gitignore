@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Large generated row-level outputs; regenerate with FROZEN_SETTINGS_AND_RUN.md.
+experiments/ta_time_horizon_robustness/industry17/mlp_backprop/validation_forecasts.csv
+experiments/ta_time_horizon_robustness/industry17/mlp_backprop/evaluation_forecasts.csv
+experiments/ta_time_horizon_robustness/industry17/exploratory_forecasts.csv
+experiments/ta_time_horizon_robustness/mlp_backprop/evaluation_forecasts.csv
+experiments/ta_time_horizon_robustness/exploratory_forecasts.csv
+experiments/ta_time_horizon_robustness/industry10_plus3/mlp_backprop/evaluation_forecasts.csv
+experiments/ta_time_horizon_robustness/industry10_plus3/exploratory_forecasts.csv
+experiments/ta_time_horizon_robustness/industry17_plus3/mlp_backprop/validation_forecasts.csv
+experiments/ta_time_horizon_robustness/industry17_plus3/mlp_backprop/evaluation_forecasts.csv
+experiments/ta_time_horizon_robustness/industry17_plus3/exploratory_forecasts.csv
+reports/decision_value/decision_rows.csv

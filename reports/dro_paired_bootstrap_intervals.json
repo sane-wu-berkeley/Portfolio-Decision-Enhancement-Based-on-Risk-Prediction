@@ -1,0 +1,587 @@
+{
+  "method": "Paired moving-block bootstrap over the same chronological five-day decisions for every policy",
+  "replications": 2000,
+  "block_length_decisions": 12,
+  "seed": 2026,
+  "confidence_interval": "2.5th and 97.5th percentiles; descriptive, no multiple-comparison adjustment",
+  "utility": "Mean net five-day return minus 0.5 times mean worst-ceil(5% of n) five-day losses",
+  "decision_count": 552,
+  "comparisons": {
+    "rolling_mean_fixed_grid_1__vs__rolling_mean_nominal": {
+      "mean_net_five_day_return_difference": 0.00013464380828710082,
+      "mean_difference_95_percent_interval": [
+        -8.511249618803083e-05,
+        0.0003853184780584852
+      ],
+      "realized_utility_difference": 0.0006268629391636554,
+      "utility_difference_95_percent_interval": [
+        -0.0004142106608268286,
+        0.0016427231733529147
+      ]
+    },
+    "rolling_mean_adaptive_grid_1__vs__rolling_mean_nominal": {
+      "mean_net_five_day_return_difference": 0.00015758211708341956,
+      "mean_difference_95_percent_interval": [
+        -9.642327224584098e-05,
+        0.00046469218963371265
+      ],
+      "realized_utility_difference": 0.0006276516535147804,
+      "utility_difference_95_percent_interval": [
+        -0.0005631686381509805,
+        0.0020000286644165774
+      ]
+    },
+    "rolling_mean_adaptive_grid_1__vs__rolling_mean_fixed_grid_1": {
+      "mean_net_five_day_return_difference": 2.2938308796318752e-05,
+      "mean_difference_95_percent_interval": [
+        -5.564725319092801e-05,
+        0.00010980529654743266
+      ],
+      "realized_utility_difference": 7.887143511249584e-07,
+      "utility_difference_95_percent_interval": [
+        -0.00032587396048128415,
+        0.00041358707434915176
+      ]
+    },
+    "rolling_mean_fixed_grid_2__vs__rolling_mean_nominal": {
+      "mean_net_five_day_return_difference": 0.0003138780958780508,
+      "mean_difference_95_percent_interval": [
+        -1.650603820311174e-05,
+        0.0006578192362608348
+      ],
+      "realized_utility_difference": 0.0004664691947400684,
+      "utility_difference_95_percent_interval": [
+        -0.0008585694941905065,
+        0.0019146482879338802
+      ]
+    },
+    "rolling_mean_adaptive_grid_2__vs__rolling_mean_nominal": {
+      "mean_net_five_day_return_difference": 0.0002667961755571959,
+      "mean_difference_95_percent_interval": [
+        -7.618057984837334e-05,
+        0.0006254226478608118
+      ],
+      "realized_utility_difference": 0.00016617897743661722,
+      "utility_difference_95_percent_interval": [
+        -0.001245990977759089,
+        0.0017769956142860087
+      ]
+    },
+    "rolling_mean_adaptive_grid_2__vs__rolling_mean_fixed_grid_2": {
+      "mean_net_five_day_return_difference": -4.7081920320854897e-05,
+      "mean_difference_95_percent_interval": [
+        -0.00010821705405166291,
+        2.041676477086566e-05
+      ],
+      "realized_utility_difference": -0.0003002902173034512,
+      "utility_difference_95_percent_interval": [
+        -0.0005134020536254739,
+        -2.0095231158060422e-05
+      ]
+    },
+    "rolling_mean_fixed_grid_3__vs__rolling_mean_nominal": {
+      "mean_net_five_day_return_difference": 0.0005365219608265306,
+      "mean_difference_95_percent_interval": [
+        4.0227362721762524e-05,
+        0.0010166562446204416
+      ],
+      "realized_utility_difference": -0.00039567473044965773,
+      "utility_difference_95_percent_interval": [
+        -0.002052214618083117,
+        0.0013485773302356148
+      ]
+    },
+    "rolling_mean_adaptive_grid_3__vs__rolling_mean_nominal": {
+      "mean_net_five_day_return_difference": 0.0005716705869419892,
+      "mean_difference_95_percent_interval": [
+        4.750806936169747e-05,
+        0.0010653988090148635
+      ],
+      "realized_utility_difference": -0.0009287461343223877,
+      "utility_difference_95_percent_interval": [
+        -0.0024902981760230895,
+        0.0006969494088983193
+      ]
+    },
+    "rolling_mean_adaptive_grid_3__vs__rolling_mean_fixed_grid_3": {
+      "mean_net_five_day_return_difference": 3.5148626115458535e-05,
+      "mean_difference_95_percent_interval": [
+        -5.1671662485886496e-05,
+        0.00013068451923957925
+      ],
+      "realized_utility_difference": -0.0005330714038727299,
+      "utility_difference_95_percent_interval": [
+        -0.0008997491458355223,
+        -0.00019615539483468577
+      ]
+    },
+    "rolling_mean_fixed_grid_4__vs__rolling_mean_nominal": {
+      "mean_net_five_day_return_difference": 0.0007201943108263868,
+      "mean_difference_95_percent_interval": [
+        8.219833262725488e-05,
+        0.0013131531633991849
+      ],
+      "realized_utility_difference": -0.0013589706756623396,
+      "utility_difference_95_percent_interval": [
+        -0.003105319753568883,
+        0.0002750093929712008
+      ]
+    },
+    "rolling_mean_adaptive_grid_4__vs__rolling_mean_nominal": {
+      "mean_net_five_day_return_difference": 0.0007709325596284381,
+      "mean_difference_95_percent_interval": [
+        0.00012031070029117538,
+        0.0013665127417921263
+      ],
+      "realized_utility_difference": -0.001750874492156343,
+      "utility_difference_95_percent_interval": [
+        -0.0033608892135628147,
+        -0.00015012534154598746
+      ]
+    },
+    "rolling_mean_adaptive_grid_4__vs__rolling_mean_fixed_grid_4": {
+      "mean_net_five_day_return_difference": 5.0738248802051276e-05,
+      "mean_difference_95_percent_interval": [
+        -3.0221914709653498e-05,
+        0.00013542373441327671
+      ],
+      "realized_utility_difference": -0.00039190381649400335,
+      "utility_difference_95_percent_interval": [
+        -0.0008139520523538809,
+        1.4966858567363758e-05
+      ]
+    },
+    "ridge_fixed_grid_1__vs__ridge_nominal": {
+      "mean_net_five_day_return_difference": 0.00015212935441518102,
+      "mean_difference_95_percent_interval": [
+        -0.00013054715863237385,
+        0.0004375556274792631
+      ],
+      "realized_utility_difference": -8.622358027800606e-05,
+      "utility_difference_95_percent_interval": [
+        -0.0008808800315151103,
+        0.0008126137440201268
+      ]
+    },
+    "ridge_adaptive_grid_1__vs__ridge_nominal": {
+      "mean_net_five_day_return_difference": 0.00010913942961969473,
+      "mean_difference_95_percent_interval": [
+        -0.00020921365667978718,
+        0.00042197221137211204
+      ],
+      "realized_utility_difference": -0.0002687231702237537,
+      "utility_difference_95_percent_interval": [
+        -0.0011459255714975337,
+        0.000713392178034531
+      ]
+    },
+    "ridge_adaptive_grid_1__vs__ridge_fixed_grid_1": {
+      "mean_net_five_day_return_difference": -4.298992479548629e-05,
+      "mean_difference_95_percent_interval": [
+        -0.00013049328400296933,
+        2.81095510534108e-05
+      ],
+      "realized_utility_difference": -0.00018249958994574766,
+      "utility_difference_95_percent_interval": [
+        -0.0004409883892142304,
+        0.00011884715813426115
+      ]
+    },
+    "ridge_fixed_grid_2__vs__ridge_nominal": {
+      "mean_net_five_day_return_difference": 0.00028615142266290826,
+      "mean_difference_95_percent_interval": [
+        -0.00012168819231268531,
+        0.000688232869599187
+      ],
+      "realized_utility_difference": -0.000455049132439031,
+      "utility_difference_95_percent_interval": [
+        -0.0015060837123559306,
+        0.0006963900958997734
+      ]
+    },
+    "ridge_adaptive_grid_2__vs__ridge_nominal": {
+      "mean_net_five_day_return_difference": 0.000237022121934908,
+      "mean_difference_95_percent_interval": [
+        -0.0002040094600212088,
+        0.0006632088142219276
+      ],
+      "realized_utility_difference": -0.0007026894625218674,
+      "utility_difference_95_percent_interval": [
+        -0.001711748023691331,
+        0.000550881057215585
+      ]
+    },
+    "ridge_adaptive_grid_2__vs__ridge_fixed_grid_2": {
+      "mean_net_five_day_return_difference": -4.9129300728000285e-05,
+      "mean_difference_95_percent_interval": [
+        -0.00012775298247072548,
+        2.0469859783930012e-05
+      ],
+      "realized_utility_difference": -0.0002476403300828364,
+      "utility_difference_95_percent_interval": [
+        -0.0005807537722201754,
+        0.00017766952438713588
+      ]
+    },
+    "ridge_fixed_grid_3__vs__ridge_nominal": {
+      "mean_net_five_day_return_difference": 0.00053287820770042,
+      "mean_difference_95_percent_interval": [
+        -6.476918173450761e-05,
+        0.0010831401234040173
+      ],
+      "realized_utility_difference": -0.0007665169149922157,
+      "utility_difference_95_percent_interval": [
+        -0.0022279115397661193,
+        0.0007570956558580899
+      ]
+    },
+    "ridge_adaptive_grid_3__vs__ridge_nominal": {
+      "mean_net_five_day_return_difference": 0.0005488778750144894,
+      "mean_difference_95_percent_interval": [
+        -5.442567263960974e-05,
+        0.0010980726901489181
+      ],
+      "realized_utility_difference": -0.0008653177215688819,
+      "utility_difference_95_percent_interval": [
+        -0.002333984080342767,
+        0.0007166574158717513
+      ]
+    },
+    "ridge_adaptive_grid_3__vs__ridge_fixed_grid_3": {
+      "mean_net_five_day_return_difference": 1.5999667314069376e-05,
+      "mean_difference_95_percent_interval": [
+        -7.248801545319076e-05,
+        0.00010426128407677669
+      ],
+      "realized_utility_difference": -9.880080657666615e-05,
+      "utility_difference_95_percent_interval": [
+        -0.0003977739490838251,
+        0.00015996512729160155
+      ]
+    },
+    "ridge_fixed_grid_4__vs__ridge_nominal": {
+      "mean_net_five_day_return_difference": 0.0007208239369408877,
+      "mean_difference_95_percent_interval": [
+        -2.9672181313947417e-05,
+        0.0013848956191764245
+      ],
+      "realized_utility_difference": -0.0011196664017014725,
+      "utility_difference_95_percent_interval": [
+        -0.0028056274918486566,
+        0.0007642532778138873
+      ]
+    },
+    "ridge_adaptive_grid_4__vs__ridge_nominal": {
+      "mean_net_five_day_return_difference": 0.0007826052605086044,
+      "mean_difference_95_percent_interval": [
+        4.029884808192692e-05,
+        0.001443836454085706
+      ],
+      "realized_utility_difference": -0.001214516744000832,
+      "utility_difference_95_percent_interval": [
+        -0.002871183981290698,
+        0.0006805952555676766
+      ]
+    },
+    "ridge_adaptive_grid_4__vs__ridge_fixed_grid_4": {
+      "mean_net_five_day_return_difference": 6.178132356771679e-05,
+      "mean_difference_95_percent_interval": [
+        -1.8376558332511208e-05,
+        0.0001616962187717333
+      ],
+      "realized_utility_difference": -9.485034229935949e-05,
+      "utility_difference_95_percent_interval": [
+        -0.0003596272476940835,
+        0.000167624178482839
+      ]
+    },
+    "random_forest_fixed_grid_1__vs__random_forest_nominal": {
+      "mean_net_five_day_return_difference": 0.00018057907916705913,
+      "mean_difference_95_percent_interval": [
+        -0.00013362079660267452,
+        0.0005571368384934657
+      ],
+      "realized_utility_difference": 0.0022283805385148944,
+      "utility_difference_95_percent_interval": [
+        0.0001277384202535389,
+        0.0051954279866314925
+      ]
+    },
+    "random_forest_adaptive_grid_1__vs__random_forest_nominal": {
+      "mean_net_five_day_return_difference": 0.00034607580192559965,
+      "mean_difference_95_percent_interval": [
+        -1.3856718415598347e-05,
+        0.0008208499833252603
+      ],
+      "realized_utility_difference": 0.0029709753699064465,
+      "utility_difference_95_percent_interval": [
+        0.0003966988722487599,
+        0.006332523118975478
+      ]
+    },
+    "random_forest_adaptive_grid_1__vs__random_forest_fixed_grid_1": {
+      "mean_net_five_day_return_difference": 0.0001654967227585405,
+      "mean_difference_95_percent_interval": [
+        5.606735934206724e-05,
+        0.00031184372961612914
+      ],
+      "realized_utility_difference": 0.000742594831391552,
+      "utility_difference_95_percent_interval": [
+        0.00018813897240722247,
+        0.0013040094612296919
+      ]
+    },
+    "random_forest_fixed_grid_2__vs__random_forest_nominal": {
+      "mean_net_five_day_return_difference": 0.0005509376698708054,
+      "mean_difference_95_percent_interval": [
+        7.686811657934021e-05,
+        0.0011481978885661884
+      ],
+      "realized_utility_difference": 0.0033972083969585273,
+      "utility_difference_95_percent_interval": [
+        0.0004968283796564369,
+        0.007152083557770824
+      ]
+    },
+    "random_forest_adaptive_grid_2__vs__random_forest_nominal": {
+      "mean_net_five_day_return_difference": 0.0005412280753045773,
+      "mean_difference_95_percent_interval": [
+        -4.354329487926699e-05,
+        0.0012016026895781884
+      ],
+      "realized_utility_difference": 0.0040577626894133315,
+      "utility_difference_95_percent_interval": [
+        0.0007344969331299258,
+        0.008349559290101932
+      ]
+    },
+    "random_forest_adaptive_grid_2__vs__random_forest_fixed_grid_2": {
+      "mean_net_five_day_return_difference": -9.709594566228032e-06,
+      "mean_difference_95_percent_interval": [
+        -0.00018120148998912523,
+        0.00015839107452573047
+      ],
+      "realized_utility_difference": 0.0006605542924548041,
+      "utility_difference_95_percent_interval": [
+        0.0001053380114214509,
+        0.0014047249688503574
+      ]
+    },
+    "random_forest_fixed_grid_3__vs__random_forest_nominal": {
+      "mean_net_five_day_return_difference": 0.0009256050872128572,
+      "mean_difference_95_percent_interval": [
+        7.317244831748388e-05,
+        0.001806130881536993
+      ],
+      "realized_utility_difference": 0.005417028022556017,
+      "utility_difference_95_percent_interval": [
+        0.0013723088885868725,
+        0.010618655110688435
+      ]
+    },
+    "random_forest_adaptive_grid_3__vs__random_forest_nominal": {
+      "mean_net_five_day_return_difference": 0.0008782268311982647,
+      "mean_difference_95_percent_interval": [
+        -3.001006813913076e-05,
+        0.0017810205621898254
+      ],
+      "realized_utility_difference": 0.005739517184752685,
+      "utility_difference_95_percent_interval": [
+        0.0015254134982454067,
+        0.010917199497035302
+      ]
+    },
+    "random_forest_adaptive_grid_3__vs__random_forest_fixed_grid_3": {
+      "mean_net_five_day_return_difference": -4.737825601459247e-05,
+      "mean_difference_95_percent_interval": [
+        -0.00018419496442598676,
+        8.040083181774878e-05
+      ],
+      "realized_utility_difference": 0.000322489162196668,
+      "utility_difference_95_percent_interval": [
+        -0.0007163730801300146,
+        0.0010766571240068993
+      ]
+    },
+    "random_forest_fixed_grid_4__vs__random_forest_nominal": {
+      "mean_net_five_day_return_difference": 0.001323189453246329,
+      "mean_difference_95_percent_interval": [
+        0.0002839347686322555,
+        0.002353703606599102
+      ],
+      "realized_utility_difference": 0.007810104211128287,
+      "utility_difference_95_percent_interval": [
+        0.0027212772593224175,
+        0.013630598610117815
+      ]
+    },
+    "random_forest_adaptive_grid_4__vs__random_forest_nominal": {
+      "mean_net_five_day_return_difference": 0.0012415568389369629,
+      "mean_difference_95_percent_interval": [
+        0.00016200985014642698,
+        0.002290494566203881
+      ],
+      "realized_utility_difference": 0.007675886658806225,
+      "utility_difference_95_percent_interval": [
+        0.0027019097561971238,
+        0.013471663262805805
+      ]
+    },
+    "random_forest_adaptive_grid_4__vs__random_forest_fixed_grid_4": {
+      "mean_net_five_day_return_difference": -8.163261430936602e-05,
+      "mean_difference_95_percent_interval": [
+        -0.0002092162837606803,
+        2.9312434818345958e-05
+      ],
+      "realized_utility_difference": -0.00013421755232206206,
+      "utility_difference_95_percent_interval": [
+        -0.0006339956210940944,
+        0.00033812552886065643
+      ]
+    },
+    "mlp_fixed_grid_1__vs__mlp_nominal": {
+      "mean_net_five_day_return_difference": 0.00026593312370505726,
+      "mean_difference_95_percent_interval": [
+        -9.35878619215154e-05,
+        0.0006680691190443887
+      ],
+      "realized_utility_difference": 0.0018023002209878007,
+      "utility_difference_95_percent_interval": [
+        -0.0001359140936013684,
+        0.004435351397858695
+      ]
+    },
+    "mlp_adaptive_grid_1__vs__mlp_nominal": {
+      "mean_net_five_day_return_difference": 0.0002572142540756007,
+      "mean_difference_95_percent_interval": [
+        -0.00010887888149114674,
+        0.0006576510496070907
+      ],
+      "realized_utility_difference": 0.0019005997369880602,
+      "utility_difference_95_percent_interval": [
+        -0.00012047149924887405,
+        0.004381458331751544
+      ]
+    },
+    "mlp_adaptive_grid_1__vs__mlp_fixed_grid_1": {
+      "mean_net_five_day_return_difference": -8.71886962945656e-06,
+      "mean_difference_95_percent_interval": [
+        -9.789949144799254e-05,
+        7.734850956712522e-05
+      ],
+      "realized_utility_difference": 9.829951600025949e-05,
+      "utility_difference_95_percent_interval": [
+        -0.00030062944472596066,
+        0.00047421718795213316
+      ]
+    },
+    "mlp_fixed_grid_2__vs__mlp_nominal": {
+      "mean_net_five_day_return_difference": 0.0004585178127429966,
+      "mean_difference_95_percent_interval": [
+        -4.724268862261383e-05,
+        0.0010258016111687096
+      ],
+      "realized_utility_difference": 0.0019022798719461227,
+      "utility_difference_95_percent_interval": [
+        -0.0005361804436032917,
+        0.005149186346852175
+      ]
+    },
+    "mlp_adaptive_grid_2__vs__mlp_nominal": {
+      "mean_net_five_day_return_difference": 0.0004599037855096495,
+      "mean_difference_95_percent_interval": [
+        -4.929084491220738e-05,
+        0.0010243096035395074
+      ],
+      "realized_utility_difference": 0.0017750415091563713,
+      "utility_difference_95_percent_interval": [
+        -0.0007321022140103769,
+        0.005118037092818577
+      ]
+    },
+    "mlp_adaptive_grid_2__vs__mlp_fixed_grid_2": {
+      "mean_net_five_day_return_difference": 1.3859727666529411e-06,
+      "mean_difference_95_percent_interval": [
+        -0.00011645995151861385,
+        0.00013706515627780153
+      ],
+      "realized_utility_difference": -0.00012723836278975137,
+      "utility_difference_95_percent_interval": [
+        -0.00043174323527636605,
+        0.000260162677991463
+      ]
+    },
+    "mlp_fixed_grid_3__vs__mlp_nominal": {
+      "mean_net_five_day_return_difference": 0.0007302044713031157,
+      "mean_difference_95_percent_interval": [
+        6.0728148989381086e-05,
+        0.001450008547812521
+      ],
+      "realized_utility_difference": 0.0019946270874395718,
+      "utility_difference_95_percent_interval": [
+        -0.0011619888575376668,
+        0.0060152754080664205
+      ]
+    },
+    "mlp_adaptive_grid_3__vs__mlp_nominal": {
+      "mean_net_five_day_return_difference": 0.0006813086356572978,
+      "mean_difference_95_percent_interval": [
+        5.6275729242817254e-06,
+        0.0013810201754208508
+      ],
+      "realized_utility_difference": 0.001667354005732393,
+      "utility_difference_95_percent_interval": [
+        -0.001507488798724766,
+        0.005754119626348201
+      ]
+    },
+    "mlp_adaptive_grid_3__vs__mlp_fixed_grid_3": {
+      "mean_net_five_day_return_difference": -4.889583564581793e-05,
+      "mean_difference_95_percent_interval": [
+        -0.00014759552115256285,
+        3.624970875469639e-05
+      ],
+      "realized_utility_difference": -0.00032727308170717867,
+      "utility_difference_95_percent_interval": [
+        -0.0007247737482416507,
+        5.681577237149517e-05
+      ]
+    },
+    "mlp_fixed_grid_4__vs__mlp_nominal": {
+      "mean_net_five_day_return_difference": 0.0008681115299370827,
+      "mean_difference_95_percent_interval": [
+        6.589673163940061e-05,
+        0.0016864704427704581
+      ],
+      "realized_utility_difference": 0.0015508929948324403,
+      "utility_difference_95_percent_interval": [
+        -0.0018434119914615282,
+        0.005895487709949538
+      ]
+    },
+    "mlp_adaptive_grid_4__vs__mlp_nominal": {
+      "mean_net_five_day_return_difference": 0.00090391798767121,
+      "mean_difference_95_percent_interval": [
+        0.0001088063532033723,
+        0.0017149289981191467
+      ],
+      "realized_utility_difference": 0.001352521805146504,
+      "utility_difference_95_percent_interval": [
+        -0.0021030312958511665,
+        0.005661332702938037
+      ]
+    },
+    "mlp_adaptive_grid_4__vs__mlp_fixed_grid_4": {
+      "mean_net_five_day_return_difference": 3.580645773412732e-05,
+      "mean_difference_95_percent_interval": [
+        -4.1625372137769475e-05,
+        0.00012128106118696444
+      ],
+      "realized_utility_difference": -0.00019837118968593637,
+      "utility_difference_95_percent_interval": [
+        -0.0005450788175879283,
+        9.253934823328362e-05
+      ]
+    }
+  }
+}

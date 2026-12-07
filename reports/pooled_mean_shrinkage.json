@@ -1,0 +1,49 @@
+{
+  "model": "Cross-industry pooled historical mean shrinkage",
+  "formula": "alpha * five-year completed-label industry mean + (1-alpha) * same-date average of all ten industry means",
+  "selection_rule": "Choose alpha by pooled validation MAE, then RMSE, then stronger industry-specific weight on exact ties",
+  "validation_candidates": {
+    "0.0": {
+      "n": 12520,
+      "mae": 0.018130974966863733,
+      "rmse": 0.02469318035094617
+    },
+    "0.25": {
+      "n": 12520,
+      "mae": 0.018131857688779156,
+      "rmse": 0.02469513024726425
+    },
+    "0.5": {
+      "n": 12520,
+      "mae": 0.018133863387916848,
+      "rmse": 0.024698333427933174
+    },
+    "0.75": {
+      "n": 12520,
+      "mae": 0.018136693025344767,
+      "rmse": 0.024702789405417373
+    },
+    "1.0": {
+      "n": 12520,
+      "mae": 0.018140403775750484,
+      "rmse": 0.024708497501921573
+    }
+  },
+  "selected_alpha": 0.0,
+  "test_baseline": {
+    "n": 27600,
+    "mae": 0.020814013033384867,
+    "rmse": 0.03097162483195658
+  },
+  "test_selected": {
+    "n": 27600,
+    "mae": 0.020806058714191687,
+    "rmse": 0.030953357349909793
+  },
+  "test_mae_improvement_over_baseline": 7.95431919317982e-06,
+  "test_paired_20_date_block_95pct_interval": [
+    -1.9591125356914833e-05,
+    3.7635126689167445e-05
+  ],
+  "test_status": "Exploratory because the 2015-2025 period was inspected in prior project work; original test files and settings unchanged."
+}

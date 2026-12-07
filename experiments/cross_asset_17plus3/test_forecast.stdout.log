@@ -1,0 +1,25 @@
+Monthly test refits 12/141
+Monthly test refits 24/141
+Monthly test refits 36/141
+Monthly test refits 48/141
+Monthly test refits 60/141
+Monthly test refits 72/141
+Monthly test refits 84/141
+Monthly test refits 96/141
+Monthly test refits 108/141
+Monthly test refits 120/141
+Monthly test refits 132/141
+Monthly test refits 141/141
+{
+  "monthly_refits": 141,
+  "forecast_rows": 58940,
+  "combined_mae": {
+    "trailing_5d": 0.004727587067714227,
+    "ridge": 0.003643175643685053,
+    "gradient_boosting": 0.003913878950092946,
+    "mlp": 0.0037345572046523076,
+    "lasso": 0.003699507789371517,
+    "pca2": 0.003624942197878747,
+    "pca3": 0.003621437693574277
+  }
+}

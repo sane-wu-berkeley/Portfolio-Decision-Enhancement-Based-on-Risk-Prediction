@@ -1,0 +1,50 @@
+{
+  "ridge_alpha": 100.0,
+  "lasso_alpha": 0.01,
+  "pca_components": 2,
+  "kmeans_k": 3,
+  "dro_radius": 0.001,
+  "scenario_count": 500,
+  "asset_cap": null,
+  "asset_count": 13,
+  "industries": [
+    "NoDur",
+    "Durbl",
+    "Manuf",
+    "Enrgy",
+    "HiTec",
+    "Telcm",
+    "Shops",
+    "Hlth",
+    "Utils",
+    "Other",
+    "Cash1Y",
+    "Bond10Y",
+    "Gold"
+  ],
+  "cluster_cap_requested": 0.4,
+  "cvar_alpha": 0.95,
+  "base_cost": 0.001,
+  "fixed_gradient_boosting": {
+    "max_iter": 100,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 80,
+    "l2_regularization": 10
+  },
+  "fixed_mlp": {
+    "hidden_layer_sizes": [
+      16
+    ],
+    "alpha": 10,
+    "max_iter": 120,
+    "early_stopping": true
+  },
+  "selection_input_max_date": "2014-12-31",
+  "selection_inputs_sha256": {
+    "train_validation_returns.csv": "33fad23c72c779c4f7f6902ee654b51a0ef45b4132f4913613e6cc56eca1949b",
+    "train_validation_vix.csv": "fc082df10d99456c4ce5e6cd9d99a80acc29f0212d6dcc7c725af9f9cdcac130"
+  },
+  "selection_note": "Ridge/PCA/radius chosen on validation, LASSO/K chosen on 2000-2009. Nonlinear settings mirror earlier pilot and are not historically pristine.",
+  "cap_note": "Single-asset cap applies to every industry, Cash1Y, Bond10Y, and Gold. Model choices and radius held fixed across caps.",
+  "group_constraint": false
+}

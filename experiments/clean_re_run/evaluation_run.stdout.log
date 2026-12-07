@@ -1,0 +1,124 @@
+Test monthly refits 1/141: 2015-01
+Test monthly refits 13/141: 2016-01
+Test monthly refits 25/141: 2017-01
+Test monthly refits 37/141: 2018-01
+Test monthly refits 49/141: 2019-01
+Test monthly refits 61/141: 2020-01
+Test monthly refits 73/141: 2021-01
+Test monthly refits 85/141: 2022-01
+Test monthly refits 97/141: 2023-01
+Test monthly refits 109/141: 2024-01
+Test monthly refits 121/141: 2025-01
+Test monthly refits 133/141: 2026-01
+Test monthly refits 141/141: 2026-09
+combined_2015_2026 cost=0.001: 1/590
+combined_2015_2026 cost=0.001: 101/590
+combined_2015_2026 cost=0.001: 201/590
+combined_2015_2026 cost=0.001: 301/590
+combined_2015_2026 cost=0.001: 401/590
+combined_2015_2026 cost=0.001: 501/590
+combined_2015_2026 cost=0.001: 590/590
+historical_2015_2025 cost=0.001: 1/552
+historical_2015_2025 cost=0.001: 101/552
+historical_2015_2025 cost=0.001: 201/552
+historical_2015_2025 cost=0.001: 301/552
+historical_2015_2025 cost=0.001: 401/552
+historical_2015_2025 cost=0.001: 501/552
+historical_2015_2025 cost=0.001: 552/552
+short_2026 cost=0.001: 1/37
+short_2026 cost=0.001: 37/37
+combined_2015_2026 cost=0: 1/590
+combined_2015_2026 cost=0: 101/590
+combined_2015_2026 cost=0: 201/590
+combined_2015_2026 cost=0: 301/590
+combined_2015_2026 cost=0: 401/590
+combined_2015_2026 cost=0: 501/590
+combined_2015_2026 cost=0: 590/590
+combined_2015_2026 cost=0.0005: 1/590
+combined_2015_2026 cost=0.0005: 101/590
+combined_2015_2026 cost=0.0005: 201/590
+combined_2015_2026 cost=0.0005: 301/590
+combined_2015_2026 cost=0.0005: 401/590
+combined_2015_2026 cost=0.0005: 501/590
+combined_2015_2026 cost=0.0005: 590/590
+combined_2015_2026 cost=0.001: 1/590
+combined_2015_2026 cost=0.001: 101/590
+combined_2015_2026 cost=0.001: 201/590
+combined_2015_2026 cost=0.001: 301/590
+combined_2015_2026 cost=0.001: 401/590
+combined_2015_2026 cost=0.001: 501/590
+combined_2015_2026 cost=0.001: 590/590
+combined_2015_2026 cost=0.0025: 1/590
+combined_2015_2026 cost=0.0025: 101/590
+combined_2015_2026 cost=0.0025: 201/590
+combined_2015_2026 cost=0.0025: 301/590
+combined_2015_2026 cost=0.0025: 401/590
+combined_2015_2026 cost=0.0025: 501/590
+combined_2015_2026 cost=0.0025: 590/590
+{
+  "frozen": {
+    "ridge_alpha": 10.0,
+    "lasso_alpha": 0.01,
+    "pca_components": 3,
+    "kmeans_k": 3,
+    "dro_radius": 0.0001,
+    "scenario_count": 500,
+    "asset_cap": 0.15,
+    "cvar_alpha": 0.95,
+    "base_cost": 0.001,
+    "fixed_gradient_boosting": {
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 80,
+      "l2_regularization": 10
+    },
+    "fixed_mlp": {
+      "hidden_layer_sizes": [
+        16
+      ],
+      "alpha": 10,
+      "max_iter": 120,
+      "early_stopping": true
+    },
+    "selection_input_max_date": "2014-12-31",
+    "selection_inputs_sha256": {
+      "train_validation_returns.csv": "0d64b5b80b2f298136801c2a1ccf7db21b1c69408e469ce02e8eb0b42101e479",
+      "train_validation_vix.csv": "2c31070a3f41ffe5930f79432c02b4f9b8f68de1d2a87a0184a7b0546c9ba544"
+    },
+    "selection_note": "Ridge/PCA/radius chosen on validation, LASSO/K chosen on 2000-2009. Nonlinear settings mirror earlier pilot and are not historically pristine."
+  },
+  "forecast_mae": {
+    "combined_2015_2026": {
+      "trailing_5d": 0.0047091791785666024,
+      "ridge": 0.003746359119748354,
+      "gradient_boosting": 0.004058336209205392,
+      "mlp": 0.003840452154857799,
+      "lasso": 0.0036507272711136054,
+      "pca2": 0.0037204531752705267,
+      "pca3": 0.003718315657562426
+    },
+    "historical_2015_2025": {
+      "trailing_5d": 0.004686120015339365,
+      "ridge": 0.003749632208836432,
+      "gradient_boosting": 0.004075945932576396,
+      "mlp": 0.0038494725167928564,
+      "lasso": 0.0036509459781767736,
+      "pca2": 0.00371932089951505,
+      "pca3": 0.0037159068099238057
+    },
+    "short_2026": {
+      "trailing_5d": 0.005061563960260174,
+      "ridge": 0.0036963405318056813,
+      "gradient_boosting": 0.003789228502883863,
+      "mlp": 0.003702605076888913,
+      "lasso": 0.0036473850405239682,
+      "pca2": 0.0037377563506277005,
+      "pca3": 0.003755127108216692
+    }
+  },
+  "decision_counts": {
+    "combined_2015_2026": 590,
+    "historical_2015_2025": 552,
+    "short_2026": 37
+  }
+}

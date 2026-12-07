@@ -1,0 +1,8 @@
+{
+  "parent_params_sha256": "1f46f1fc4a1630b5944cfbe8ae96892f05cf017e63dd1d44113460b64130746f",
+  "forecast_sha256": "00b663c23ca132c5fc310bb10f1d17d8d90abb221c8fac6fe3caa962f7813b68",
+  "daily_returns_sha256": "7c63bcefdf7383cb8d5dc46561a39ae20458ad7166190f2cf82117dfb1ebacf6",
+  "frozen_radius": 0.00025,
+  "cap": 0.058823529411764705,
+  "method": "Exact unique feasible weight vector; no model or optimizer refit"
+}

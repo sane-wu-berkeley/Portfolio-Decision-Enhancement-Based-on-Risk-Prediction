@@ -1,0 +1,1197 @@
+{
+  "source_max": "2026-09-30",
+  "windows": {
+    "3": {
+      "selected_alpha": 1000.0,
+      "all": {
+        "dates": 2947,
+        "industry_rows": 29470,
+        "trailing_mae": 0.0047091791785666024,
+        "trailing_qlike": -7.381209497429869,
+        "ridge_mae": 0.0037495784625306864,
+        "ridge_qlike": -7.872019156692011
+      },
+      "paired_mae_ci": [
+        -0.0009596007160359151,
+        -0.0011504860633537936,
+        -0.0007111375789666482
+      ],
+      "by_year": {
+        "2015": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.004065954751157162,
+          "trailing_qlike": -7.449666082558165,
+          "ridge_mae": 0.003104380076371569,
+          "ridge_qlike": -7.9198261144049695
+        },
+        "2016": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.003910162044876993,
+          "trailing_qlike": -7.578044439324382,
+          "ridge_mae": 0.0028537552167842753,
+          "ridge_qlike": -8.266985667403377
+        },
+        "2017": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.0027573006115387947,
+          "trailing_qlike": -8.22655077799819,
+          "ridge_mae": 0.001957445814916541,
+          "ridge_qlike": -9.021570316435778
+        },
+        "2018": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.004560229196336274,
+          "trailing_qlike": -7.290429796136123,
+          "ridge_mae": 0.0036914093501227286,
+          "ridge_qlike": -7.667707522709346
+        },
+        "2019": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0033485707504251946,
+          "trailing_qlike": -8.131279059372057,
+          "ridge_mae": 0.0024489577580687817,
+          "ridge_qlike": -8.480484919902068
+        },
+        "2020": {
+          "dates": 253,
+          "industry_rows": 2530,
+          "trailing_mae": 0.008365102486308364,
+          "trailing_qlike": -6.043575885583545,
+          "ridge_mae": 0.00853609376388183,
+          "ridge_qlike": -6.49277615265441
+        },
+        "2021": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.004574321139679589,
+          "trailing_qlike": -7.499464562331833,
+          "ridge_mae": 0.003579682489972462,
+          "ridge_qlike": -7.972023971014061
+        },
+        "2022": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.005824193799201393,
+          "trailing_qlike": -6.834579826678301,
+          "ridge_mae": 0.0043863114001755485,
+          "ridge_qlike": -7.115354459299278
+        },
+        "2023": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.00414649099492693,
+          "trailing_qlike": -7.6208312862284675,
+          "ridge_mae": 0.003080359944113278,
+          "ridge_qlike": -7.985109154129931
+        },
+        "2024": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.004359790469432408,
+          "trailing_qlike": -7.5776427721592725,
+          "ridge_mae": 0.0033807293129592972,
+          "ridge_qlike": -8.105299921207196
+        },
+        "2025": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.00562009708832306,
+          "trailing_qlike": -7.048090364656097,
+          "ridge_mae": 0.004232577950630273,
+          "ridge_qlike": -7.691325203250317
+        },
+        "2026": {
+          "dates": 181,
+          "industry_rows": 1810,
+          "trailing_mae": 0.005061563960260174,
+          "trailing_qlike": -7.239951346851711,
+          "ridge_mae": 0.0037055442100199683,
+          "ridge_qlike": -7.704156918366861
+        }
+      }
+    },
+    "5": {
+      "selected_alpha": 10.0,
+      "all": {
+        "dates": 2947,
+        "industry_rows": 29470,
+        "trailing_mae": 0.0047091791785666024,
+        "trailing_qlike": -7.381209497429869,
+        "ridge_mae": 0.003746359119748354,
+        "ridge_qlike": -7.749494936505473
+      },
+      "paired_mae_ci": [
+        -0.0009628200588182481,
+        -0.00115134765273043,
+        -0.0007230907498824049
+      ],
+      "by_year": {
+        "2015": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.004065954751157162,
+          "trailing_qlike": -7.449666082558165,
+          "ridge_mae": 0.0031109328010288954,
+          "ridge_qlike": -7.898284283698772
+        },
+        "2016": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.003910162044876993,
+          "trailing_qlike": -7.578044439324382,
+          "ridge_mae": 0.002820926071741086,
+          "ridge_qlike": -8.2829393598215
+        },
+        "2017": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.0027573006115387947,
+          "trailing_qlike": -8.22655077799819,
+          "ridge_mae": 0.0020167468376170103,
+          "ridge_qlike": -9.03389296382264
+        },
+        "2018": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.004560229196336274,
+          "trailing_qlike": -7.290429796136123,
+          "ridge_mae": 0.003622348028651485,
+          "ridge_qlike": -7.725265855477593
+        },
+        "2019": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0033485707504251946,
+          "trailing_qlike": -8.131279059372057,
+          "ridge_mae": 0.0024593293701583546,
+          "ridge_qlike": -8.498149429032237
+        },
+        "2020": {
+          "dates": 253,
+          "industry_rows": 2530,
+          "trailing_mae": 0.008365102486308364,
+          "trailing_qlike": -6.043575885583545,
+          "ridge_mae": 0.00852859935126058,
+          "ridge_qlike": -4.993556847179153
+        },
+        "2021": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.004574321139679589,
+          "trailing_qlike": -7.499464562331833,
+          "ridge_mae": 0.003535951025333888,
+          "ridge_qlike": -8.006202698324827
+        },
+        "2022": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.005824193799201393,
+          "trailing_qlike": -6.834579826678301,
+          "ridge_mae": 0.004336321013812318,
+          "ridge_qlike": -7.119601907359458
+        },
+        "2023": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.00414649099492693,
+          "trailing_qlike": -7.6208312862284675,
+          "ridge_mae": 0.003142345405800834,
+          "ridge_qlike": -7.956129887956361
+        },
+        "2024": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.004359790469432408,
+          "trailing_qlike": -7.5776427721592725,
+          "ridge_mae": 0.003468911529206812,
+          "ridge_qlike": -8.06735372857893
+        },
+        "2025": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.00562009708832306,
+          "trailing_qlike": -7.048090364656097,
+          "ridge_mae": 0.00417810606183982,
+          "ridge_qlike": -7.6908205725271985
+        },
+        "2026": {
+          "dates": 181,
+          "industry_rows": 1810,
+          "trailing_mae": 0.005061563960260174,
+          "trailing_qlike": -7.239951346851711,
+          "ridge_mae": 0.0036963405318056813,
+          "ridge_qlike": -7.7311983655792735
+        }
+      }
+    },
+    "10": {
+      "selected_alpha": 1.0,
+      "all": {
+        "dates": 2947,
+        "industry_rows": 29470,
+        "trailing_mae": 0.0047091791785666024,
+        "trailing_qlike": -7.381209497429869,
+        "ridge_mae": 0.0036883252749619518,
+        "ridge_qlike": -7.898451550283348
+      },
+      "paired_mae_ci": [
+        -0.0010208539036046505,
+        -0.0011736185694805716,
+        -0.0008456601373877196
+      ],
+      "by_year": {
+        "2015": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.004065954751157162,
+          "trailing_qlike": -7.449666082558165,
+          "ridge_mae": 0.0030627483040584396,
+          "ridge_qlike": -7.949104641614448
+        },
+        "2016": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.003910162044876993,
+          "trailing_qlike": -7.578044439324382,
+          "ridge_mae": 0.0028124850952107473,
+          "ridge_qlike": -8.268286231837791
+        },
+        "2017": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.0027573006115387947,
+          "trailing_qlike": -8.22655077799819,
+          "ridge_mae": 0.002055871862772002,
+          "ridge_qlike": -9.069099202747116
+        },
+        "2018": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.004560229196336274,
+          "trailing_qlike": -7.290429796136123,
+          "ridge_mae": 0.0036482882306899836,
+          "ridge_qlike": -7.790263049622577
+        },
+        "2019": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0033485707504251946,
+          "trailing_qlike": -8.131279059372057,
+          "ridge_mae": 0.002407668278710195,
+          "ridge_qlike": -8.48920468839345
+        },
+        "2020": {
+          "dates": 253,
+          "industry_rows": 2530,
+          "trailing_mae": 0.008365102486308364,
+          "trailing_qlike": -6.043575885583545,
+          "ridge_mae": 0.007802733276636407,
+          "ridge_qlike": -6.585332187528688
+        },
+        "2021": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.004574321139679589,
+          "trailing_qlike": -7.499464562331833,
+          "ridge_mae": 0.003574850115372494,
+          "ridge_qlike": -8.000459872457233
+        },
+        "2022": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.005824193799201393,
+          "trailing_qlike": -6.834579826678301,
+          "ridge_mae": 0.004325019073745204,
+          "ridge_qlike": -7.129935008492109
+        },
+        "2023": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.00414649099492693,
+          "trailing_qlike": -7.6208312862284675,
+          "ridge_mae": 0.0031570606100399658,
+          "ridge_qlike": -7.953025398437947
+        },
+        "2024": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.004359790469432408,
+          "trailing_qlike": -7.5776427721592725,
+          "ridge_mae": 0.0034686817123933933,
+          "ridge_qlike": -8.0609507833632
+        },
+        "2025": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.00562009708832306,
+          "trailing_qlike": -7.048090364656097,
+          "ridge_mae": 0.004176235292943291,
+          "ridge_qlike": -7.71018751247421
+        },
+        "2026": {
+          "dates": 181,
+          "industry_rows": 1810,
+          "trailing_mae": 0.005061563960260174,
+          "trailing_qlike": -7.239951346851711,
+          "ridge_mae": 0.0037706843986808495,
+          "ridge_qlike": -7.734769437480961
+        }
+      }
+    }
+  },
+  "windows_fixed_alpha": {
+    "3": {
+      "alpha": 10.0,
+      "all": {
+        "dates": 2947,
+        "industry_rows": 29470,
+        "trailing_mae": 0.0047091791785666024,
+        "trailing_qlike": -7.381209497429869,
+        "ridge_mae": 0.0037629439586322508,
+        "ridge_qlike": -7.561382816362948
+      },
+      "paired_mae_ci": [
+        -0.0009462352199343509,
+        -0.001152479308745861,
+        -0.0006772023529331634
+      ]
+    },
+    "5": {
+      "alpha": 10.0,
+      "all": {
+        "dates": 2947,
+        "industry_rows": 29470,
+        "trailing_mae": 0.0047091791785666024,
+        "trailing_qlike": -7.381209497429869,
+        "ridge_mae": 0.003746359119748354,
+        "ridge_qlike": -7.749494936505473
+      },
+      "paired_mae_ci": [
+        -0.0009628200588182481,
+        -0.00115134765273043,
+        -0.0007230907498824049
+      ]
+    },
+    "10": {
+      "alpha": 10.0,
+      "all": {
+        "dates": 2947,
+        "industry_rows": 29470,
+        "trailing_mae": 0.0047091791785666024,
+        "trailing_qlike": -7.381209497429869,
+        "ridge_mae": 0.00368899813346175,
+        "ridge_qlike": -7.898308879257955
+      },
+      "paired_mae_ci": [
+        -0.0010201810451048515,
+        -0.0011740122422675267,
+        -0.0008434955148077823
+      ]
+    }
+  },
+  "horizons": {
+    "1": {
+      "selected_alpha": 1000.0,
+      "all": {
+        "dates": 2951,
+        "industry_rows": 29510,
+        "trailing_mae": 0.007956783293798713,
+        "trailing_qlike": 389944.38427820225,
+        "ridge_mae": 0.005944570228811311,
+        "ridge_qlike": -6.108198915989291
+      },
+      "paired_mae_ci": [
+        -0.0020122130649874006,
+        -0.0021776797375176508,
+        -0.0018474730324948862
+      ],
+      "by_year": {
+        "2015": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.006977295634920636,
+          "trailing_qlike": 372185.54709994583,
+          "ridge_mae": 0.005227641034398687,
+          "ridge_qlike": -6.142646331790012
+        },
+        "2016": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0066230115079365095,
+          "trailing_qlike": 396520.918963114,
+          "ridge_mae": 0.004843971975038146,
+          "ridge_qlike": -6.4154412367429545
+        },
+        "2017": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.004339833466135458,
+          "trailing_qlike": 193665.8903963658,
+          "ridge_mae": 0.003113234427641193,
+          "ridge_qlike": -7.383923834500424
+        },
+        "2018": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.007412309163346612,
+          "trailing_qlike": 60696.66544860763,
+          "ridge_mae": 0.005642586456657743,
+          "ridge_qlike": -5.694170866002479
+        },
+        "2019": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.005941701587301587,
+          "trailing_qlike": 205171.180563832,
+          "ridge_mae": 0.004309611333979005,
+          "ridge_qlike": -7.134929761922153
+        },
+        "2020": {
+          "dates": 253,
+          "industry_rows": 2530,
+          "trailing_mae": 0.012781182213438734,
+          "trailing_qlike": 890632.2380787602,
+          "ridge_mae": 0.010174679616415517,
+          "ridge_qlike": -4.8432250524327065
+        },
+        "2021": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0074888448412698426,
+          "trailing_qlike": 195528.3762354596,
+          "ridge_mae": 0.005760357917071055,
+          "ridge_qlike": -6.487026818547703
+        },
+        "2022": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.0114196,
+          "trailing_qlike": 403439.1317275372,
+          "ridge_mae": 0.008571260170735987,
+          "ridge_qlike": -5.410059763773763
+        },
+        "2023": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.0078977964,
+          "trailing_qlike": 647355.0311717159,
+          "ridge_mae": 0.005796097663383064,
+          "ridge_qlike": -5.8974939708868765
+        },
+        "2024": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.00731908253968254,
+          "trailing_qlike": 516752.3095974636,
+          "ridge_mae": 0.005449810678655637,
+          "ridge_qlike": -5.856219033552578
+        },
+        "2025": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.0089019544,
+          "trailing_qlike": 567041.4341883034,
+          "ridge_mae": 0.006265459200721894,
+          "ridge_qlike": -6.041310881918611
+        },
+        "2026": {
+          "dates": 185,
+          "industry_rows": 1850,
+          "trailing_mae": 0.008511348108108108,
+          "trailing_qlike": 171765.84902956846,
+          "ridge_mae": 0.006241703896027748,
+          "ridge_qlike": -5.954555443676448
+        }
+      }
+    },
+    "2": {
+      "selected_alpha": 100.0,
+      "all": {
+        "dates": 2950,
+        "industry_rows": 29500,
+        "trailing_mae": 0.006324896783287347,
+        "trailing_qlike": 2555.3933218826523,
+        "ridge_mae": 0.004814034036186193,
+        "ridge_qlike": -7.565974091657287
+      },
+      "paired_mae_ci": [
+        -0.0015108627471011543,
+        -0.001675829166787484,
+        -0.0012995503062188125
+      ],
+      "by_year": {
+        "2015": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.005404153133632032,
+          "trailing_qlike": -2.426783239727881,
+          "ridge_mae": 0.004065940800401032,
+          "ridge_qlike": -7.67831070439895
+        },
+        "2016": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.005196846119177277,
+          "trailing_qlike": 3.9256721372786183,
+          "ridge_mae": 0.0038265819621970047,
+          "ridge_qlike": -7.992946828221769
+        },
+        "2017": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.003632854202447058,
+          "trailing_qlike": -1.9714206348627945,
+          "ridge_mae": 0.0025802418117804498,
+          "ridge_qlike": -8.786138031304553
+        },
+        "2018": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.0060622704647535185,
+          "trailing_qlike": -1.5356181435228935,
+          "ridge_mae": 0.0045807966982294715,
+          "ridge_qlike": -7.538168086419107
+        },
+        "2019": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.004743302700413761,
+          "trailing_qlike": -2.0539337439840435,
+          "ridge_mae": 0.0032527421129273783,
+          "ridge_qlike": -8.3771489829675
+        },
+        "2020": {
+          "dates": 253,
+          "industry_rows": 2530,
+          "trailing_mae": 0.010164970968979127,
+          "trailing_qlike": 2.4237926614270813,
+          "ridge_mae": 0.009312983664072799,
+          "ridge_qlike": -5.281621224664969
+        },
+        "2021": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.006144657107746439,
+          "trailing_qlike": 13.290309340119247,
+          "ridge_mae": 0.004533711344595815,
+          "ridge_qlike": -7.84322504199112
+        },
+        "2022": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.008488750732849023,
+          "trailing_qlike": 0.305346203578942,
+          "ridge_mae": 0.006400848208899345,
+          "ridge_qlike": -6.887926386270915
+        },
+        "2023": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.006143154043638107,
+          "trailing_qlike": -2.7880960540930793,
+          "ridge_mae": 0.004628013470052924,
+          "ridge_qlike": -7.599378464749787
+        },
+        "2024": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.006147626323571619,
+          "trailing_qlike": 29906.060154478582,
+          "ridge_mae": 0.004519085548910113,
+          "ridge_qlike": -7.736261039455907
+        },
+        "2025": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.007198109504777969,
+          "trailing_qlike": 0.33458214206446474,
+          "ridge_mae": 0.0051110672720211655,
+          "ridge_qlike": -7.5527886389918715
+        },
+        "2026": {
+          "dates": 184,
+          "industry_rows": 1840,
+          "trailing_mae": 0.006645759381114789,
+          "trailing_qlike": -1.7519687839200504,
+          "ridge_mae": 0.004980979467272838,
+          "ridge_qlike": -7.515393106835997
+        }
+      }
+    },
+    "5": {
+      "selected_alpha": 10.0,
+      "all": {
+        "dates": 2947,
+        "industry_rows": 29470,
+        "trailing_mae": 0.0047091791785666024,
+        "trailing_qlike": -7.381209497429869,
+        "ridge_mae": 0.003746359119748354,
+        "ridge_qlike": -7.749494936505473
+      },
+      "paired_mae_ci": [
+        -0.0009628200588182481,
+        -0.00115134765273043,
+        -0.0007230907498824049
+      ],
+      "by_year": {
+        "2015": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.004065954751157162,
+          "trailing_qlike": -7.449666082558165,
+          "ridge_mae": 0.0031109328010288954,
+          "ridge_qlike": -7.898284283698772
+        },
+        "2016": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.003910162044876993,
+          "trailing_qlike": -7.578044439324382,
+          "ridge_mae": 0.002820926071741086,
+          "ridge_qlike": -8.2829393598215
+        },
+        "2017": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.0027573006115387947,
+          "trailing_qlike": -8.22655077799819,
+          "ridge_mae": 0.0020167468376170103,
+          "ridge_qlike": -9.03389296382264
+        },
+        "2018": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.004560229196336274,
+          "trailing_qlike": -7.290429796136123,
+          "ridge_mae": 0.003622348028651485,
+          "ridge_qlike": -7.725265855477593
+        },
+        "2019": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0033485707504251946,
+          "trailing_qlike": -8.131279059372057,
+          "ridge_mae": 0.0024593293701583546,
+          "ridge_qlike": -8.498149429032237
+        },
+        "2020": {
+          "dates": 253,
+          "industry_rows": 2530,
+          "trailing_mae": 0.008365102486308364,
+          "trailing_qlike": -6.043575885583545,
+          "ridge_mae": 0.00852859935126058,
+          "ridge_qlike": -4.993556847179153
+        },
+        "2021": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.004574321139679589,
+          "trailing_qlike": -7.499464562331833,
+          "ridge_mae": 0.003535951025333888,
+          "ridge_qlike": -8.006202698324827
+        },
+        "2022": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.005824193799201393,
+          "trailing_qlike": -6.834579826678301,
+          "ridge_mae": 0.004336321013812318,
+          "ridge_qlike": -7.119601907359458
+        },
+        "2023": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.00414649099492693,
+          "trailing_qlike": -7.6208312862284675,
+          "ridge_mae": 0.003142345405800834,
+          "ridge_qlike": -7.956129887956361
+        },
+        "2024": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.004359790469432408,
+          "trailing_qlike": -7.5776427721592725,
+          "ridge_mae": 0.003468911529206812,
+          "ridge_qlike": -8.06735372857893
+        },
+        "2025": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.00562009708832306,
+          "trailing_qlike": -7.048090364656097,
+          "ridge_mae": 0.00417810606183982,
+          "ridge_qlike": -7.6908205725271985
+        },
+        "2026": {
+          "dates": 181,
+          "industry_rows": 1810,
+          "trailing_mae": 0.005061563960260174,
+          "trailing_qlike": -7.239951346851711,
+          "ridge_mae": 0.0036963405318056813,
+          "ridge_qlike": -7.7311983655792735
+        }
+      }
+    },
+    "10": {
+      "selected_alpha": 1.0,
+      "all": {
+        "dates": 2942,
+        "industry_rows": 29420,
+        "trailing_mae": 0.004036804311460421,
+        "trailing_qlike": -7.677306610241376,
+        "ridge_mae": 0.0033060028729874507,
+        "ridge_qlike": -7.813088751565663
+      },
+      "paired_mae_ci": [
+        -0.0007308014384729707,
+        -0.0009408110774238148,
+        -0.0005228587834489277
+      ],
+      "by_year": {
+        "2015": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0033405924085440912,
+          "trailing_qlike": -7.8420321562012845,
+          "ridge_mae": 0.0027707228513203673,
+          "ridge_qlike": -7.892626043678513
+        },
+        "2016": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.003592207412750323,
+          "trailing_qlike": -7.819204181155441,
+          "ridge_mae": 0.002408995279036294,
+          "ridge_qlike": -8.334463225555437
+        },
+        "2017": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.001990675076276863,
+          "trailing_qlike": -8.837805083110897,
+          "ridge_mae": 0.0016686819360296225,
+          "ridge_qlike": -9.06830309083457
+        },
+        "2018": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.003926110919297338,
+          "trailing_qlike": -7.597089775842625,
+          "ridge_mae": 0.003385417114905275,
+          "ridge_qlike": -7.674950062149293
+        },
+        "2019": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0030111688831322325,
+          "trailing_qlike": -8.29281857269804,
+          "ridge_mae": 0.0021703968434704005,
+          "ridge_qlike": -8.49182384903888
+        },
+        "2020": {
+          "dates": 253,
+          "industry_rows": 2530,
+          "trailing_mae": 0.00860714398102668,
+          "trailing_qlike": -6.13337516595917,
+          "ridge_mae": 0.008417977477533858,
+          "ridge_qlike": -5.613611331161871
+        },
+        "2021": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0038470745493286392,
+          "trailing_qlike": -7.726347028686588,
+          "ridge_mae": 0.003058925775951267,
+          "ridge_qlike": -8.010602501873418
+        },
+        "2022": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.004656975926140885,
+          "trailing_qlike": -7.025755575863773,
+          "ridge_mae": 0.0037197846439724004,
+          "ridge_qlike": -7.1186828959744135
+        },
+        "2023": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.0031216470129501535,
+          "trailing_qlike": -7.914445402204648,
+          "ridge_mae": 0.0023514528243109203,
+          "ridge_qlike": -8.028375293591733
+        },
+        "2024": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0034410233264090834,
+          "trailing_qlike": -7.949740113136033,
+          "ridge_mae": 0.002928240866239183,
+          "ridge_qlike": -8.104864323647652
+        },
+        "2025": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.004905210926448637,
+          "trailing_qlike": -7.41303761301013,
+          "ridge_mae": 0.0037074965921389527,
+          "ridge_qlike": -7.660953471527365
+        },
+        "2026": {
+          "dates": 176,
+          "industry_rows": 1760,
+          "trailing_mae": 0.0039514849529272995,
+          "trailing_qlike": -7.543195001855235,
+          "ridge_mae": 0.0029462217144454565,
+          "ridge_qlike": -7.749554289306037
+        }
+      }
+    },
+    "15": {
+      "selected_alpha": 1.0,
+      "all": {
+        "dates": 2937,
+        "industry_rows": 29370,
+        "trailing_mae": 0.003818531432721586,
+        "trailing_qlike": -7.714297919382341,
+        "ridge_mae": 0.003266683353019907,
+        "ridge_qlike": -7.79201497198403
+      },
+      "paired_mae_ci": [
+        -0.0005518480797016789,
+        -0.0007896939690379102,
+        -0.0003441520842717103
+      ],
+      "by_year": {
+        "2015": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.003093257787446808,
+          "trailing_qlike": -7.863584168929242,
+          "ridge_mae": 0.00267117301485444,
+          "ridge_qlike": -7.861358593678057
+        },
+        "2016": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0034565301135489656,
+          "trailing_qlike": -7.949930395783338,
+          "ridge_mae": 0.0022834441320562296,
+          "ridge_qlike": -8.332690667884018
+        },
+        "2017": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.0015714110782958212,
+          "trailing_qlike": -8.976137564964757,
+          "ridge_mae": 0.0015415260605020492,
+          "ridge_qlike": -9.061156454114771
+        },
+        "2018": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.0038175018546896815,
+          "trailing_qlike": -7.590893680412065,
+          "ridge_mae": 0.0034086485188142045,
+          "ridge_qlike": -7.605915222222187
+        },
+        "2019": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0029981451753716745,
+          "trailing_qlike": -8.307764639992584,
+          "ridge_mae": 0.002094522722032015,
+          "ridge_qlike": -8.480605552739396
+        },
+        "2020": {
+          "dates": 253,
+          "industry_rows": 2530,
+          "trailing_mae": 0.009586882812080725,
+          "trailing_qlike": -5.781599931284375,
+          "ridge_mae": 0.009659088454242454,
+          "ridge_qlike": -5.495751080374374
+        },
+        "2021": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0033457349756691054,
+          "trailing_qlike": -7.8523339005208435,
+          "ridge_mae": 0.002789125099458343,
+          "ridge_qlike": -7.997307091662818
+        },
+        "2022": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.004174862574911748,
+          "trailing_qlike": -7.040077362873598,
+          "ridge_mae": 0.003581835761966504,
+          "ridge_qlike": -7.1054524188589445
+        },
+        "2023": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.002657082103030045,
+          "trailing_qlike": -7.979785773448127,
+          "ridge_mae": 0.0020188610464716306,
+          "ridge_qlike": -8.054631716696912
+        },
+        "2024": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0031052216691634413,
+          "trailing_qlike": -8.001411330424173,
+          "ridge_mae": 0.0027154979020479553,
+          "ridge_qlike": -8.101471284830799
+        },
+        "2025": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.004603473961186763,
+          "trailing_qlike": -7.577405789356801,
+          "ridge_mae": 0.0036381140656221887,
+          "ridge_qlike": -7.656609296857484
+        },
+        "2026": {
+          "dates": 171,
+          "industry_rows": 1710,
+          "trailing_mae": 0.003170635018526688,
+          "trailing_qlike": -7.636022792134841,
+          "ridge_mae": 0.002521479601506172,
+          "ridge_qlike": -7.749146105375712
+        }
+      }
+    },
+    "20": {
+      "selected_alpha": 1.0,
+      "all": {
+        "dates": 2932,
+        "industry_rows": 29320,
+        "trailing_mae": 0.003731768029690957,
+        "trailing_qlike": -7.681722383165767,
+        "ridge_mae": 0.003105893561711763,
+        "ridge_qlike": -7.745024920098581
+      },
+      "paired_mae_ci": [
+        -0.000625874467979194,
+        -0.0010039838432793296,
+        -0.000338619312486453
+      ],
+      "by_year": {
+        "2015": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0029493826009405625,
+          "trailing_qlike": -7.898836568933055,
+          "ridge_mae": 0.0026082418777592887,
+          "ridge_qlike": -7.857376322198875
+        },
+        "2016": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0033112551822341543,
+          "trailing_qlike": -8.072508389124614,
+          "ridge_mae": 0.002191791864924365,
+          "ridge_qlike": -8.331971398140173
+        },
+        "2017": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.0013853079158307824,
+          "trailing_qlike": -9.014488533309128,
+          "ridge_mae": 0.0015256871227483273,
+          "ridge_qlike": -9.049301989582686
+        },
+        "2018": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.003689432723073573,
+          "trailing_qlike": -7.507495060603676,
+          "ridge_mae": 0.0034378367293759846,
+          "ridge_qlike": -7.562390935609075
+        },
+        "2019": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0029964548907164467,
+          "trailing_qlike": -8.306881715898275,
+          "ridge_mae": 0.002032483636380936,
+          "ridge_qlike": -8.469902087935152
+        },
+        "2020": {
+          "dates": 253,
+          "industry_rows": 2530,
+          "trailing_mae": 0.010648203742972002,
+          "trailing_qlike": -5.122918541788034,
+          "ridge_mae": 0.008638509240977732,
+          "ridge_qlike": -5.030642408271954
+        },
+        "2021": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0030150710165487583,
+          "trailing_qlike": -7.896701406426593,
+          "ridge_mae": 0.0026675772625360155,
+          "ridge_qlike": -7.990469666192217
+        },
+        "2022": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.003951104486473422,
+          "trailing_qlike": -7.054258443514569,
+          "ridge_mae": 0.0035609134336667307,
+          "ridge_qlike": -7.089371352450307
+        },
+        "2023": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.0023070868836175926,
+          "trailing_qlike": -8.004741215578086,
+          "ridge_mae": 0.0018309253072138006,
+          "ridge_qlike": -8.065203282542823
+        },
+        "2024": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0028788235273892048,
+          "trailing_qlike": -8.021053955716344,
+          "ridge_mae": 0.002590257868780055,
+          "ridge_qlike": -8.095823485517386
+        },
+        "2025": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.0045215013629978625,
+          "trailing_qlike": -7.619263753142646,
+          "ridge_mae": 0.0035836195484824714,
+          "ridge_qlike": -7.671013299051532
+        },
+        "2026": {
+          "dates": 166,
+          "industry_rows": 1660,
+          "trailing_mae": 0.002752200897983999,
+          "trailing_qlike": -7.67280825119449,
+          "ridge_mae": 0.0022945679499878093,
+          "ridge_qlike": -7.739532719479326
+        }
+      }
+    },
+    "30": {
+      "selected_alpha": 100.0,
+      "all": {
+        "dates": 2922,
+        "industry_rows": 29220,
+        "trailing_mae": 0.0036626778543176275,
+        "trailing_qlike": -7.556328529129649,
+        "ridge_mae": 0.0031344310874173277,
+        "ridge_qlike": -7.6537604915503605
+      },
+      "paired_mae_ci": [
+        -0.0005282467669003001,
+        -0.0009140140466930732,
+        -0.00019609039521853498
+      ],
+      "by_year": {
+        "2015": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0030983033101614054,
+          "trailing_qlike": -7.879706466483215,
+          "ridge_mae": 0.002594874473477421,
+          "ridge_qlike": -7.849341181560567
+        },
+        "2016": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.002944202876145095,
+          "trailing_qlike": -8.210490246590451,
+          "ridge_mae": 0.0019912802154399005,
+          "ridge_qlike": -8.350202349579082
+        },
+        "2017": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.0013136762010607364,
+          "trailing_qlike": -8.963916672937598,
+          "ridge_mae": 0.0016946285277020883,
+          "ridge_qlike": -8.946906972890345
+        },
+        "2018": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.0031537463401523566,
+          "trailing_qlike": -7.560384265042867,
+          "ridge_mae": 0.003312169315913189,
+          "ridge_qlike": -7.602157012104013
+        },
+        "2019": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.0030149883757220573,
+          "trailing_qlike": -8.308942732437599,
+          "ridge_mae": 0.0019576259845598474,
+          "ridge_qlike": -8.439748442138493
+        },
+        "2020": {
+          "dates": 253,
+          "industry_rows": 2530,
+          "trailing_mae": 0.011989746819174044,
+          "trailing_qlike": -3.4841726545989204,
+          "ridge_mae": 0.009570668920722128,
+          "ridge_qlike": -4.107702373532489
+        },
+        "2021": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.002482389035460415,
+          "trailing_qlike": -7.940763888519767,
+          "ridge_mae": 0.0025100718527955516,
+          "ridge_qlike": -7.979577873717573
+        },
+        "2022": {
+          "dates": 251,
+          "industry_rows": 2510,
+          "trailing_mae": 0.0038305421023567396,
+          "trailing_qlike": -7.071209429547199,
+          "ridge_mae": 0.0036311369573393806,
+          "ridge_qlike": -7.066019598656471
+        },
+        "2023": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.0020787974618602083,
+          "trailing_qlike": -8.031032757999881,
+          "ridge_mae": 0.0017507507475682136,
+          "ridge_qlike": -8.067938924922503
+        },
+        "2024": {
+          "dates": 252,
+          "industry_rows": 2520,
+          "trailing_mae": 0.002472937595076077,
+          "trailing_qlike": -8.05410780801354,
+          "ridge_mae": 0.002445213186804055,
+          "ridge_qlike": -8.096893862236634
+        },
+        "2025": {
+          "dates": 250,
+          "industry_rows": 2500,
+          "trailing_mae": 0.004657935536028067,
+          "trailing_qlike": -7.555752093232673,
+          "ridge_mae": 0.0036399280718414145,
+          "ridge_qlike": -7.658600240422902
+        },
+        "2026": {
+          "dates": 156,
+          "industry_rows": 1560,
+          "trailing_mae": 0.0023765091636576015,
+          "trailing_qlike": -7.689975369554444,
+          "ridge_mae": 0.0020761057750215387,
+          "ridge_qlike": -7.72850147594343
+        }
+      }
+    }
+  }
+}

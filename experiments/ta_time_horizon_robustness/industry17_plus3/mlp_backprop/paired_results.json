@@ -1,0 +1,755 @@
+{
+  "universe": "industry17_plus3",
+  "architecture": {
+    "hidden_layer_sizes": [
+      16
+    ],
+    "activation": "relu",
+    "solver": "adam",
+    "alpha": 10.0,
+    "max_iter": 120,
+    "early_stopping": true,
+    "validation_fraction": 0.1,
+    "n_iter_no_change": 8,
+    "random_state": 42,
+    "target": "log_h_day_daily_RMS"
+  },
+  "status": "exploratory",
+  "horizons": {
+    "1": {
+      "dates": 2951,
+      "asset_rows": 59020,
+      "ridge_mae": 0.005958921280506803,
+      "mlp_mae": 0.006006106382539859,
+      "ridge_rmse": 0.01005132127499508,
+      "mlp_rmse": 0.010371891768726552,
+      "paired_mlp_minus_ridge_mae_ci": [
+        4.718510203305464e-05,
+        -2.5871511326211614e-05,
+        0.00017952648782579436
+      ]
+    },
+    "2": {
+      "dates": 2950,
+      "asset_rows": 59000,
+      "ridge_mae": 0.004800636033863246,
+      "mlp_mae": 0.004869710929535122,
+      "ridge_rmse": 0.007866297005857762,
+      "mlp_rmse": 0.00828886351735811,
+      "paired_mlp_minus_ridge_mae_ci": [
+        6.907489567187534e-05,
+        -4.76094344271873e-06,
+        0.00020941020352755168
+      ]
+    },
+    "5": {
+      "dates": 2947,
+      "asset_rows": 58940,
+      "ridge_mae": 0.0036327756318604012,
+      "mlp_mae": 0.0037271674843191477,
+      "ridge_rmse": 0.006100479532771404,
+      "mlp_rmse": 0.006596945606145864,
+      "paired_mlp_minus_ridge_mae_ci": [
+        9.439185245874633e-05,
+        7.281559613848598e-06,
+        0.0002536300483434379
+      ]
+    },
+    "10": {
+      "dates": 2942,
+      "asset_rows": 58840,
+      "ridge_mae": 0.0031438832467839584,
+      "mlp_mae": 0.0031427301185273067,
+      "ridge_rmse": 0.005540660251723986,
+      "mlp_rmse": 0.0054923926323349505,
+      "paired_mlp_minus_ridge_mae_ci": [
+        -1.153128256651951e-06,
+        -3.12851846679294e-05,
+        2.2654841948129786e-05
+      ]
+    },
+    "15": {
+      "dates": 2937,
+      "asset_rows": 58740,
+      "ridge_mae": 0.003038627842219093,
+      "mlp_mae": 0.0030859808619859057,
+      "ridge_rmse": 0.005934328840460343,
+      "mlp_rmse": 0.005885493993789398,
+      "paired_mlp_minus_ridge_mae_ci": [
+        4.735301976681264e-05,
+        -1.3807869417040995e-05,
+        0.0001359882821430082
+      ]
+    },
+    "20": {
+      "dates": 2932,
+      "asset_rows": 58640,
+      "ridge_mae": 0.0028824049597771044,
+      "mlp_mae": 0.0029730989284781615,
+      "ridge_rmse": 0.005361452406061616,
+      "mlp_rmse": 0.005705431401428883,
+      "paired_mlp_minus_ridge_mae_ci": [
+        9.069396870105735e-05,
+        3.5256035153951852e-06,
+        0.00024669482741396926
+      ]
+    },
+    "30": {
+      "dates": 2922,
+      "asset_rows": 58440,
+      "ridge_mae": 0.0028973688394776606,
+      "mlp_mae": 0.0030024772732179473,
+      "ridge_rmse": 0.005479518901517268,
+      "mlp_rmse": 0.005826959673070452,
+      "paired_mlp_minus_ridge_mae_ci": [
+        0.00010510843374028698,
+        7.553546682679983e-06,
+        0.0002554128348301593
+      ]
+    }
+  },
+  "windows": {
+    "3": {
+      "dates": 2947,
+      "asset_rows": 58940,
+      "ridge_mae": 0.0037037292563270913,
+      "mlp_mae": 0.00375051524397545,
+      "ridge_rmse": 0.006413454033780998,
+      "mlp_rmse": 0.006682594845782381,
+      "paired_mlp_minus_ridge_mae_ci": [
+        4.678598764835906e-05,
+        3.7320607017007994e-06,
+        0.00011993516587825827
+      ]
+    },
+    "5": {
+      "dates": 2947,
+      "asset_rows": 58940,
+      "ridge_mae": 0.0036327756318604012,
+      "mlp_mae": 0.0037271674843191477,
+      "ridge_rmse": 0.006100479532771404,
+      "mlp_rmse": 0.006596945606145864,
+      "paired_mlp_minus_ridge_mae_ci": [
+        9.439185245874633e-05,
+        7.281559613848598e-06,
+        0.0002536300483434379
+      ]
+    },
+    "10": {
+      "dates": 2947,
+      "asset_rows": 58940,
+      "ridge_mae": 0.003594656563174651,
+      "mlp_mae": 0.003636837576352087,
+      "ridge_rmse": 0.005952148882877138,
+      "mlp_rmse": 0.006064694269709932,
+      "paired_mlp_minus_ridge_mae_ci": [
+        4.218101317743631e-05,
+        1.3868121013309069e-05,
+        7.956426452969619e-05
+      ]
+    }
+  },
+  "blocks": {
+    "2000-2004": {
+      "dates": 252,
+      "asset_rows": 5040,
+      "ridge_mae": 0.002303138883977456,
+      "mlp_mae": 0.0023002473563181174,
+      "ridge_rmse": 0.0031553903745267175,
+      "mlp_rmse": 0.003155288382097212,
+      "paired_mlp_minus_ridge_mae_ci": [
+        -2.8915276593384115e-06,
+        -3.0329280758416008e-05,
+        2.3593806078780553e-05
+      ]
+    },
+    "2005-2009": {
+      "dates": 252,
+      "asset_rows": 5040,
+      "ridge_mae": 0.004434876749874674,
+      "mlp_mae": 0.004345713471233186,
+      "ridge_rmse": 0.00636435626559332,
+      "mlp_rmse": 0.006286694345322127,
+      "paired_mlp_minus_ridge_mae_ci": [
+        -8.916327864148743e-05,
+        -0.00020950153650582218,
+        1.922184477201795e-05
+      ]
+    },
+    "2010-2014": {
+      "dates": 246,
+      "asset_rows": 4920,
+      "ridge_mae": 0.002422643924840004,
+      "mlp_mae": 0.0024330571168031854,
+      "ridge_rmse": 0.0033936710239987566,
+      "mlp_rmse": 0.0033865495809627735,
+      "paired_mlp_minus_ridge_mae_ci": [
+        1.0413191963181758e-05,
+        -5.406382309109116e-05,
+        7.087309458240212e-05
+      ]
+    }
+  },
+  "decisions": {
+    "1": {
+      "policies": {
+        "equal": {
+          "decisions": 2940,
+          "trades": 2940,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 3.4279876229359023,
+          "cagr": 0.11133479820099712,
+          "annualized_excess_sharpe": 0.6119168673556667,
+          "max_drawdown": -0.33698414771555263,
+          "cvar_95_20day_net_loss": 0.09344419621292427,
+          "annual_l1_turnover": 1.758589547801313,
+          "annual_cost_fraction": 0.0017585895478013174
+        },
+        "nominal_trailing": {
+          "decisions": 2940,
+          "trades": 2940,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 0.19125311059439587,
+          "cagr": -0.13215028819108843,
+          "annualized_excess_sharpe": -1.331869191039232,
+          "max_drawdown": -0.8107414237461311,
+          "cvar_95_20day_net_loss": 0.0786077705132849,
+          "annual_l1_turnover": 230.2361066400999,
+          "annual_cost_fraction": 0.2302361066400994
+        },
+        "nominal_ridge": {
+          "decisions": 2940,
+          "trades": 2940,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 2.140153642428116,
+          "cagr": 0.06736810815299443,
+          "annualized_excess_sharpe": 0.5107190602532858,
+          "max_drawdown": -0.1998124139406171,
+          "cvar_95_20day_net_loss": 0.055529272809432303,
+          "annual_l1_turnover": 11.233908791994015,
+          "annual_cost_fraction": 0.011233908791993982
+        },
+        "nominal_mlp": {
+          "decisions": 2940,
+          "trades": 2940,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 2.097686190190885,
+          "cagr": 0.06553662438604557,
+          "annualized_excess_sharpe": 0.46923551906613403,
+          "max_drawdown": -0.23345472201878192,
+          "cvar_95_20day_net_loss": 0.057801558603879144,
+          "annual_l1_turnover": 11.00714586252276,
+          "annual_cost_fraction": 0.011007145862522775
+        }
+      },
+      "mlp_vs_ridge": {
+        "annualized_log_growth_difference_ci": [
+          -0.0017173614828133602,
+          -0.006536133250854832,
+          0.003021623667411035
+        ],
+        "twenty_day_cvar_loss_difference_ci": [
+          0.0022722857944468405,
+          -0.0001240773895992024,
+          0.004978720721404914
+        ]
+      },
+      "mlp_vs_equal": {
+        "annualized_log_growth_difference_ci": [
+          -0.042083268853759806,
+          -0.0801291812891715,
+          -0.0014377722174251514
+        ],
+        "twenty_day_cvar_loss_difference_ci": [
+          -0.035642637609045125,
+          -0.048209498763153884,
+          -0.021710307926511796
+        ]
+      }
+    },
+    "2": {
+      "policies": {
+        "equal": {
+          "decisions": 1470,
+          "trades": 1470,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 3.4428258047181743,
+          "cagr": 0.1117461695100177,
+          "annualized_excess_sharpe": 0.6145413892040015,
+          "max_drawdown": -0.3379634838033575,
+          "cvar_95_20day_net_loss": 0.09351789237162611,
+          "annual_l1_turnover": 1.2546085494203556,
+          "annual_cost_fraction": 0.0012546085494203562
+        },
+        "nominal_trailing": {
+          "decisions": 1470,
+          "trades": 1470,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 0.749720001415786,
+          "cagr": -0.024379962201785177,
+          "annualized_excess_sharpe": -0.35863924514457146,
+          "max_drawdown": -0.4135331833856233,
+          "cvar_95_20day_net_loss": 0.07664314431975137,
+          "annual_l1_turnover": 103.63908513046356,
+          "annual_cost_fraction": 0.10363908513046337
+        },
+        "nominal_ridge": {
+          "decisions": 1470,
+          "trades": 1470,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 2.410732951446466,
+          "cagr": 0.07831215301716066,
+          "annualized_excess_sharpe": 0.5923889996745282,
+          "max_drawdown": -0.22268128387990616,
+          "cvar_95_20day_net_loss": 0.05310305034271276,
+          "annual_l1_turnover": 7.617389522514015,
+          "annual_cost_fraction": 0.007617389522514008
+        },
+        "nominal_mlp": {
+          "decisions": 1470,
+          "trades": 1470,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 2.415202376571263,
+          "cagr": 0.07848330611666121,
+          "annualized_excess_sharpe": 0.5710704200751087,
+          "max_drawdown": -0.24759002313946832,
+          "cvar_95_20day_net_loss": 0.055143771765375826,
+          "annual_l1_turnover": 9.073012241832576,
+          "annual_cost_fraction": 0.009073012241832561
+        }
+      },
+      "mlp_vs_ridge": {
+        "annualized_log_growth_difference_ci": [
+          0.00015871055285764072,
+          -0.006853007182887367,
+          0.005920594451858075
+        ],
+        "twenty_day_cvar_loss_difference_ci": [
+          0.0020407214226630666,
+          -0.000742469710117468,
+          0.004965882109923224
+        ]
+      },
+      "mlp_vs_equal": {
+        "annualized_log_growth_difference_ci": [
+          -0.03037619701333019,
+          -0.0681175912650483,
+          0.010808701005362357
+        ],
+        "twenty_day_cvar_loss_difference_ci": [
+          -0.038374120606250284,
+          -0.05066970323190767,
+          -0.022222538900749367
+        ]
+      }
+    },
+    "5": {
+      "policies": {
+        "equal": {
+          "decisions": 588,
+          "trades": 588,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 3.4795920889844054,
+          "cagr": 0.11275852915489137,
+          "annualized_excess_sharpe": 0.6209370282194409,
+          "max_drawdown": -0.33618834825282673,
+          "cvar_95_20day_net_loss": 0.09310428681271771,
+          "annual_l1_turnover": 0.8089800402353526,
+          "annual_cost_fraction": 0.0008089800402353532
+        },
+        "nominal_trailing": {
+          "decisions": 588,
+          "trades": 588,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 1.7866862329916862,
+          "cagr": 0.05098566719749709,
+          "annualized_excess_sharpe": 0.3516735396389327,
+          "max_drawdown": -0.2057948884046713,
+          "cvar_95_20day_net_loss": 0.05377369776104918,
+          "annual_l1_turnover": 31.096701896507902,
+          "annual_cost_fraction": 0.031096701896507897
+        },
+        "nominal_ridge": {
+          "decisions": 588,
+          "trades": 588,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 2.421731702534397,
+          "cagr": 0.07873282166785911,
+          "annualized_excess_sharpe": 0.6682333377127411,
+          "max_drawdown": -0.19328922823858075,
+          "cvar_95_20day_net_loss": 0.05638178326521999,
+          "annual_l1_turnover": 4.993538347697817,
+          "annual_cost_fraction": 0.004993538347697814
+        },
+        "nominal_mlp": {
+          "decisions": 588,
+          "trades": 588,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 2.4445193226486177,
+          "cagr": 0.07959884843115428,
+          "annualized_excess_sharpe": 0.6469366878933882,
+          "max_drawdown": -0.22202487945198535,
+          "cvar_95_20day_net_loss": 0.05570928165007438,
+          "annual_l1_turnover": 6.1961132371241465,
+          "annual_cost_fraction": 0.006196113237124143
+        }
+      },
+      "mlp_vs_ridge": {
+        "annualized_log_growth_difference_ci": [
+          0.0008024965039151657,
+          -0.006414401243169553,
+          0.008653212077819319
+        ],
+        "twenty_day_cvar_loss_difference_ci": [
+          -0.000672501615145607,
+          -0.00645605578205153,
+          0.003450468508908917
+        ]
+      },
+      "mlp_vs_equal": {
+        "annualized_log_growth_difference_ci": [
+          -0.03025255831944261,
+          -0.07659981137793594,
+          0.018275531692151625
+        ],
+        "twenty_day_cvar_loss_difference_ci": [
+          -0.037395005162643324,
+          -0.04953372284508323,
+          -0.021015981103290428
+        ]
+      }
+    },
+    "10": {
+      "policies": {
+        "equal": {
+          "decisions": 294,
+          "trades": 294,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 3.4832142889490654,
+          "cagr": 0.11285773652689568,
+          "annualized_excess_sharpe": 0.6227177784454688,
+          "max_drawdown": -0.33410648651975405,
+          "cvar_95_20day_net_loss": 0.09280142227680215,
+          "annual_l1_turnover": 0.5746241826219708,
+          "annual_cost_fraction": 0.000574624182621971
+        },
+        "nominal_trailing": {
+          "decisions": 294,
+          "trades": 294,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 1.9041713257513035,
+          "cagr": 0.056736357731258735,
+          "annualized_excess_sharpe": 0.4205822744608176,
+          "max_drawdown": -0.20468882266431554,
+          "cvar_95_20day_net_loss": 0.056981828780242064,
+          "annual_l1_turnover": 12.430546599898124,
+          "annual_cost_fraction": 0.012430546599898123
+        },
+        "nominal_ridge": {
+          "decisions": 294,
+          "trades": 294,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 2.256797335705192,
+          "cagr": 0.07223272988180751,
+          "annualized_excess_sharpe": 0.598291410340693,
+          "max_drawdown": -0.18238600947907746,
+          "cvar_95_20day_net_loss": 0.05258674872876265,
+          "annual_l1_turnover": 3.370082134834005,
+          "annual_cost_fraction": 0.003370082134834008
+        },
+        "nominal_mlp": {
+          "decisions": 294,
+          "trades": 294,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 2.2375589277232883,
+          "cagr": 0.0714464637354637,
+          "annualized_excess_sharpe": 0.5861561261291909,
+          "max_drawdown": -0.1859230150668839,
+          "cvar_95_20day_net_loss": 0.05261442549308405,
+          "annual_l1_turnover": 4.0277599082573525,
+          "annual_cost_fraction": 0.004027759908257354
+        }
+      },
+      "mlp_vs_ridge": {
+        "annualized_log_growth_difference_ci": [
+          -0.000733567022475763,
+          -0.0056979807953966705,
+          0.004181137882544286
+        ],
+        "twenty_day_cvar_loss_difference_ci": [
+          2.7676764321402092e-05,
+          -0.001459840090921607,
+          0.0013159026409099302
+        ]
+      },
+      "mlp_vs_equal": {
+        "annualized_log_growth_difference_ci": [
+          -0.03792167345772822,
+          -0.08467233659188284,
+          0.011657632520608408
+        ],
+        "twenty_day_cvar_loss_difference_ci": [
+          -0.04018699678371809,
+          -0.05421706657582753,
+          -0.02408252397463155
+        ]
+      }
+    },
+    "15": {
+      "policies": {
+        "equal": {
+          "decisions": 196,
+          "trades": 196,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 3.490698876466585,
+          "cagr": 0.11306243122862125,
+          "annualized_excess_sharpe": 0.6242029894301766,
+          "max_drawdown": -0.3315629461723194,
+          "cvar_95_20day_net_loss": 0.09265797004479542,
+          "annual_l1_turnover": 0.4666178416516416,
+          "annual_cost_fraction": 0.0004666178416516416
+        },
+        "nominal_trailing": {
+          "decisions": 196,
+          "trades": 196,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 2.4514124216671718,
+          "cagr": 0.07985936165163054,
+          "annualized_excess_sharpe": 0.666264983265115,
+          "max_drawdown": -0.16368041102914366,
+          "cvar_95_20day_net_loss": 0.0498234423191353,
+          "annual_l1_turnover": 7.25201472845975,
+          "annual_cost_fraction": 0.007252014728459751
+        },
+        "nominal_ridge": {
+          "decisions": 196,
+          "trades": 196,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 2.6429085300007538,
+          "cagr": 0.08684138466662317,
+          "annualized_excess_sharpe": 0.7479069916597118,
+          "max_drawdown": -0.1540101970960629,
+          "cvar_95_20day_net_loss": 0.04873728639627249,
+          "annual_l1_turnover": 2.6881938174631004,
+          "annual_cost_fraction": 0.0026881938174631
+        },
+        "nominal_mlp": {
+          "decisions": 196,
+          "trades": 196,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 2.562281986083231,
+          "cagr": 0.08395999826721123,
+          "annualized_excess_sharpe": 0.69330286476429,
+          "max_drawdown": -0.19713115581900775,
+          "cvar_95_20day_net_loss": 0.05245518201644005,
+          "annual_l1_turnover": 3.0769168746748075,
+          "annual_cost_fraction": 0.0030769168746748086
+        }
+      },
+      "mlp_vs_ridge": {
+        "annualized_log_growth_difference_ci": [
+          -0.0026546768527354616,
+          -0.010404960267738721,
+          0.003355119896103109
+        ],
+        "twenty_day_cvar_loss_difference_ci": [
+          0.003717895620167555,
+          -0.0002876211301124941,
+          0.011150656715036967
+        ]
+      },
+      "mlp_vs_equal": {
+        "annualized_log_growth_difference_ci": [
+          -0.02649416309931301,
+          -0.07267043269956909,
+          0.022426564057632107
+        ],
+        "twenty_day_cvar_loss_difference_ci": [
+          -0.04020278802835538,
+          -0.05567044189951459,
+          -0.02273032281831174
+        ]
+      }
+    },
+    "20": {
+      "policies": {
+        "equal": {
+          "decisions": 147,
+          "trades": 147,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 3.475634590902549,
+          "cagr": 0.11265003040328514,
+          "annualized_excess_sharpe": 0.6230206264638377,
+          "max_drawdown": -0.33166845424227753,
+          "cvar_95_20day_net_loss": 0.09299121717515736,
+          "annual_l1_turnover": 0.4126922257139407,
+          "annual_cost_fraction": 0.00041269222571394085
+        },
+        "nominal_trailing": {
+          "decisions": 147,
+          "trades": 147,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 2.4786000518991598,
+          "cagr": 0.08088038502465333,
+          "annualized_excess_sharpe": 0.6626956433297351,
+          "max_drawdown": -0.19883746028427007,
+          "cvar_95_20day_net_loss": 0.05683266500517184,
+          "annual_l1_turnover": 5.058238211814518,
+          "annual_cost_fraction": 0.005058238211814518
+        },
+        "nominal_ridge": {
+          "decisions": 147,
+          "trades": 147,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 2.69354474410512,
+          "cagr": 0.08861017513387903,
+          "annualized_excess_sharpe": 0.7505839094542812,
+          "max_drawdown": -0.18855887280879735,
+          "cvar_95_20day_net_loss": 0.053461007009328376,
+          "annual_l1_turnover": 2.4150901990830884,
+          "annual_cost_fraction": 0.002415090199083087
+        },
+        "nominal_mlp": {
+          "decisions": 147,
+          "trades": 147,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 2.7462865825518996,
+          "cagr": 0.09042048198933261,
+          "annualized_excess_sharpe": 0.7579090766258292,
+          "max_drawdown": -0.18267440901219,
+          "cvar_95_20day_net_loss": 0.05279096366611628,
+          "annual_l1_turnover": 2.7588204795762414,
+          "annual_cost_fraction": 0.002758820479576241
+        }
+      },
+      "mlp_vs_ridge": {
+        "annualized_log_growth_difference_ci": [
+          0.0016615711816902559,
+          -0.004776227312752147,
+          0.008316205880818167
+        ],
+        "twenty_day_cvar_loss_difference_ci": [
+          -0.0006700433432120928,
+          -0.002662532124641903,
+          0.0010569587038197954
+        ]
+      },
+      "mlp_vs_equal": {
+        "annualized_log_growth_difference_ci": [
+          -0.020181199608610007,
+          -0.06583883909583932,
+          0.028335894329499983
+        ],
+        "twenty_day_cvar_loss_difference_ci": [
+          -0.04020025350904108,
+          -0.05914702704358811,
+          -0.02064981700829139
+        ]
+      }
+    },
+    "30": {
+      "policies": {
+        "equal": {
+          "decisions": 98,
+          "trades": 98,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 3.5084663584723956,
+          "cagr": 0.11354674863228875,
+          "annualized_excess_sharpe": 0.6304095891120154,
+          "max_drawdown": -0.3252588091804126,
+          "cvar_95_20day_net_loss": 0.09243168990740164,
+          "annual_l1_turnover": 0.337044373430745,
+          "annual_cost_fraction": 0.00033704437343074487
+        },
+        "nominal_trailing": {
+          "decisions": 98,
+          "trades": 98,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 2.3766090173923775,
+          "cagr": 0.0769957563224195,
+          "annualized_excess_sharpe": 0.6448390459572647,
+          "max_drawdown": -0.16747269793654596,
+          "cvar_95_20day_net_loss": 0.052409995305766274,
+          "annual_l1_turnover": 3.016259832931983,
+          "annual_cost_fraction": 0.0030162598329319824
+        },
+        "nominal_ridge": {
+          "decisions": 98,
+          "trades": 98,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 2.5551645693043534,
+          "cagr": 0.0837016733048277,
+          "annualized_excess_sharpe": 0.7038996947169325,
+          "max_drawdown": -0.16749736954399075,
+          "cvar_95_20day_net_loss": 0.05058414526541882,
+          "annual_l1_turnover": 1.9558525815164463,
+          "annual_cost_fraction": 0.001955852581516446
+        },
+        "nominal_mlp": {
+          "decisions": 98,
+          "trades": 98,
+          "start": "2015-01-02",
+          "end": "2026-09-15",
+          "terminal_wealth": 2.48647433578784,
+          "cagr": 0.08117418911548824,
+          "annualized_excess_sharpe": 0.670526254867268,
+          "max_drawdown": -0.16735208666485668,
+          "cvar_95_20day_net_loss": 0.04995874172578722,
+          "annual_l1_turnover": 1.900521594891814,
+          "annual_cost_fraction": 0.0019005215948918134
+        }
+      },
+      "mlp_vs_ridge": {
+        "annualized_log_growth_difference_ci": [
+          -0.002334993319085534,
+          -0.009553429475729019,
+          0.003996936117450437
+        ],
+        "twenty_day_cvar_loss_difference_ci": [
+          -0.0006254035396315999,
+          -0.0019081424073503317,
+          0.00128766750262728
+        ]
+      },
+      "mlp_vs_equal": {
+        "annualized_log_growth_difference_ci": [
+          -0.02950252764552819,
+          -0.07969856003471988,
+          0.021947322506076554
+        ],
+        "twenty_day_cvar_loss_difference_ci": [
+          -0.042472948181614414,
+          -0.059265624489390926,
+          -0.023926385706009638
+        ]
+      }
+    }
+  }
+}

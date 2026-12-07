@@ -1,0 +1,320 @@
+{
+  "design": {
+    "universe": "industry17",
+    "assets": [
+      "Food",
+      "Mines",
+      "Oil",
+      "Clths",
+      "Durbl",
+      "Chems",
+      "Cnsum",
+      "Cnstr",
+      "Steel",
+      "FabPr",
+      "Machn",
+      "Cars",
+      "Trans",
+      "Utils",
+      "Rtail",
+      "Finan",
+      "Other"
+    ],
+    "start": "2015-01-02",
+    "end": "2026-09-15",
+    "scenario_count": 500,
+    "cost_per_l1": 0.001,
+    "single_asset_cap": 0.15,
+    "cvar_alpha": 0.95,
+    "status": "exploratory"
+  },
+  "horizons": {
+    "1": {
+      "equal": {
+        "decisions": 2940,
+        "trades": 2940,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 3.740474081587983,
+        "cagr": 0.11967324531965162,
+        "annualized_excess_sharpe": 0.5878151751391929,
+        "max_drawdown": -0.38707252814792414,
+        "cvar_95_20day_net_loss": 0.11181304569882468,
+        "annual_l1_turnover": 1.6898651974576036,
+        "annual_cost_fraction": 0.0016898651974576004
+      },
+      "nominal_trailing": {
+        "decisions": 2940,
+        "trades": 2940,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 0.22026530659572635,
+        "cagr": -0.12158398784802682,
+        "annualized_excess_sharpe": -0.7563660232415547,
+        "max_drawdown": -0.7873196673731441,
+        "cvar_95_20day_net_loss": 0.12178586145900695,
+        "annual_l1_turnover": 242.71646390283976,
+        "annual_cost_fraction": 0.24271646390284018
+      },
+      "nominal_ridge": {
+        "decisions": 2940,
+        "trades": 2940,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 2.8865434516781536,
+        "cagr": 0.09508432469899986,
+        "annualized_excess_sharpe": 0.5102100521277197,
+        "max_drawdown": -0.34414400893343344,
+        "cvar_95_20day_net_loss": 0.10238843936614783,
+        "annual_l1_turnover": 9.558834966050748,
+        "annual_cost_fraction": 0.00955883496605076
+      }
+    },
+    "2": {
+      "equal": {
+        "decisions": 1470,
+        "trades": 1470,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 3.765428370722222,
+        "cagr": 0.12031135366397194,
+        "annualized_excess_sharpe": 0.5909194440822856,
+        "max_drawdown": -0.3869567253198426,
+        "cvar_95_20day_net_loss": 0.11177406102622874,
+        "annual_l1_turnover": 1.2137769774952314,
+        "annual_cost_fraction": 0.0012137769774952306
+      },
+      "nominal_trailing": {
+        "decisions": 1470,
+        "trades": 1470,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 0.908887123588937,
+        "cagr": -0.008152462839016494,
+        "annualized_excess_sharpe": -0.07840881399549637,
+        "max_drawdown": -0.4622215299476832,
+        "cvar_95_20day_net_loss": 0.12118457264439872,
+        "annual_l1_turnover": 114.5882484499143,
+        "annual_cost_fraction": 0.11458824844991447
+      },
+      "nominal_ridge": {
+        "decisions": 1470,
+        "trades": 1470,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 3.456949137940336,
+        "cagr": 0.11213621944942398,
+        "annualized_excess_sharpe": 0.5974319107067059,
+        "max_drawdown": -0.35110091393124554,
+        "cvar_95_20day_net_loss": 0.09457482514280607,
+        "annual_l1_turnover": 7.857679272652614,
+        "annual_cost_fraction": 0.007857679272652612
+      }
+    },
+    "5": {
+      "equal": {
+        "decisions": 588,
+        "trades": 588,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 3.792163250759481,
+        "cagr": 0.12099071765818326,
+        "annualized_excess_sharpe": 0.594462450585149,
+        "max_drawdown": -0.386871266290603,
+        "cvar_95_20day_net_loss": 0.11162473286496107,
+        "annual_l1_turnover": 0.7791836563658039,
+        "annual_cost_fraction": 0.000779183656365804
+      },
+      "nominal_trailing": {
+        "decisions": 588,
+        "trades": 588,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 2.3768847591960465,
+        "cagr": 0.0770064626701703,
+        "annualized_excess_sharpe": 0.4073001554053315,
+        "max_drawdown": -0.3578977514437831,
+        "cvar_95_20day_net_loss": 0.10319809685505694,
+        "annual_l1_turnover": 38.80560698767153,
+        "annual_cost_fraction": 0.038805606987671555
+      },
+      "nominal_ridge": {
+        "decisions": 588,
+        "trades": 588,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 3.275369107011787,
+        "cagr": 0.10700643925690656,
+        "annualized_excess_sharpe": 0.5944303490537413,
+        "max_drawdown": -0.3386115222905566,
+        "cvar_95_20day_net_loss": 0.0964636761006418,
+        "annual_l1_turnover": 5.983019872868626,
+        "annual_cost_fraction": 0.005983019872868635
+      }
+    },
+    "10": {
+      "equal": {
+        "decisions": 294,
+        "trades": 294,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 3.7968154317547147,
+        "cagr": 0.12110848738425184,
+        "annualized_excess_sharpe": 0.5951888486856399,
+        "max_drawdown": -0.38552451717545966,
+        "cvar_95_20day_net_loss": 0.11148683584170946,
+        "annual_l1_turnover": 0.5532371089713242,
+        "annual_cost_fraction": 0.0005532371089713244
+      },
+      "nominal_trailing": {
+        "decisions": 294,
+        "trades": 294,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 2.7655599334549144,
+        "cagr": 0.09107409625759977,
+        "annualized_excess_sharpe": 0.49240741729833665,
+        "max_drawdown": -0.3660827086936388,
+        "cvar_95_20day_net_loss": 0.10329071344302221,
+        "annual_l1_turnover": 15.723842653645024,
+        "annual_cost_fraction": 0.015723842653645025
+      },
+      "nominal_ridge": {
+        "decisions": 294,
+        "trades": 294,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 2.9732082237589887,
+        "cagr": 0.09786358135795625,
+        "annualized_excess_sharpe": 0.5409209236284388,
+        "max_drawdown": -0.3300052600625155,
+        "cvar_95_20day_net_loss": 0.09337031567256923,
+        "annual_l1_turnover": 3.717631293022761,
+        "annual_cost_fraction": 0.0037176312930227574
+      }
+    },
+    "15": {
+      "equal": {
+        "decisions": 196,
+        "trades": 196,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 3.8010054172173025,
+        "cagr": 0.12121444378211144,
+        "annualized_excess_sharpe": 0.5960872549665325,
+        "max_drawdown": -0.3855443882418018,
+        "cvar_95_20day_net_loss": 0.11162657686031453,
+        "annual_l1_turnover": 0.45150475510409627,
+        "annual_cost_fraction": 0.00045150475510409647
+      },
+      "nominal_trailing": {
+        "decisions": 196,
+        "trades": 196,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 3.1933837415405644,
+        "cagr": 0.10460454923116869,
+        "annualized_excess_sharpe": 0.5796822629745332,
+        "max_drawdown": -0.3237163607401983,
+        "cvar_95_20day_net_loss": 0.09502207590897606,
+        "annual_l1_turnover": 8.596645585822985,
+        "annual_cost_fraction": 0.008596645585822986
+      },
+      "nominal_ridge": {
+        "decisions": 196,
+        "trades": 196,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 3.8494871231169867,
+        "cagr": 0.12243274407698501,
+        "annualized_excess_sharpe": 0.6781080593029213,
+        "max_drawdown": -0.3250979930528034,
+        "cvar_95_20day_net_loss": 0.0925107720192943,
+        "annual_l1_turnover": 2.971376281359307,
+        "annual_cost_fraction": 0.002971376281359306
+      }
+    },
+    "20": {
+      "equal": {
+        "decisions": 147,
+        "trades": 147,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 3.800454152215287,
+        "cagr": 0.12120050948939931,
+        "annualized_excess_sharpe": 0.5961672954041116,
+        "max_drawdown": -0.3854412509674865,
+        "cvar_95_20day_net_loss": 0.11170982107623104,
+        "annual_l1_turnover": 0.39586242619388845,
+        "annual_cost_fraction": 0.0003958624261938883
+      },
+      "nominal_trailing": {
+        "decisions": 147,
+        "trades": 147,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 3.8379836389754245,
+        "cagr": 0.12214494698504152,
+        "annualized_excess_sharpe": 0.6709749997236105,
+        "max_drawdown": -0.3313170593275149,
+        "cvar_95_20day_net_loss": 0.09260232267777901,
+        "annual_l1_turnover": 5.587110143556306,
+        "annual_cost_fraction": 0.00558711014355631
+      },
+      "nominal_ridge": {
+        "decisions": 147,
+        "trades": 147,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 4.484197018453065,
+        "cagr": 0.13720744500493542,
+        "annualized_excess_sharpe": 0.7538999597504872,
+        "max_drawdown": -0.31400769748734036,
+        "cvar_95_20day_net_loss": 0.0913061046003982,
+        "annual_l1_turnover": 2.5372924916544326,
+        "annual_cost_fraction": 0.002537292491654431
+      }
+    },
+    "30": {
+      "equal": {
+        "decisions": 98,
+        "trades": 98,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 3.828938938507145,
+        "cagr": 0.12191810999087616,
+        "annualized_excess_sharpe": 0.5997924015457248,
+        "max_drawdown": -0.38385827648492754,
+        "cvar_95_20day_net_loss": 0.11162277100749966,
+        "annual_l1_turnover": 0.32549388531007883,
+        "annual_cost_fraction": 0.0003254938853100787
+      },
+      "nominal_trailing": {
+        "decisions": 98,
+        "trades": 98,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 3.6803198378733293,
+        "cagr": 0.11811888893253486,
+        "annualized_excess_sharpe": 0.65584434577077,
+        "max_drawdown": -0.313113862329219,
+        "cvar_95_20day_net_loss": 0.09106373818894113,
+        "annual_l1_turnover": 3.3429506093629464,
+        "annual_cost_fraction": 0.0033429506093629493
+      },
+      "nominal_ridge": {
+        "decisions": 98,
+        "trades": 98,
+        "start": "2015-01-02",
+        "end": "2026-09-15",
+        "terminal_wealth": 4.336380364130812,
+        "cagr": 0.13394593513893516,
+        "annualized_excess_sharpe": 0.7443625275159322,
+        "max_drawdown": -0.314199499783428,
+        "cvar_95_20day_net_loss": 0.08859950412875998,
+        "annual_l1_turnover": 1.799450506991021,
+        "annual_cost_fraction": 0.0017994505069910203
+      }
+    }
+  }
+}

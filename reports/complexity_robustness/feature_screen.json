@@ -1,0 +1,50 @@
+{
+  "ranking_ascending": [
+    {
+      "feature": "momentum_5",
+      "importance": 0.07384192071011389
+    },
+    {
+      "feature": "cross_momentum_5_mean",
+      "importance": 0.08293599457935863
+    },
+    {
+      "feature": "cross_momentum_5_std",
+      "importance": 0.08508717715739705
+    },
+    {
+      "feature": "volatility_20",
+      "importance": 0.10718359127887984
+    },
+    {
+      "feature": "volatility_5",
+      "importance": 0.10850466433967465
+    },
+    {
+      "feature": "momentum_20",
+      "importance": 0.1581351675340059
+    },
+    {
+      "feature": "momentum_60",
+      "importance": 0.17933597861726397
+    },
+    {
+      "feature": "volatility_60",
+      "importance": 0.2049755057833061
+    }
+  ],
+  "dropped": [
+    "momentum_5",
+    "cross_momentum_5_mean"
+  ],
+  "kept": [
+    "volatility_5",
+    "momentum_20",
+    "volatility_20",
+    "momentum_60",
+    "volatility_60",
+    "cross_momentum_5_std"
+  ],
+  "training_only": true,
+  "screen_forest_mean_train_mae": 0.02218769561868896
+}

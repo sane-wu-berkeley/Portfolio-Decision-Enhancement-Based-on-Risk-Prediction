@@ -1,0 +1,410 @@
+% Compile with tectonic. Analysis draft; update prototype status after implementation.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,titlesec,graphicx,float}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\tabcolsep}{4pt}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.4em}{}
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+{\Large\bfseries When Do Risk Forecasts Improve Portfolio Decisions?}\par
+\vspace{2pt}{\small INDENG 242A Team 5 --- Final project report draft --- December 2026}\par
+{\small Sane Wu, Cia Chen, Yiyang Luo, Cynthia Cui, Chern Hui Er}
+\end{center}\vspace{-4pt}
+\noindent\textbf{Abstract.} We study whether improved forecasts of five-day realized risk lead to better long-only portfolio decisions. Using Kenneth French ten- and seventeen-industry returns, and exploratory versions of each universe augmented with approximate one-year and ten-year Treasury returns and gold, we compare a trailing-risk benchmark with Ridge, gradient boosting, a neural network, and sparse or reduced-dimension variants. The predictive result is clear: Ridge lowers risk forecast error. Its decision value is more conditional. In the ten-industry equity study, Ridge-fed optimization sharply lowers turnover relative to a trailing-risk input and modestly lowers tail loss, but its terminal wealth is slightly below equal weights. Weight caps control concentration directly; removing them can create large single-industry exposures. Wasserstein distributionally robust optimization (DRO) adds no stable advantage to the capped equity policies, while its value differs across exploratory mixed universes. Importantly, a large drawdown reduction observed in the 17-industry-plus-three-asset experiment cannot be attributed to the ten-industry equity experiment. Our results show how prediction, trading discipline, and portfolio constraints interact under assumed costs; they do not establish live profitability. The required interactive prototype is pending.\par
+
+\section{Question, data, and timing}
+The intended user is a research portfolio manager choosing a five-day, fully invested, long-only allocation. We ask whether a forecast of near-term \emph{risk}, rather than expected return, changes turnover, wealth, tail loss, and drawdown when the allocation rule is held fixed. The main equity universes are the daily value-weighted ten- and seventeen-industry portfolios in Kenneth French's Data Library [1]. French groups stocks by four-digit SIC code; the two lists are alternative groupings, not 27 separate sectors. Appendix~\ref{app:industries} names every group. Two exploratory mixed universes add a one-year Treasury approximation, a ten-year Treasury approximation, and a gold spot-price return series, giving 10+3 and 17+3 assets [2]. The Treasury series are duration-based transformations of FRED yields and are not traded total-return indices; the gold source changes around 2015. Daily VIX closes are from FRED [3].
+
+For daily return $r_{i,d}$, information through close $t$ supports assumed execution at close $t+1$; earned returns occur on $t+2,\ldots,t+6$. The target is the realized daily RMS magnitude over those five days,
+\begin{equation}
+v_{i,t}=\left(\frac15\sum_{h=2}^{6}r_{i,t+h}^{2}\right)^{1/2}.
+\end{equation}
+Five trading days match the five earned days of the portfolio's holding interval: the model forecasts the risk of the exposure being chosen, not an unrelated one-day or monthly risk. The future returns above define an outcome observed \emph{after} the decision; they are never inputs at $t$. This weekly horizon is a design choice, not a claim that five days forecast better than one, ten, or twenty. Changing it would change the target, holding rule, costs, and scenario evaluation together; daily, weekly, and monthly volatility horizons are all used in forecasting research [7].
+
+The initial development period is 2000--2009, validation is 2010--2014, and the exploratory evaluation is 2015--September 2026. These dates govern model and hyperparameter assessment; they do not imply a single fit from 2000--2009 is used through 2026. Each month, coefficients and scalers are refitted on the most recent five calendar years using only labels whose exit dates are complete. For example, a January 2015 fit is based on roughly January 2010--December 2014, and a January 2025 fit on roughly January 2020--December 2024. The date audit requires training feature dates no later than two trading days before each refit and label exit dates no later than that refit. Features include causal trailing 5/20/60-day risk and return summaries, industry identity, and VIX level and change. The 2015--2025 years had already been inspected during earlier project work; the short 2026 segment does not restore a pristine holdout.
+
+\section{Forecasting results}
+The simple predictor is trailing-five-day RMS risk. Substantial alternatives are pooled Ridge regression, histogram gradient boosting, and a small multilayer perceptron (MLP); LASSO and PCA-Ridge test sparse or lower-dimensional representations. Ridge, boosting, and MLP predict log risk and exponentiate. Penalties and PCA dimension were selected using training or validation data; fixed nonlinear settings came from an earlier pilot. All models are scored on the original, unsmoothed target. Table~\ref{tab:forecast} reports pooled test MAE in percentage points of daily RMS risk. Because the added assets have lower typical volatility, their pooled MAEs should not be read as direct evidence that industries became easier to predict.
+
+\begin{table}[H]\centering\small
+\caption{Exploratory 2015--September 2026 pooled risk-forecast MAE (\%). Lower is better.}
+\label{tab:forecast}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Universe & Trailing 5d & Ridge & Boosting & MLP & LASSO\\\midrule
+10 industries & 0.471 & 0.375 & 0.406 & 0.384 & 0.365\\
+17 industries & 0.524 & 0.402 & 0.441 & 0.412 & 0.413\\
+10+3 assets & 0.404 & 0.318 & 0.337 & 0.325 & 0.311\\
+17+3 assets & 0.473 & 0.364 & 0.391 & 0.373 & 0.370\\\bottomrule
+\end{tabular}
+\end{table}
+
+In ten industries, LASSO's 0.365\% MAE is slightly below Ridge's 0.375\%, but its paired LASSO-minus-Ridge interval of $[-0.034,+0.004]$ percentage points includes zero. In seventeen industries, LASSO's 0.413\% is above Ridge's 0.402\%; its paired difference interval $[+0.004,+0.016]$ favors Ridge. Ridge is the common, interpretable main risk input. QLIKE, additional model results, and the fixed-15\%-cap SNR study are in Appendix~\ref{app:forecasts}.
+
+\section{Three findings}
+Risk forecasts enter the optimizer through 500 recent, fully observed joint residual scenarios, shifted by the common rolling mean-return forecast and scaled by predicted risk. For cap $c$, nominal weights solve
+\begin{equation}
+\min_{w\geq0,\,\mathbf1^\top w=1,\,w_i\leq c}
+\operatorname{CVaR}_{.95,\widehat P_t}(-w^\top R)
++\kappa\lVert w-w_t^-\rVert_1,
+\end{equation}
+where $w_t^-$ is the drifted pre-trade allocation and $\kappa$ is the assumed cost per unit traded. DRO replaces the empirical CVaR with its worst case over a Wasserstein ball [4,5]. A zero radius recovers nominal CVaR. Outcomes below use realized returns, rather than scenario returns.
+
+\textbf{Finding 1: Better risk forecasts reduce optimizer trading under the assumed cost model.} Ridge reduces MAE from 0.471\% to 0.375\% in ten industries and from 0.524\% to 0.402\% in seventeen industries. In the ten-industry 15\%-cap comparison, mean $L_1$ turnover per rebalance falls from 0.414 with trailing risk to 0.083 with Ridge risk. Wealth rises from 2.869 to 3.685 at the assumed 10-basis-point proportional cost. The matched forecast-input change is consistent with a less erratic risk signal producing less trading. It does not isolate a causal ``profit preserved by ML'' amount: the policy also changes exposures and gross returns, and executable transaction costs are unavailable.
+
+\textbf{Finding 2: Risk-focused allocation can lower tail loss while giving up some wealth, but drawdown gains depend on the universe.} Under a ten-industry 15\% cap, equal-weight terminal wealth is 3.761 and Ridge-fed nominal CVaR wealth is 3.685, about 2\% lower. Observed five-day loss CVaR is 6.18\% for equal weights versus 5.71\% for Ridge. The corresponding \emph{ten-industry} maximum drawdowns are $-36.74\%$ and $-34.02\%$, respectively: this is a modest reduction, not a halving. The separate \emph{17+3 mixed-universe} 15\%-cap experiment has maximum drawdowns of $-33.62\%$ for equal weights and $-19.00\%$ for nominal Ridge, but its wealth levels are 3.506 and 2.337, respectively. These numbers cannot be mixed into one portfolio comparison. They show that a manager who prioritizes tail risk may prefer an optimized policy in some settings, while the wealth sacrifice can be substantial when the opportunity set changes.
+
+\textbf{Finding 3: Simple diversification constraints are essential, while extra robustness machinery has no stable incremental gain here.} Without a cap, the ten-industry nominal Ridge optimizer's largest weight averages 47.29\% and exceeds 50\% on 36.95\% of rebalance dates; its terminal wealth is 2.797, versus 3.761 for equal weights. At a 10\% cap, the ten-industry feasible set has exactly one portfolio---10\% in each industry---so that row says nothing about forecast quality. Table~\ref{tab:cap} shows the broader cap comparison. Under the ten-industry 15\% cap and the seventeen-industry 20\% cap, paired nominal-minus-DRO Ridge wealth intervals include zero; analogous same-cap comparisons do not establish a stable DRO gain. DeMiguel, Garlappi, and Uppal [6] demonstrate why estimation error can make simple $1/N$ allocation a strong benchmark; our results illustrate that concern but do not imply equal weights always win. The supported conclusion is narrower: a direct cap controls concentration transparently, while the selected DRO radius does not consistently improve the already capped policy.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Exploratory terminal wealth at 10 bp by per-asset cap. Each universe has its own equal-weight reference.}
+\label{tab:cap}
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+Universe & Policy & Equal & 10\% & 15\% & 20\% & 30\% & No cap\\\midrule
+10 ind. & Nominal Ridge & 3.761 & 3.761$^\dagger$ & 3.685 & 3.531 & 2.810 & 2.797\\
+& DRO Ridge & & 3.761$^\dagger$ & 3.657 & 3.493 & 2.845 & 2.723\\
+17 ind. & Nominal Ridge & 3.844 & 3.444 & 3.528 & 3.428 & 3.238 & 2.952\\
+& DRO Ridge & & 3.392 & 3.542 & 3.346 & 3.179 & 3.081\\
+10+3 & Nominal Ridge & 3.247 & 2.853 & 2.362 & 2.011 & 1.718 & 1.192\\
+& DRO Ridge & & 2.890 & 2.417 & 2.091 & 1.760 & 1.231\\
+17+3 & Nominal Ridge & 3.506 & 2.813 & 2.337 & 2.067 & 1.838 & 1.200\\
+& DRO Ridge & & 2.813 & 2.337 & 2.067 & 1.838 & 1.200\\\bottomrule
+\end{tabular}\par\vspace{2pt}
+$^\dagger$With ten industries, a fully invested long-only 10\% cap forces $1/10$ weights. The 17+3 original validation selected radius zero at the 20\% cap, so its nominal and DRO rows coincide. All mixed-universe results are exploratory.
+\end{table}
+
+
+
+\section{Robustness, TA questions, limitations, and prototype}
+All comparisons use 500 completed joint scenarios, 95\% CVaR, and assumed 10 bp base cost; the decision dates and assets are matched within each universe. The historical cost grid is 0/5/10/25 bp. Reoptimization at each cost can change weights, so net performance need not decline monotonically at every individual point. Cap relaxation increases concentration in the equity studies and, in the mixed studies, can move large weights toward the approximate one-year Treasury. At 17+3, no-cap nominal Ridge averages 93.1\% in that Treasury approximation, explaining its low observed CVaR and low wealth. The 17+3 original validation selected zero DRO radius, so nominal and DRO are identical across that cap grid. A separate SNR experiment reselected a positive radius for the fixed-15\%-cap question; it is a different exploratory calibration and does not overturn the original cap-grid result.
+
+\begin{table}[H]\centering\small
+\caption{Nominal Ridge terminal wealth at a 20\% cap after reoptimization at each assumed trading cost.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Universe & 0 bp & 5 bp & 10 bp & 25 bp\\\midrule
+10 industries & 3.569 & 3.461 & 3.531 & 3.253\\
+17 industries & 3.743 & 3.624 & 3.428 & 3.057\\
+10+3 assets & 2.165 & 2.084 & 2.011 & 1.929\\
+17+3 assets & 2.197 & 2.106 & 2.067 & 1.987\\\bottomrule
+\end{tabular}
+\end{table}
+
+The observed 2015--2026 wealth rankings are conditional on historical returns, assumed execution, and simplified costs. French industries are research portfolios; the two Treasury returns are yield approximations; gold has a source splice. Bootstrap intervals condition on saved policy paths and do not undo repeated test inspection, model selection, or multiple comparisons. We do not claim live profitability, a causal treatment effect from implementing a forecast, or universal superiority of ML, equal weighting, caps, or DRO.
+
+\textbf{How are the portfolios classified?} The ten- and seventeen-industry universes are two alternative SIC-based groupings of US stocks supplied by Kenneth French, not independently traded sector funds. Appendix~\ref{app:industries} lists every group. The optional mixed universes add the same three cross-assets to either equity grouping; they are separate experiments, not a single pooled universe.
+
+\textbf{Can older data train a recent decision?} The model is refitted every month on completed labels from the trailing five calendar years, so a 2025 decision does not use coefficients frozen in 2009. Separate 2000--2004, 2005--2009, and 2010--2014 three-year-train/one-year-validation/one-year-score checks, plus matched 3/5/10-year lookbacks, probe stability. Ridge beat the matching trailing-risk predictor in all twelve historical scored blocks across the four universes. Shortening the lookback to three years did not consistently help; ten-year-minus-five-year paired MAE intervals all include zero. These checks support rolling refits and expose period dependence, but reused historical and inspected test years cannot establish temporal invariance (Appendix~\ref{app:ta}).
+
+\textbf{Why five days?} A weekly trading cadence makes the forecast cover exactly the five returns earned after next-close execution; five is an operational choice, not a statistically selected optimum. A separate 1/2/5/10/15/20/30-day forecast-and-hold analysis changes both target and trading cadence. Twenty-day Ridge wealth is higher than its matched equal-weight reference in the two equity-only universes, but paired growth intervals include zero, and the mixed-universe equal-weight references remain higher. Thirty days was added post hoc. The full comparisons are in Appendix~\ref{app:ta}; raw MAEs across horizons cannot rank them because the targets have different smoothness.
+
+\textbf{Does backpropagation improve the model?} The project already used a small MLP trained by backpropagation. A matched follow-up with a fixed 16-unit network yields five-day MAE of 0.384\% versus Ridge's 0.375\% in ten industries, 0.412\% versus 0.402\% in seventeen, and higher MLP MAE in both mixed universes. Small MLP wealth differences versus Ridge have paired growth intervals including zero. Ridge therefore remains the main risk input; the MLP is a substantive nonlinear comparison, not evidence that neural training improves this task (Appendix~\ref{app:ta}).
+
+\textbf{Prototype status.} The functioning interactive prototype required by the course has not yet been built. The planned interface will use saved forecasts and decisions to let users choose universe, cap, risk input, nominal versus DRO, and assumed cost, then compare weights, wealth, CVaR, turnover, and drawdown. This status paragraph should be replaced with the implemented interactions and reproduction command before submission.
+
+\textbf{AI use.} ChatGPT assisted project framing, code and methodology review, and this report draft; ChatGPT and Claude assisted earlier outlines. The team must verify sources, outputs, and claims and remains responsible for the submission.
+
+\newpage
+\section*{References}
+\begingroup\footnotesize\setlength{\parskip}{1pt}
+[1] Kenneth R. French, \href{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html}{Data Library}, daily 10- and 17-industry value-weighted returns and risk-free series.\par
+[2] Federal Reserve H.15 via FRED, \href{https://fred.stlouisfed.org/series/DGS1}{DGS1} and \href{https://fred.stlouisfed.org/series/DGS10}{DGS10}; \href{https://www.goldprice.com/gold-price-history}{GoldPrice.com} daily XAU/USD history. Construction is documented in the project data audit.\par
+[3] CBOE, \href{https://fred.stlouisfed.org/series/VIXCLS}{VIXCLS via FRED}.\par
+[4] R. T. Rockafellar and S. Uryasev (2000), ``\href{https://doi.org/10.21314/JOR.2000.038}{Optimization of Conditional Value-at-Risk},'' \emph{Journal of Risk} 2(3), 21--41.\par
+[5] P. Mohajerin Esfahani and D. Kuhn (2018), ``\href{https://doi.org/10.1007/s10107-017-1172-1}{Data-Driven Distributionally Robust Optimization Using the Wasserstein Metric},'' \emph{Mathematical Programming} 171, 115--166.\par
+[6] V. DeMiguel, L. Garlappi, and R. Uppal (2009), ``\href{https://doi.org/10.1093/rfs/hhm075}{Optimal Versus Naive Diversification: How Inefficient Is the 1/N Portfolio Strategy?},'' \emph{Review of Financial Studies} 22(5), 1915--1953.\par
+[7] F. Corsi (2009), ``\href{https://doi.org/10.1093/jjfinec/nbp001}{A Simple Approximate Long-Memory Model of Realized Volatility},'' \emph{Journal of Financial Econometrics} 7(2), 174--196.\par
+[8] scikit-learn developers, \href{https://scikit-learn.org/stable/modules/linear_model.html}{Linear Models}, \href{https://scikit-learn.org/stable/modules/neural_networks_supervised.html}{Neural Network Models}, and \href{https://scikit-learn.org/stable/modules/ensemble.html#histogram-based-gradient-boosting}{Histogram-Based Gradient Boosting}, implementation documentation.
+\endgroup
+\clearpage
+\appendix
+\section{Industry universe definitions}\label{app:industries}
+Kenneth French's industry portfolios assign NYSE, AMEX, and NASDAQ stocks to groups from four-digit SIC codes, with assignments updated each June for returns from July through the following June [1]. The names below follow the official \href{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Siccodes10.zip}{10-industry} and \href{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Siccodes17.zip}{17-industry} definition files. The broad ``Other'' groups differ between the two partitions. These are research portfolio categories, not sector ETFs or a claim that each category is economically homogeneous.
+
+\begin{table}[H]\centering\small
+\caption{All ten French industry groups used in the project.}
+\begin{tabular}{@{}ll@{}}\toprule
+Code & French category description\\\midrule
+NoDur & Consumer nondurables: food, tobacco, textiles, apparel, leather, toys\\
+Durbl & Consumer durables: cars, TVs, furniture, appliances\\
+Manuf & Manufacturing: machinery, transport equipment, chemicals, paper, printing\\
+Enrgy & Oil, gas, coal extraction and products\\
+HiTec & Business equipment: computers, software, electronics\\
+Telcm & Telephone and television transmission\\
+Shops & Wholesale, retail, and some services\\
+Hlth & Healthcare, medical equipment, and drugs\\
+Utils & Utilities\\
+Other & Mining, construction, transportation, hospitality, business services, finance, etc.\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{All seventeen French industry groups used in the project.}
+\begin{tabular}{@{}ll@{}}\toprule
+Code & French category description\\\midrule
+Food & Food\\
+Mines & Mining and minerals\\
+Oil & Oil and petroleum products\\
+Clths & Textiles, apparel, and footwear\\
+Durbl & Consumer durables\\
+Chems & Chemicals\\
+Cnsum & Drugs, soap, perfumes, and tobacco\\
+Cnstr & Construction and construction materials\\
+Steel & Steel works and related metals\\
+FabPr & Fabricated products\\
+Machn & Machinery and business equipment\\
+Cars & Automobiles\\
+Trans & Transportation\\
+Utils & Utilities\\
+Rtail & Retail stores\\
+Finan & Banks, insurance, and other financial firms\\
+Other & Other industries\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Additional forecasts and diagnostics}\label{app:forecasts}
+The three added assets are research return proxies. If $Y_d$ is a Treasury yield in percent at date $d$, write $y_d=Y_d/100$ and $\Delta y_d=y_d-y_{d-1}$. The duration approximation is
+\begin{equation}
+r_d^{\mathrm{Treasury}}\approx \frac{y_{d-1}}{252}-D_{\rm mod}\Delta y_d+\frac{C}{2}(\Delta y_d)^2.
+\end{equation}
+The one-year proxy uses modified duration $D_{\rm mod}=1$ and omits convexity; the ten-year proxy uses $D_{\rm mod}=8$ and convexity $C=80$. These fixed approximations are not observed total returns. Gold's simple return is $P_d/P_{d-1}-1$ from the aligned spot-price series, where $P_d$ is its as-of price. Sources are joined to the industry trading calendar using the last observation available by each date, never a later one [2].
+The following tables and charts reproduce saved exploratory results. MAE is percentage points of daily RMS risk; QLIKE is unitless, with lower values preferred. The mixed-universe pooled MAEs include three lower-volatility assets. In 10+3, industry-only Ridge MAE is 0.371\% and added-asset MAE is 0.144\%; in 17+3 the corresponding values are 0.403\% and 0.144\%. A pooled score should therefore not be interpreted as an industry-only gain.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Additional saved risk-forecast results, 2015--September 2026.}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Universe & Trailing QLIKE & Ridge QLIKE & LASSO QLIKE & PCA-Ridge MAE & PCA-Ridge QLIKE & LASSO MAE\\\midrule
+10 industries & -7.381 & -7.749 & -7.878 & 0.372\% (3 PCs) & -7.857 & 0.365\%\\
+17 industries & -7.132 & -7.665 & -7.630 & 0.402\% (3 PCs) & -7.661 & 0.413\%\\
+10+3 assets & -7.559 & -8.556 & -8.612 & 0.316\% (2 PCs) & -8.585 & 0.311\%\\
+17+3 assets & -7.285 & -8.158 & -8.137 & 0.362\% (2 PCs) & -8.149 & 0.370\%\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.72\linewidth]{discussion_charts/forecast_mae.png}
+\caption{Pooled trailing-risk and Ridge MAE from the four saved studies. These universes have different target mixtures and should be compared within, not across, panels.}
+\end{figure}
+
+\begin{sloppypar}
+In the original return-forecasting stage, the rolling mean had test MAE 2.081\% and RMSE 3.097\%, ahead of Ridge, random forest, and a small MLP. The project therefore shifted to risk forecasting rather than claiming return predictability. In the later risk study, ten-industry LASSO-minus-Ridge MAE was $-0.010$ [$-0.034,+0.004$] percentage points; seventeen-industry LASSO-minus-Ridge was $+0.010$ [$+0.004,+0.016$]. The corresponding mixed-universe differences were $-0.007$ [$-0.024,+0.002$] for 10+3 and $+0.006$ [$-0.006,+0.014$] for 17+3. Intervals condition on saved forecast paths and do not correct for repeated model comparisons.
+\end{sloppypar}
+
+\section{Full cap and decision tables}\label{app:decisions}
+Tables~\ref{tab:equity-extra}--\ref{tab:mixed-extra} give the saved 10-bp outcomes for all five requested caps. Equal-weight wealth is repeated only as a common action benchmark within each universe. The 10-industry 10\% cap has a single feasible portfolio and cannot distinguish decision methods. ``Trailing'' denotes nominal CVaR with trailing-five-day RMS input; ``Ridge'' denotes nominal CVaR with the Ridge risk forecast. All CVaR entries are observed worst-5\% five-day \emph{net} losses.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Equity-only saved outcomes. Wealth begins at 1; turnover is mean $L_1$ trade size.}\label{tab:equity-extra}
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+Universe & Cap & Equal wealth & Trailing wealth & Ridge wealth & DRO wealth & Ridge CVaR & Ridge turnover\\\midrule
+10 ind. & 10\%$^\dagger$ & 3.761 & 3.761 & 3.761 & 3.761 & 6.182\% & 0.014\\
+& 15\% & 3.761 & 2.869 & 3.685 & 3.657 & 5.714\% & 0.083\\
+& 20\% & 3.761 & 2.715 & 3.531 & 3.493 & 5.648\% & 0.104\\
+& 30\% & 3.761 & 2.358 & 2.810 & 2.845 & 5.566\% & 0.142\\
+& No cap & 3.761 & 1.992 & 2.797 & 2.723 & 5.425\% & 0.180\\[2pt]
+17 ind. & 10\% & 3.844 & 2.648 & 3.444 & 3.392 & 5.998\% & 0.093\\
+& 15\% & 3.844 & 2.388 & 3.528 & 3.542 & 5.714\% & 0.118\\
+& 20\% & 3.844 & 2.103 & 3.428 & 3.346 & 5.527\% & 0.140\\
+& 30\% & 3.844 & 1.966 & 3.238 & 3.179 & 5.284\% & 0.146\\
+& No cap & 3.844 & 1.385 & 2.952 & 3.081 & 5.264\% & 0.156\\\bottomrule
+\end{tabular}\par $^\dagger$Every weight is forced to 10\% by the constraints.
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\caption{Mixed-universe saved outcomes; Treasury return series are approximations.}\label{tab:mixed-extra}
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+Universe & Cap & Equal wealth & Trailing wealth & Ridge wealth & DRO wealth & Ridge CVaR & Ridge turnover\\\midrule
+10+3 & 10\% & 3.247 & 2.553 & 2.853 & 2.890 & 4.110\% & 0.069\\
+& 15\% & 3.247 & 2.090 & 2.362 & 2.417 & 3.286\% & 0.099\\
+& 20\% & 3.247 & 1.799 & 2.011 & 2.091 & 2.755\% & 0.107\\
+& 30\% & 3.247 & 1.408 & 1.718 & 1.760 & 1.937\% & 0.091\\
+& No cap & 3.247 & 1.186 & 1.192 & 1.231 & 0.743\% & 0.023\\[2pt]
+17+3 & 10\% & 3.506 & 2.129 & 2.813 & 2.813 & 4.107\% & 0.101\\
+& 15\% & 3.506 & 1.809 & 2.337 & 2.337 & 3.165\% & 0.106\\
+& 20\% & 3.506 & 1.640 & 2.067 & 2.067 & 2.618\% & 0.098\\
+& 30\% & 3.506 & 1.371 & 1.838 & 1.838 & 1.862\% & 0.081\\
+& No cap & 3.506 & 1.176 & 1.200 & 1.200 & 0.743\% & 0.022\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.79\linewidth]{discussion_charts/wealth_by_cap.png}
+\caption{Saved terminal wealth under each requested cap. Equal weights are a decision baseline, not a forecast. The 17+3 nominal and DRO curves overlap because the original validation selected zero radius.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.79\linewidth]{discussion_charts/cvar_by_cap.png}
+\caption{Observed nominal Ridge 95\% net-loss CVaR versus cap. Lower tail loss under a looser cap can accompany lower wealth and heavier concentration.}
+\end{figure}
+
+\section{Sensitivity and extension inventory}\label{app:sensitivity}
+The optimizers were re-solved at each assumed cost. The following saved point estimates use the representative 20\% cap; nonmonotonicity in one row is possible because weights respond to the assumed cost. The main risk confidence level is 0.95, with 0.90 and exploratory 0.99 checks recorded in the experiment folders. The 2026-only slice has 37 decisions and produces fragile tail estimates.
+
+\begin{table}[H]\centering\small
+\caption{Nominal Ridge terminal wealth after reoptimization at each assumed proportional trading cost.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Universe & 0 bp & 5 bp & 10 bp & 25 bp\\\midrule
+10 industries & 3.569 & 3.461 & 3.531 & 3.253\\
+17 industries & 3.743 & 3.624 & 3.428 & 3.057\\
+10+3 assets & 2.165 & 2.084 & 2.011 & 1.929\\
+17+3 assets & 2.197 & 2.106 & 2.067 & 1.987\\\bottomrule
+\end{tabular}
+\end{table}
+
+The no-cap ten-industry nominal Ridge optimizer's maximum weight averages 47.29\% and exceeds 50\% on 36.95\% of dates; in seventeen industries these figures are 45.92\% and 35.08\%. In the mixed universes, the no-cap nominal Ridge policy averages 93.1\% in the approximate 1Y Treasury. These facts explain why cap sensitivity is a structural portfolio comparison rather than a direct test of predictor skill.
+
+The separate K-means 40\% group-limit experiments were sometimes infeasible without relaxation: 410/590 ten-industry decisions required relaxation, with an effective maximum of 70\%; the seventeen-industry 15\%-asset-cap run required 45/590 relaxations and reached 42.5\%. In 10+3 at a 10\% asset cap, 434/590 relaxations reached 80\%. These are variable-cap exploratory policies, not fixed-40\%-limit successes.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Exploratory 17+3 fixed-15\%-cap SNR extension. All methods are scored on the unsmoothed original target.}\label{tab:snr}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Risk input & Test MAE & Test QLIKE & Nominal wealth & Nominal CVaR\\\midrule
+Trailing 5d & 0.473\% & -7.285 & 1.809 & 3.415\%\\
+Ridge & 0.364\% & -8.158 & 2.337 & 3.165\%\\
+Smoothed-label Ridge & 0.367\% & -8.180 & 2.313 & 3.217\%\\
+PCA-Ridge & 0.362\% & -8.149 & 2.341 & 3.136\%\\
+LASSO-screened Ridge & 0.364\% & -8.167 & 2.411 & 3.213\%\\
+Four-model average & 0.363\% & -8.169 & 2.370 & 3.192\%\\
+Volatility-scaled Ridge & 0.369\% & -8.141 & 2.352 & 3.125\%\\\bottomrule
+\end{tabular}
+\end{table}
+
+None of the five SNR enhancements has a paired MAE or nominal-wealth interval excluding zero in its favor versus Ridge. Smoothed-label Ridge improves QLIKE by an unadjusted paired interval but does not reliably improve MAE or wealth. The original 17+3 cap-grid radius was zero; the separate fixed-15\%-cap SNR calibration selected radius 0.00025. They address different validation questions and are both exploratory after earlier test inspection.
+
+\section{TA follow-up: time stability, horizon, and neural model}\label{app:ta}
+These checks are separate from the original five-day cap grid. Within each horizon the same dates, assets, cap (15\% on every asset), assumed 10-bp cost, 95\% CVaR level, and 500 completed joint scenarios are used for matched policy comparisons. The horizon-specific target, trading frequency, and scenario bank change across rows. The common evaluation calendar is January 2, 2015--September 15, 2026. All results are exploratory after earlier inspection; the 30-day check is additionally post hoc.
+
+\begin{table}[H]\centering\small
+\caption{Five-day Ridge MAE (\%) by monthly training lookback, on matched dates. The final column is the 95\% paired 10-year-minus-5-year MAE interval in percentage points.}\label{tab:lookback}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Universe & 3 years & 5 years & 10 years & 10 minus 5 interval\\\midrule
+10 industries & 0.375 & 0.375 & 0.369 & $[-0.015,+0.001]$\\
+17 industries & 0.410 & 0.402 & 0.404 & $[-0.003,+0.008]$\\
+10+3 assets & 0.318 & 0.317 & 0.311 & $[-0.020,+0.002]$\\
+17+3 assets & 0.370 & 0.363 & 0.359 & $[-0.011,+0.001]$\\\bottomrule
+\end{tabular}
+\end{table}
+The initial historical blocks each used three years of training, a fourth year to select the Ridge penalty, and a fifth year for scoring. Blocks were 2000--2004, 2005--2009, and 2010--2014, repeated in each universe. Ridge beat the matched trailing-risk baseline in all twelve scored years, while selected penalties varied. The later lookback comparison selected each penalty using pre-2015 data; a parallel fixed-penalty analysis is saved for the ten-industry case. None of these reused periods is a new untouched holdout. Each universe logged 1,867 monthly Ridge fits with no recorded training-date or label-exit violation.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Separate horizon experiment: terminal wealth at the 15\% cap and 10 bp assumed cost. Each horizon uses its own matched equal-weight reference.}\label{tab:horizonwealth}
+\begin{tabular}{@{}llrrrrrrr@{}}\toprule
+Universe & Policy & 1d & 2d & 5d & 10d & 15d & 20d & 30d$^*$\\\midrule
+10 ind. & Equal & 3.693 & 3.714 & 3.753 & 3.778 & 3.783 & 3.778 & 3.822\\
+ & Trailing & 0.814 & 1.701 & 2.982 & 3.447 & 3.282 & 3.732 & 3.486\\
+ & Ridge & 2.805 & 3.409 & 3.395 & 3.321 & 3.395 & 3.968 & 4.272\\
+17 ind. & Equal & 3.740 & 3.765 & 3.792 & 3.797 & 3.801 & 3.800 & 3.829\\
+ & Trailing & 0.220 & 0.909 & 2.377 & 2.766 & 3.193 & 3.838 & 3.680\\
+ & Ridge & 2.887 & 3.457 & 3.275 & 2.973 & 3.849 & 4.484 & 4.336\\
+10+3 & Equal & 3.209 & 3.216 & 3.260 & 3.278 & 3.286 & 3.264 & 3.304\\
+ & Trailing & 0.388 & 1.007 & 2.150 & 2.112 & 2.333 & 2.614 & 2.771\\
+ & Ridge & 2.076 & 2.326 & 2.369 & 2.234 & 2.429 & 2.796 & 2.789\\
+17+3 & Equal & 3.428 & 3.443 & 3.480 & 3.483 & 3.491 & 3.476 & 3.508\\
+ & Trailing & 0.191 & 0.750 & 1.787 & 1.904 & 2.451 & 2.479 & 2.377\\
+ & Ridge & 2.140 & 2.411 & 2.422 & 2.257 & 2.643 & 2.694 & 2.555\\
+\bottomrule\end{tabular}\par $^*$Post-hoc check after earlier horizon results had been viewed.
+\end{table}
+For a common comparison of horizon policies, the experiment also evaluates 20-trading-day net-loss CVaR and paired daily log-growth differences. In the ten-industry universe, the 20-day Ridge-minus-equal annualized log-growth difference is $+0.42$ percentage points with a paired 95\% interval $[-1.92,+2.78]$; at 30 days it is $+0.95$ with $[-1.42,+3.30]$. Both include zero. One- and two-day QLIKE are unstable because rounded daily returns yield zero or near-zero trailing risk; no raw cross-horizon MAE or QLIKE ranking is asserted.
+
+\begin{table}[H]\centering\small
+\caption{Fixed small-MLP backpropagation follow-up at five days. Paired intervals are MLP-minus-Ridge MAE in percentage points. Wealth is from the separate matched 15\%-cap, 10-bp decision experiment.}\label{tab:mlp}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Universe & Ridge MAE & MLP MAE & MAE interval & Ridge wealth & MLP wealth\\\midrule
+10 industries & 0.375\% & 0.384\% & $[+0.002,+0.022]$ & 3.395 & 3.456\\
+17 industries & 0.402\% & 0.412\% & $[-0.001,+0.030]$ & 3.275 & 3.317\\
+10+3 assets & 0.317\% & 0.324\% & $[\approx0,+0.019]$ & 2.369 & 2.386\\
+17+3 assets & 0.363\% & 0.373\% & $[+0.001,+0.025]$ & 2.422 & 2.445\\\bottomrule
+\end{tabular}
+\end{table}
+The MLP uses 16 ReLU hidden units, L2 parameter 10, Adam, and up to 120 training epochs. Its 10\% internal early-stopping subset is randomly sampled \emph{within completed past training rows}; it is not a chronological future validation set. There were 1,842 actual monthly MLP fits per universe and zero recorded temporal violations. The small MLP wealth increments over Ridge have paired growth intervals containing zero in all four universes; its five-day wealth is also below its universe's equal-weight wealth. This comparison tests one fixed architecture, not all neural networks.
+
+\section{Model specification, notation, and derivations}\label{app:math}
+\subsection*{Indexing, information set, and target}
+Let $i\in\{1,\ldots,N\}$ identify an asset, $d$ a trading date, $t$ a decision close, and $H$ the number of earned trading days. $r_{i,d}$ is its simple decimal daily return. The information set $\mathcal F_t$ contains returns and VIX observations through close $t$. A decision formed at $t$ is assumed filled at close $t+1$ and earns returns from $t+2$ through $t+H+1$. Define the compounded holding return $R_{i,t}^{(H)}=\prod_{j=2}^{H+1}(1+r_{i,t+j})-1$ and realized root-mean-square daily risk
+\begin{equation}
+v_{i,t}^{(H)}=\sqrt{H^{-1}\sum_{j=2}^{H+1}r_{i,t+j}^{,2}},\qquad
+y_{i,t}=\log\!\left(\max\{v_{i,t}^{(H)},10^{-6}\}\right).
+\end{equation}
+The outcome $v$ is nonnegative RMS return magnitude; it is neither a de-meaned sample standard deviation nor annualized volatility. The $10^{-6}$ floor permits log regression. A training row is eligible at refit date $T$ only when its exit date $t+H+1\leq T$, with the recorded feature date before the refit. This prevents incomplete future labels entering a fit.
+
+\subsection*{Predictors, baseline, and scaling}
+For $k\in\{5,20,60\}$, let $a_{i,t}^{(k)}=[k^{-1}\sum_{j=0}^{k-1}r_{i,t-j}^2]^{1/2}$ be past RMS risk. Let $m_d=N_E^{-1}\sum_{i=1}^{N_E}r_{i,d}$ be the equal-weight equity-group daily return, where $N_E=10$ or 17, and let $a_{m,t}^{(k)}$ be its past RMS by the same formula. The core feature vector $x_{i,t}$ contains the three $\log\max(a_{i,t}^{(k)},10^{-6})$, the three analogous market log-RMS values, own average returns over 5 and 20 days, $20^{-1}\sum_{j=0}^{19}\min(r_{i,t-j},0)^2$, $\log V_t$, and $\log(V_t/V_{t-5})$, plus a one-hot asset identity. $V_t$ is the last available VIX close. All features are $\mathcal F_t$-measurable; missing VIX dates are forward-filled from earlier observations on the aligned trading calendar. The 10-industry linear vector has 11 numeric and 10 identity columns; the dimension grows with $N$ in other universes.
+
+The simple risk benchmark is $\hat v^{\mathrm{trail}}_{i,t}=a_{i,t}^{(5)}$ for the primary $H=5$ experiment; the horizon check uses $a_{i,t}^{(H)}$. For each monthly training window $\mathcal T_T$, each linear-model predictor column $j$ (including identity indicators) is transformed as $\tilde x_j=(x_j-\bar x_{j,T})/s_{j,T}$ using only that window's mean $\bar x_{j,T}$ and scale $s_{j,T}$; the same stored transform is applied to forecast rows. A constant column retains scale 1. Pooled training stacks eligible asset-date rows; the asset identity allows different intercept patterns. All regressions below predict log risk and use $\hat v=\exp(\hat y)$ for scoring and decisions.
+
+\subsection*{Ridge, LASSO, and PCA-Ridge}
+Writing the standardized stacked feature matrix as $X\in\mathbb R^{n\times p}$, log-risk outcomes as $y\in\mathbb R^n$, intercept $b$, and slopes $\beta\in\mathbb R^p$, the fitted Ridge regression is
+\begin{equation}
+(\hat b,\hat\beta)=\arg\min_{b,\beta}\bigl\{\lVert y-b\mathbf1-X\beta\rVert_2^2+\lambda_2\lVert\beta\rVert_2^2\bigr\}.
+\end{equation}
+The intercept is unpenalized. For centered $X_c,y_c$, differentiating in $\beta$ gives $-2X_c^\top(y_c-X_c\beta)+2\lambda_2\beta=0$ and hence $\hat\beta=(X_c^\top X_c+\lambda_2 I)^{-1}X_c^\top y_c$ when the inverse exists; $\hat b=\bar y-\bar x^\top\hat\beta$. Positive $\lambda_2$ damps unstable coefficients but does not set them exactly to zero. Its choice is based on pre-2015 validation, and each later month refits coefficients within a completed trailing window.
+
+The sparse LASSO variant replaces the quadratic penalty with an absolute-value penalty. In scikit-learn's normalization its objective is
+\begin{equation}
+(\hat b,\hat\beta)=\arg\min_{b,\beta}\left\{\frac{1}{2n}\lVert y-b\mathbf1-X\beta\rVert_2^2+\lambda_1\lVert\beta\rVert_1\right\},\qquad
+\lVert\beta\rVert_1=\sum_{j=1}^p|\beta_j|.
+\end{equation}
+At a zero slope $\beta_j=0$, the optimality condition permits $X_j^\top(y-\hat b\mathbf1-X\hat\beta)/n\in[-\lambda_1,\lambda_1]$; thus sufficiently weak partial correlations produce exact zeros. $\lambda_1$ was selected by four expanding, exit-date-purged folds within 2000--2009; the chosen value is held for subsequent monthly refits. This is a regression model for log RMS risk, not a selection of future returns or an expected-return regression.
+
+For PCA-Ridge, form the training-window matrix $A\in\mathbb R^{D\times N}$ of standardized cross-industry 20-day log-RMS features for $D$ eligible dates. Its training covariance is $C=A^\top A/(D-1)$. Eigenvectors $u_1,\ldots,u_K$ satisfy $Cu_k=\gamma_k u_k$, ordered $\gamma_1\geq\cdots\geq\gamma_N$ and normalized $u_k^\top u_\ell=\mathbf1\{k=\ell\}$. Date $t$ has factor scores $z_{k,t}=A_tu_k$; the retained variance ratio is $\gamma_k/\sum_j\gamma_j$. The actual regression uses $K=2$ or 3 common scores, own 5/20/60-day log risk, own return/downside terms, VIX level/change, and asset identity, then solves the Ridge objective above. The PCA basis and both scalers are learned anew from completed training rows only. PCA changes the representation; it does not in itself prove that observation noise has been removed.
+
+\subsection*{Boosted trees and the backpropagation MLP}
+Histogram gradient boosting is a second nonlinear family. It fits an additive function $f_M(x)=f_0(x)+\eta\sum_{m=1}^{M}g_m(x)$, where each $g_m$ is a shallow regression tree fit to the negative gradient of the log-risk squared-error loss at the current ensemble, $\eta$ is the learning rate, and $M\leq100$ is the number of iterations. For squared loss, the negative gradient is proportional to $y-f_{m-1}(x)$. The fixed implementation also limits leaves to 15, requires 80 observations per leaf, and uses an L2 leaf penalty of 10. It treats the asset identifier as categorical and exponentiates the output. These settings came from an earlier pilot, so later comparisons are exploratory.
+
+The one-hidden-layer MLP computes, for standardized $x\in\mathbb R^p$,
+\begin{equation}
+q=W_1x+b_1\in\mathbb R^{16},\quad
+h=\operatorname{ReLU}(q),\quad
+\hat y=w_2^\top h+b_2,\quad \hat v=e^{\hat y},
+\end{equation}
+with $W_1\in\mathbb R^{16\times p}$, $b_1,w_2\in\mathbb R^{16}$, and scalar $b_2$. With $n$ training rows, the scikit-learn squared-error network minimizes the regularized objective $\mathcal L=(2n)^{-1}\sum_{j=1}^n(\hat y_j-y_j)^2+\lambda_{\rm NN}(2n)^{-1}(\lVert W_1\rVert_F^2+\lVert w_2\rVert_2^2)$, with $\lambda_{\rm NN}=10$ and unpenalized biases [8]. For one observation, the chain rule on $\ell=\tfrac12(\hat y-y)^2$ yields $\delta_2=\hat y-y$, $\nabla_{w_2}\ell=\delta_2h$, $\partial\ell/\partial b_2=\delta_2$, and $\delta_1=(w_2\delta_2)\odot\mathbf1\{q>0\}$. Therefore $\nabla_{W_1}\ell=\delta_1x^\top$ and $\nabla_{b_1}\ell=\delta_1$. The full weight gradients add $\lambda_{\rm NN}W_1/n$ and $\lambda_{\rm NN}w_2/n$; Adam updates weights using running first and second gradient moments. This is backpropagation. The MLP uses at most 120 epochs and early stopping on an internal past-only subset. That subset is randomly drawn from completed rows, so its stopping rule is not an independent chronological test.
+
+\subsection*{Forecast scoring and paired uncertainty}
+For $n$ scored asset-date pairs with observed $v_j$ and forecast $\hat v_j>0$, $\mathrm{MAE}=n^{-1}\sum_j|v_j-\hat v_j|$, $\mathrm{RMSE}=[n^{-1}\sum_j(v_j-\hat v_j)^2]^{1/2}$, and $\mathrm{QLIKE}=n^{-1}\sum_j[\log(\hat v_j^2)+v_j^2/\hat v_j^2]$. The log and ratio are sensitive to near-zero forecasts; floors are disclosed in short-horizon checks. Forecast-difference intervals resample whole decision dates in paired moving blocks so all assets on a date remain together. Policy intervals resample paired path returns in blocks; they describe sampling variation under the saved paths, not a newly untouched test or immunity to multiple comparisons.
+
+\section{Scenario construction and portfolio optimization}\label{app:optimization}
+Let $w\in\mathbb R^N$ be the post-trade weight vector, $w_t^-\in\mathbb R^N$ the pre-trade weights after prior holdings have drifted with realized prices, and $c\in(0,1]$ a per-asset limit. The feasible set is $\mathcal W_c=\{w:\mathbf1^\top w=1,\ 0\leq w_i\leq c\ \forall i\}$; with no cap replace the upper bound by $w_i\leq1$. Thus holdings are fully invested, long-only, and unlevered. Equal weighting fixes $w_i=1/N$ without using a forecast. It is a \emph{policy} baseline, whereas trailing-five-day RMS is a \emph{prediction} baseline. A cap below $1/N$ is infeasible; $c=1/N$ forces equal weights. For an existing portfolio held through daily return vector $r_d$, weight drift is $w_{i,d}^-=w_{i,d-1}^{+}(1+r_{i,d})/[1+\sum_jw_{j,d-1}^{+}r_{j,d}]$, where $w^+$ denotes weights immediately after the preceding trade. At the new trade, $\tau_t=\lVert w_t-w_t^-\rVert_1$ is gross absolute turnover and the assumed cost is $\kappa\tau_t$ of wealth. This is a linear proportional-cost approximation, not an observed brokerage cost.
+
+The common expected \emph{return} input is a trailing mean, $\hat\mu_{i,t}=|\mathcal T_t|^{-1}\sum_{s\in\mathcal T_t}R_{i,s}^{(5)}$, using only completed five-day outcomes in the monthly training window. Ridge, LASSO, PCA-Ridge, boosting, and MLP forecast \emph{risk}, not $\hat\mu$. Their effect on decisions is tested by changing $\hat v_t$ while holding $\hat\mu_t$, the dates, the scenario rule, cost, cap, and optimizer fixed. For each eligible past origin $s$, define the standardized joint residual vector $e_s=(R_s^{(5)}-\hat\mu_s)\oslash\max(\hat v_s^{\mathrm{trail}},10^{-6})$, where $\oslash$ is elementwise division. The 500 most recent vectors whose exit dates are complete form the scenario bank. For each risk model, they produce scenarios by applying the current risk scale to each whole vector:
+\begin{equation}
+\widetilde R_{s,t}=\hat\mu_t+\hat v_t\odot
+\frac{R_s-\hat\mu_s}{v_s^{\mathrm{trail}}}.
+\end{equation}
+The full vector is retained for each $s$, preserving empirical cross-industry dependence. This location-scale step is a modeling approximation, not a calibrated conditional distribution.
+
+Write $\widehat P_t=S^{-1}\sum_{s=1}^{S}\delta_{\widetilde R_{s,t}}$ for the empirical distribution of $S=500$ return scenarios, where $\delta_x$ is a unit mass at $x$. Portfolio loss in scenario $s$ is $L_s(w)=-w^\top\widetilde R_{s,t}$. For a confidence level $\alpha\in(0,1)$, the CVaR threshold variable $\eta$ and nonnegative slacks $u_s$ give the equivalent convex program
+\begin{equation}
+\min_{w\in\mathcal W_c,\,\eta\in\mathbb R,\,u\geq0}\quad
+\eta+\frac{1}{(1-\alpha)S}\sum_{s=1}^{S}u_s+\kappa\lVert w-w_t^-\rVert_1,
+\qquad u_s\geq-w^\top\widetilde R_{s,t}-\eta\quad(s=1,\ldots,S).
+\end{equation}
+Minimizing over each $u_s$ yields $u_s=(L_s-\eta)_+$, where $(a)_+=\max(a,0)$. Minimizing over $\eta$ produces the average of the empirical upper loss tail (with fractional treatment at ties). Here $\alpha=0.95$. The optimization is \emph{CVaR plus turnover cost}; mean return enters through the scenario locations, not as a separate mean-return reward term. After optimization, wealth is updated from actually observed daily returns and assumed trade costs. Terminal wealth starts at 1, maximum drawdown is the minimum of $W_d/\max_{u\leq d}W_u-1$, and observed CVaR is computed from realized net five-day losses, not the fitted scenario objective.
+
+For loss $L=-w^\top R$ and confidence $\alpha=0.95$, the empirical CVaR epigraph is
+\begin{equation}
+\operatorname{CVaR}_{\alpha,\widehat P}(L)=
+\min_{\eta}\left\{\eta+\frac{1}{(1-\alpha)S}
+\sum_{s=1}^{S}(L_s-\eta)_+\right\}.
+\end{equation}
+The hinge $(L_s-\eta)_+$ is $\lVert w\rVert_2$-Lipschitz in $R_s$. Under the implementation's type-1 Wasserstein distance with Euclidean ground norm and unrestricted return support, the corresponding dual adds
+\begin{equation}
+\frac{\varepsilon}{1-\alpha}\lVert w\rVert_2
+\end{equation}
+to empirical CVaR. The implemented convex objective is therefore empirical CVaR plus this radius penalty plus $\kappa\lVert w-w_t^-\rVert_1$, with long-only full-investment and the chosen per-asset cap. This explains both why radius zero reproduces nominal CVaR and why a positive radius tends to discourage concentration. It does not imply better realized outcomes; radius is selected on validation only, and the observed comparison remains exploratory.
+
+More explicitly, $W_1(Q,\widehat P_t)$ is the minimum expected Euclidean distance under any coupling of candidate return law $Q$ and empirical law $\widehat P_t$; $\varepsilon\geq0$ is its allowed radius. For unrestricted return support, the loss hinge is $\lVert w\rVert_2$-Lipschitz in returns, and the worst-case CVaR objective implemented here equals the empirical epigraph plus $\varepsilon\lVert w\rVert_2/(1-\alpha)$. This is an ambiguity penalty, not a statistical coverage guarantee. The 17+3 original cap grid selected $\varepsilon=0$, making its nominal and DRO policies identical there. The fixed-15\%-cap SNR study reselected a positive radius for a different question; its numbers must be interpreted within that separate exploratory calibration.
+
+An optional exploratory K-means group constraint assigns each asset to a cluster $g(i)\in\{1,\ldots,K\}$ using past-only standardized risk/return summaries. K-means minimizes $\sum_i\lVert z_i-c_{g(i)}\rVert_2^2$ over labels $g(i)$ and centroids $c_k$, where $z_i$ is the historical feature vector of asset $i$. $K\in\{3,4\}$ was chosen from training-only silhouette scores. The intended portfolio condition is $\sum_{i:g(i)=k}w_i\leq b$ for each group $k$, with intended $b=0.40$. Because $K b\geq1$ is necessary but not sufficient once asset caps and cluster sizes apply, some runs relaxed $b$ to restore feasibility. In the ten-industry test this happened on 410 of 590 decisions, reaching 70\%; consequently the group result is a variable-cap robustness check, not proof that a 40\% group cap worked.
+
+\section{Files and reproducibility notes}\label{app:files}
+The detailed saved tables, per-date forecasts and weights, date audits, and parameters remain in the project experiment folders. The companion discussion report links the exact saved result files and includes further source notes. Key folder names are listed below; no experiment was rerun to prepare these appendices.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Equity: \path{clean_re_run}, \path{industry10_cap10}, \path{industry10_cap_sensitivity}, and \path{industry17_cap10} (with the other 17-industry cap folders).
+\item Mixed assets: \path{cross_asset_10plus3}, \path{cross_asset_17plus3}, and \path{cross_asset_17plus3_snr}.
+\item TA follow-up: \path{ta_time_horizon_robustness} contains each universe's \path{RESULTS.md}, frozen selection, monthly-date audits, horizon decision results, paired intervals, and \path{mlp_backprop} follow-up. The separate scripts generate those checks without changing the original cap experiments.
+\end{itemize}
+The figures visualize saved point estimates. Bootstrap intervals condition on fixed fitted paths. Final submission still requires a functioning prototype and team review of the reported claims.
+\end{document}

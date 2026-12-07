@@ -1,0 +1,142 @@
+{
+  "regime_counts": {
+    "high": 329,
+    "low": 223
+  },
+  "amplification": {
+    "ridge": {
+      "high": {
+        "mean": 0.5710347429148586,
+        "median": 0.4978517197729801,
+        "n": 329,
+        "mean_forecast_vector_l2_distance": 0.010451556922674127,
+        "median_weight_l1_over_forecast_l2": 58.34602841630004
+      },
+      "low": {
+        "mean": 0.38055482716312183,
+        "median": 0.3478709368889358,
+        "n": 223,
+        "mean_forecast_vector_l2_distance": 0.006508519272877873,
+        "median_weight_l1_over_forecast_l2": 54.074579567765234
+      }
+    },
+    "random_forest": {
+      "high": {
+        "mean": 1.248719132818183,
+        "median": 1.2127973678974069,
+        "n": 329,
+        "mean_forecast_vector_l2_distance": 0.025497449112664872,
+        "median_weight_l1_over_forecast_l2": 57.79216412632211
+      },
+      "low": {
+        "mean": 0.9269878945040511,
+        "median": 0.8402547191193108,
+        "n": 223,
+        "mean_forecast_vector_l2_distance": 0.01716575006785173,
+        "median_weight_l1_over_forecast_l2": 56.95785661080201
+      }
+    },
+    "mlp": {
+      "high": {
+        "mean": 0.6096186941982136,
+        "median": 0.5156454089621179,
+        "n": 329,
+        "mean_forecast_vector_l2_distance": 0.01058370882756594,
+        "median_weight_l1_over_forecast_l2": 62.108489029031865
+      },
+      "low": {
+        "mean": 0.4345794636263328,
+        "median": 0.3847081867434237,
+        "n": 223,
+        "mean_forecast_vector_l2_distance": 0.0069098506308499985,
+        "median_weight_l1_over_forecast_l2": 67.37808827503672
+      }
+    }
+  },
+  "rolling_mean_results": {
+    "high": {
+      "rolling_mean_nominal": {
+        "n": 329,
+        "mean_net_five_day_return": 0.0013878200000741806,
+        "realized_cvar_95_five_day_loss": 0.06948128842849259,
+        "realized_mean_minus_0p5_cvar_95": -0.033352824214172114,
+        "mean_l1_turnover": 0.04558498679966039,
+        "mean_concentration_hhi": 0.39717129029953635
+      },
+      "rolling_mean_fixed_grid_3": {
+        "n": 329,
+        "mean_net_five_day_return": 0.0018447057264733958,
+        "realized_cvar_95_five_day_loss": 0.07131328737189771,
+        "realized_mean_minus_0p5_cvar_95": -0.03381193795947546,
+        "mean_l1_turnover": 0.017644130515074664,
+        "mean_concentration_hhi": 0.13057178949074538
+      },
+      "rolling_mean_adaptive_grid_3": {
+        "n": 329,
+        "mean_net_five_day_return": 0.001943947954442447,
+        "realized_cvar_95_five_day_loss": 0.07254340490585218,
+        "realized_mean_minus_0p5_cvar_95": -0.03432775449848364,
+        "mean_l1_turnover": 0.022789221882882134,
+        "mean_concentration_hhi": 0.12154094308341828
+      },
+      "rolling_mean_cap_control": {
+        "n": 329,
+        "mean_net_five_day_return": 0.0020012910254716596,
+        "realized_cvar_95_five_day_loss": 0.07106356864867347,
+        "realized_mean_minus_0p5_cvar_95": -0.03353049329886507,
+        "mean_l1_turnover": 0.02603481972761475,
+        "mean_concentration_hhi": 0.1398380149110952
+      },
+      "rolling_mean_turnover_control": {
+        "n": 329,
+        "mean_net_five_day_return": 0.0012647358673748763,
+        "realized_cvar_95_five_day_loss": 0.07023746796892143,
+        "realized_mean_minus_0p5_cvar_95": -0.03385399811708584,
+        "mean_l1_turnover": 0.01316331212308161,
+        "mean_concentration_hhi": 0.25789136654755135
+      }
+    },
+    "low": {
+      "rolling_mean_nominal": {
+        "n": 223,
+        "mean_net_five_day_return": 0.0015153636860523387,
+        "realized_cvar_95_five_day_loss": 0.027772829771835022,
+        "realized_mean_minus_0p5_cvar_95": -0.012371051199865172,
+        "mean_l1_turnover": 0.018732622467552917,
+        "mean_concentration_hhi": 0.42871250010219547
+      },
+      "rolling_mean_fixed_grid_3": {
+        "n": 223,
+        "mean_net_five_day_return": 0.0021693758761460744,
+        "realized_cvar_95_five_day_loss": 0.029354794548406105,
+        "realized_mean_minus_0p5_cvar_95": -0.012508021398056977,
+        "mean_l1_turnover": 0.007112299578210277,
+        "mean_concentration_hhi": 0.13532278752827118
+      },
+      "rolling_mean_adaptive_grid_3": {
+        "n": 223,
+        "mean_net_five_day_return": 0.0021099648833833623,
+        "realized_cvar_95_five_day_loss": 0.02934853559942106,
+        "realized_mean_minus_0p5_cvar_95": -0.012564302916327168,
+        "mean_l1_turnover": 0.015721613599387185,
+        "mean_concentration_hhi": 0.14430032136625429
+      },
+      "rolling_mean_cap_control": {
+        "n": 223,
+        "mean_net_five_day_return": 0.0023109740803814597,
+        "realized_cvar_95_five_day_loss": 0.030627344600645923,
+        "realized_mean_minus_0p5_cvar_95": -0.013002698219941503,
+        "mean_l1_turnover": 0.013911266062592865,
+        "mean_concentration_hhi": 0.14073104389825228
+      },
+      "rolling_mean_turnover_control": {
+        "n": 223,
+        "mean_net_five_day_return": 0.002027260922785451,
+        "realized_cvar_95_five_day_loss": 0.027605928494412263,
+        "realized_mean_minus_0p5_cvar_95": -0.01177570332442068,
+        "mean_l1_turnover": 0.01253757885503988,
+        "mean_concentration_hhi": 0.2558522205139915
+      }
+    }
+  }
+}

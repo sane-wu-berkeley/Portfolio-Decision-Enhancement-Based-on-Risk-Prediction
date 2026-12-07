@@ -1,0 +1,617 @@
+{
+  "scope": "Exploratory decision-relevant forecast-error diagnostics on 552 common test decisions",
+  "date_groups": {
+    "realized_cross_industry_dispersion": {
+      "cutoffs": [
+        0.011392232572661674,
+        0.022102717403669543
+      ],
+      "models": {
+        "rolling_mean": {
+          "low": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.0,
+            "paired_calendar_block_95pct_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "high": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.0,
+            "paired_calendar_block_95pct_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "ridge": {
+          "low": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": -0.0001649160629761134,
+            "paired_calendar_block_95pct_interval": [
+              -0.00037267382525208326,
+              3.752302855831247e-05
+            ]
+          },
+          "high": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.00027400983791791834,
+            "paired_calendar_block_95pct_interval": [
+              -0.00010109272176737083,
+              0.0006620261510292143
+            ]
+          }
+        },
+        "random_forest": {
+          "low": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": -0.0010401668537684372,
+            "paired_calendar_block_95pct_interval": [
+              -0.0015313681174471414,
+              -0.0005470288983402183
+            ]
+          },
+          "high": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": -0.0005790987422417606,
+            "paired_calendar_block_95pct_interval": [
+              -0.0014754486341374087,
+              0.00033197029278739275
+            ]
+          }
+        },
+        "mlp": {
+          "low": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": -0.00020066738768135514,
+            "paired_calendar_block_95pct_interval": [
+              -0.00041354779212851497,
+              4.037617269043772e-06
+            ]
+          },
+          "high": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.0001841306649722121,
+            "paired_calendar_block_95pct_interval": [
+              -0.0002072757383902371,
+              0.0005952825028761837
+            ]
+          }
+        },
+        "ml_average": {
+          "low": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": -0.00036557496810790707,
+            "paired_calendar_block_95pct_interval": [
+              -0.0006436794236516781,
+              -8.279612771295772e-05
+            ]
+          },
+          "high": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 6.778514283209082e-05,
+            "paired_calendar_block_95pct_interval": [
+              -0.0004611349613910399,
+              0.0006179082180601323
+            ]
+          }
+        },
+        "ml_shrunk": {
+          "low": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.0,
+            "paired_calendar_block_95pct_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "high": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.0,
+            "paired_calendar_block_95pct_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "rolling_nominal_loss": {
+      "cutoffs": [
+        -0.011628971347441175,
+        0.0068288562282365906
+      ],
+      "models": {
+        "rolling_mean": {
+          "low": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.0,
+            "paired_calendar_block_95pct_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "high": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.0,
+            "paired_calendar_block_95pct_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "ridge": {
+          "low": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.0009865938258220833,
+            "paired_calendar_block_95pct_interval": [
+              0.00026183819364944524,
+              0.0018785385150036484
+            ]
+          },
+          "high": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": -0.0006169138290024683,
+            "paired_calendar_block_95pct_interval": [
+              -0.0013642207112858316,
+              -2.9401235304597396e-05
+            ]
+          }
+        },
+        "random_forest": {
+          "low": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.00039782935557674447,
+            "paired_calendar_block_95pct_interval": [
+              -0.0003419682376899653,
+              0.001174556363738259
+            ]
+          },
+          "high": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": -0.0009449656246287955,
+            "paired_calendar_block_95pct_interval": [
+              -0.001722440791479464,
+              -0.0001498498255510798
+            ]
+          }
+        },
+        "mlp": {
+          "low": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.000795709617186697,
+            "paired_calendar_block_95pct_interval": [
+              0.0001743359935436675,
+              0.001465261330215385
+            ]
+          },
+          "high": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": -0.00044670574203251116,
+            "paired_calendar_block_95pct_interval": [
+              -0.0009783457761300385,
+              1.5211106527006472e-05
+            ]
+          }
+        },
+        "ml_average": {
+          "low": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.0008636513155186261,
+            "paired_calendar_block_95pct_interval": [
+              0.0002254013740124992,
+              0.001593879065445587
+            ]
+          },
+          "high": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": -0.0006114548919790384,
+            "paired_calendar_block_95pct_interval": [
+              -0.0012605064545046143,
+              -4.8222755422979176e-05
+            ]
+          }
+        },
+        "ml_shrunk": {
+          "low": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.0,
+            "paired_calendar_block_95pct_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "high": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.0,
+            "paired_calendar_block_95pct_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "rolling_nominal_turnover": {
+      "cutoffs": [
+        0.002602475987596128,
+        0.01866958066269036
+      ],
+      "models": {
+        "rolling_mean": {
+          "low": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.0,
+            "paired_calendar_block_95pct_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "high": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.0,
+            "paired_calendar_block_95pct_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "ridge": {
+          "low": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": -0.00011161605757157717,
+            "paired_calendar_block_95pct_interval": [
+              -0.0004369161348261752,
+              0.00027312910439319
+            ]
+          },
+          "high": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 9.359988194798572e-05,
+            "paired_calendar_block_95pct_interval": [
+              -0.0003893355602497267,
+              0.00046804553669673463
+            ]
+          }
+        },
+        "random_forest": {
+          "low": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": -0.0008018004195585239,
+            "paired_calendar_block_95pct_interval": [
+              -0.0012308693133841148,
+              -0.00034875549386743525
+            ]
+          },
+          "high": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": -0.0001539288237282056,
+            "paired_calendar_block_95pct_interval": [
+              -0.0009649442006624165,
+              0.00045334492933459957
+            ]
+          }
+        },
+        "mlp": {
+          "low": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": -0.00011277235540272996,
+            "paired_calendar_block_95pct_interval": [
+              -0.0004686117811715563,
+              0.0003221239318283038
+            ]
+          },
+          "high": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 6.890800566884422e-05,
+            "paired_calendar_block_95pct_interval": [
+              -0.0004400740214636763,
+              0.0004722473107270712
+            ]
+          }
+        },
+        "ml_average": {
+          "low": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": -0.00023270822120624536,
+            "paired_calendar_block_95pct_interval": [
+              -0.0005962957398559495,
+              0.0002046643521990613
+            ]
+          },
+          "high": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.0001184120866262294,
+            "paired_calendar_block_95pct_interval": [
+              -0.00045095007131102467,
+              0.0005760178836345892
+            ]
+          }
+        },
+        "ml_shrunk": {
+          "low": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.0,
+            "paired_calendar_block_95pct_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "high": {
+            "date_count": 138,
+            "mae_improvement_vs_rolling": 0.0,
+            "paired_calendar_block_95pct_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "prior_error_state": {
+      "cutoffs": null,
+      "models": {
+        "rolling_mean": {
+          "low": {
+            "date_count": 223,
+            "mae_improvement_vs_rolling": 0.0,
+            "paired_calendar_block_95pct_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "high": {
+            "date_count": 329,
+            "mae_improvement_vs_rolling": 0.0,
+            "paired_calendar_block_95pct_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "ridge": {
+          "low": {
+            "date_count": 223,
+            "mae_improvement_vs_rolling": -3.840826838455322e-05,
+            "paired_calendar_block_95pct_interval": [
+              -0.00015064481101946842,
+              6.54715554566451e-05
+            ]
+          },
+          "high": {
+            "date_count": 329,
+            "mae_improvement_vs_rolling": 0.00010640085157883414,
+            "paired_calendar_block_95pct_interval": [
+              -8.699838878482491e-05,
+              0.00030252613945171906
+            ]
+          }
+        },
+        "random_forest": {
+          "low": {
+            "date_count": 223,
+            "mae_improvement_vs_rolling": -0.0005341560159542103,
+            "paired_calendar_block_95pct_interval": [
+              -0.000798266560810559,
+              -0.0002744718432136833
+            ]
+          },
+          "high": {
+            "date_count": 329,
+            "mae_improvement_vs_rolling": -0.000581760084814437,
+            "paired_calendar_block_95pct_interval": [
+              -0.0009110786418019671,
+              -0.0002867530727812768
+            ]
+          }
+        },
+        "mlp": {
+          "low": {
+            "date_count": 223,
+            "mae_improvement_vs_rolling": -4.776925907551685e-05,
+            "paired_calendar_block_95pct_interval": [
+              -0.00015993950631874146,
+              5.777021941384859e-05
+            ]
+          },
+          "high": {
+            "date_count": 329,
+            "mae_improvement_vs_rolling": 8.873767546557037e-05,
+            "paired_calendar_block_95pct_interval": [
+              -0.0001151879529927475,
+              0.0002908199727330085
+            ]
+          }
+        },
+        "ml_average": {
+          "low": {
+            "date_count": 223,
+            "mae_improvement_vs_rolling": -0.0001405247829834026,
+            "paired_calendar_block_95pct_interval": [
+              -0.00028076719172884056,
+              -1.1958659553599351e-06
+            ]
+          },
+          "high": {
+            "date_count": 329,
+            "mae_improvement_vs_rolling": 1.0924423636258725e-05,
+            "paired_calendar_block_95pct_interval": [
+              -0.0002049576496687284,
+              0.0002188999698175646
+            ]
+          }
+        },
+        "ml_shrunk": {
+          "low": {
+            "date_count": 223,
+            "mae_improvement_vs_rolling": 0.0,
+            "paired_calendar_block_95pct_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "high": {
+            "date_count": 329,
+            "mae_improvement_vs_rolling": 0.0,
+            "paired_calendar_block_95pct_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "industry_groups": {
+    "low_training_volatility": {
+      "industries": [
+        "NoDur",
+        "Manuf",
+        "Shops",
+        "Hlth",
+        "Utils"
+      ],
+      "models": {
+        "rolling_mean": {
+          "mae_improvement_vs_rolling": 0.0,
+          "paired_calendar_block_95pct_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "ridge": {
+          "mae_improvement_vs_rolling": 6.352032740330162e-05,
+          "paired_calendar_block_95pct_interval": [
+            -5.363683657572321e-05,
+            0.00020150424183667127
+          ]
+        },
+        "random_forest": {
+          "mae_improvement_vs_rolling": -0.00031290697557970106,
+          "paired_calendar_block_95pct_interval": [
+            -0.0005049910084826764,
+            -9.749291721078849e-05
+          ]
+        },
+        "mlp": {
+          "mae_improvement_vs_rolling": 5.5697950599315625e-05,
+          "paired_calendar_block_95pct_interval": [
+            -6.615052512433556e-05,
+            0.0001933866489558548
+          ]
+        },
+        "ml_average": {
+          "mae_improvement_vs_rolling": 3.0937698335080496e-05,
+          "paired_calendar_block_95pct_interval": [
+            -9.732289516620771e-05,
+            0.00017211129578506974
+          ]
+        },
+        "ml_shrunk": {
+          "mae_improvement_vs_rolling": 0.0,
+          "paired_calendar_block_95pct_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "high_training_volatility": {
+      "industries": [
+        "Durbl",
+        "Enrgy",
+        "HiTec",
+        "Telcm",
+        "Other"
+      ],
+      "models": {
+        "rolling_mean": {
+          "mae_improvement_vs_rolling": 0.0,
+          "paired_calendar_block_95pct_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "ridge": {
+          "mae_improvement_vs_rolling": 3.227980418974567e-05,
+          "paired_calendar_block_95pct_interval": [
+            -0.00013205266632704914,
+            0.0001862602575023087
+          ]
+        },
+        "random_forest": {
+          "mae_improvement_vs_rolling": -0.0008121504862381928,
+          "paired_calendar_block_95pct_interval": [
+            -0.0012029920418989686,
+            -0.000499105867669411
+          ]
+        },
+        "mlp": {
+          "mae_improvement_vs_rolling": 1.1483753945366947e-05,
+          "paired_calendar_block_95pct_interval": [
+            -0.00015979897036085122,
+            0.0001685421370174947
+          ]
+        },
+        "ml_average": {
+          "mae_improvement_vs_rolling": -0.00013145542017917346,
+          "paired_calendar_block_95pct_interval": [
+            -0.00034267207332149577,
+            3.976063729631731e-05
+          ]
+        },
+        "ml_shrunk": {
+          "mae_improvement_vs_rolling": 0.0,
+          "paired_calendar_block_95pct_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "industry_training_volatility_order": [
+    [
+      0.021050290567114167,
+      "NoDur"
+    ],
+    [
+      0.025435057140470965,
+      "Hlth"
+    ],
+    [
+      0.028430874214622256,
+      "Utils"
+    ],
+    [
+      0.029543825252505457,
+      "Manuf"
+    ],
+    [
+      0.02999358314830113,
+      "Shops"
+    ],
+    [
+      0.03445607373945608,
+      "Telcm"
+    ],
+    [
+      0.03590396153553136,
+      "Other"
+    ],
+    [
+      0.036225386947682174,
+      "Enrgy"
+    ],
+    [
+      0.042028225264139664,
+      "Durbl"
+    ],
+    [
+      0.04296862253607115,
+      "HiTec"
+    ]
+  ],
+  "cautions": "Realized return dispersion and tail losses are ex-post descriptive groups, not decision-time signals. Rolling-policy turnover is measured at execution. Group analyses and unadjusted intervals were explored after test inspection."
+}

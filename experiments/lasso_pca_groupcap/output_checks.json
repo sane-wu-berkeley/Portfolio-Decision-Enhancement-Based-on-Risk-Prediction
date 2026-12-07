@@ -1,0 +1,20 @@
+{
+  "validation": {
+    "forecast_rows": 12520,
+    "matched_decision_dates": 150,
+    "group_decision_rows": 300,
+    "constraint_violations": 0
+  },
+  "test": {
+    "forecast_rows": 27600,
+    "matched_decision_dates": 552,
+    "group_decision_rows": 1104,
+    "constraint_violations": 0
+  },
+  "holdout": {
+    "forecast_rows": 1810,
+    "matched_decision_dates": 37,
+    "group_decision_rows": 74,
+    "constraint_violations": 0
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "purpose": "Choose one Wasserstein radius from rolling-mean validation decisions only, then apply it to all frozen test predictors",
+  "unchanged_test_setting_source": "config/decision_diagnostic.json",
+  "residual_warmup": "2010-2011 validation forecasts; begin calibration only after 500 fully completed residual vectors exist",
+  "calibration_period": "first eligible date in 2012 through last eligible date in 2014",
+  "decision_grid": "every fifth eligible calibration decision date, nonoverlapping five-day holdings",
+  "radius_scale": "median Euclidean norm of latest 252 completed rolling-mean residual vectors at first calibration decision",
+  "fixed_radius_scale_multipliers": [0.0, 0.01, 0.02, 0.05, 0.1],
+  "adaptive_radius_rule": "epsilon_t = epsilon_0 * clip(mean(latest 20 residual norms) / max(median(latest 252 residual norms), 1e-8), 0.5, 2)",
+  "selection": "Select epsilon_0 by highest realized mean net five-day return minus 0.5 times realized CVaR_0.95 of net five-day loss on rolling-mean validation holdings; break ties toward smaller radius",
+  "fixed_risk_aversion": 0.5,
+  "fixed_cvar_confidence": 0.95,
+  "fixed_transaction_cost_per_absolute_weight_traded": 0.001,
+  "max_joint_residual_vectors": 500,
+  "common_residual_source": "rolling-mean out-of-sample residual vectors completed by each decision close"
+}

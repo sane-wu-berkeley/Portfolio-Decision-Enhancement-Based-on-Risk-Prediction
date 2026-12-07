@@ -1,0 +1,52 @@
+Ridge selection 1/60
+Ridge selection 13/60
+Ridge selection 25/60
+Ridge selection 37/60
+Ridge selection 49/60
+Validation models 1/60
+Validation models 13/60
+Validation models 25/60
+Validation models 37/60
+Validation models 49/60
+{
+  "frozen_params": {
+    "ridge_alpha": 10.0,
+    "lasso_alpha": 0.01,
+    "pca_components": 3,
+    "kmeans_k": 3,
+    "dro_radius": 0.0001,
+    "scenario_count": 500,
+    "asset_cap": 0.15,
+    "cvar_alpha": 0.95,
+    "base_cost": 0.001,
+    "fixed_gradient_boosting": {
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 80,
+      "l2_regularization": 10
+    },
+    "fixed_mlp": {
+      "hidden_layer_sizes": [
+        16
+      ],
+      "alpha": 10,
+      "max_iter": 120,
+      "early_stopping": true
+    },
+    "selection_input_max_date": "2014-12-31",
+    "selection_inputs_sha256": {
+      "train_validation_returns.csv": "0d64b5b80b2f298136801c2a1ccf7db21b1c69408e469ce02e8eb0b42101e479",
+      "train_validation_vix.csv": "2c31070a3f41ffe5930f79432c02b4f9b8f68de1d2a87a0184a7b0546c9ba544"
+    },
+    "selection_note": "Ridge/PCA/radius chosen on validation, LASSO/K chosen on 2000-2009. Nonlinear settings mirror earlier pilot and are not historically pristine."
+  },
+  "validation_mae": {
+    "trailing_5d": 0.003728596505773073,
+    "ridge": 0.0028890178463456912,
+    "gradient_boosting": 0.0032510685563887183,
+    "mlp": 0.0029330285114314908,
+    "lasso": 0.002927209359981253,
+    "pca2": 0.002927402892011866,
+    "pca3": 0.002914159460468037
+  }
+}

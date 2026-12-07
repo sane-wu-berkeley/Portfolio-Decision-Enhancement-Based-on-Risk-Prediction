@@ -1,0 +1,50 @@
+combined_2015_2026 cost=0.0: 1/590
+combined_2015_2026 cost=0.0: 101/590
+combined_2015_2026 cost=0.0: 201/590
+combined_2015_2026 cost=0.0: 301/590
+combined_2015_2026 cost=0.0: 401/590
+combined_2015_2026 cost=0.0: 501/590
+combined_2015_2026 cost=0.0: 590/590
+combined_2015_2026 cost=0.0005: 1/590
+combined_2015_2026 cost=0.0005: 101/590
+combined_2015_2026 cost=0.0005: 201/590
+combined_2015_2026 cost=0.0005: 301/590
+combined_2015_2026 cost=0.0005: 401/590
+combined_2015_2026 cost=0.0005: 501/590
+combined_2015_2026 cost=0.0005: 590/590
+combined_2015_2026 cost=0.0025: 1/590
+combined_2015_2026 cost=0.0025: 101/590
+combined_2015_2026 cost=0.0025: 201/590
+combined_2015_2026 cost=0.0025: 301/590
+combined_2015_2026 cost=0.0025: 401/590
+combined_2015_2026 cost=0.0025: 501/590
+combined_2015_2026 cost=0.0025: 590/590
+{
+  "lasso_minus_ridge": {
+    "estimate": -9.563184863474863e-05,
+    "lower_95": -0.00033610653831622447,
+    "upper_95": 3.707156274684278e-05,
+    "excludes_zero": false
+  },
+  "nominal_minus_dro": {
+    "wealth_difference": {
+      "estimate": 0.027254424321301762,
+      "lower_95": -0.010381130926398053,
+      "upper_95": 0.0993397495098285,
+      "excludes_zero": false
+    },
+    "cvar_difference": {
+      "estimate": 5.714417400284888e-06,
+      "lower_95": -9.900232974910072e-05,
+      "upper_95": 7.771931232747102e-05,
+      "excludes_zero": false
+    }
+  },
+  "group_cap": {
+    "label": "exploratory variable-cap policy",
+    "requested_cap": 0.4,
+    "relaxations": 410,
+    "decisions": 590,
+    "maximum_effective_cap": 0.7000000999999999
+  }
+}

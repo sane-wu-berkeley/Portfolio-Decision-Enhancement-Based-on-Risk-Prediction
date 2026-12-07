@@ -1,0 +1,72 @@
+% Compile with Tectonic or pdfLaTeX. Two-page, black-and-white course proposal.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,tabularx,titlesec}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{0.45em}{}
+\pagestyle{plain}
+\begin{document}
+\fontsize{12}{14}\selectfont
+\textbf{INDENG 242A Team 5 Revised Project Proposal}\\
+\textbf{Can Better Risk Forecasts Improve Robust Industry Portfolios?}\\
+Team 5: Sane Wu, Cia Chen, Yiyang Luo, Cynthia Cui, Chern Hui Er
+
+\section{Project Overview}
+Our initial project forecast five-day industry returns, but a rolling mean remained the strongest test predictor and validation selected a zero radius for the original distributionally robust optimization (DRO) rule. We retain the ten-industry portfolio decision and ask whether near-term \emph{risk} forecasts improve realized downside outcomes. Intended users are research portfolio managers choosing long-only industry weights. Expected-return inputs will be common across methods, isolating the roles of risk forecasts and allocation rules.
+
+\section{Data Access and Feasibility Check}
+Kenneth French's Data Library [1] provides ten value-weighted industry return series and daily risk-free rates. Our audited local file contains 6,539 observations per industry for 2000--2025. We will add daily closing VIX [2], align trading dates, audit missing values, and freeze the data vintage. Features through decision close $t$ include trailing 5/20/60-day volatility, downside returns, market volatility, and VIX level and change. We assume execution at close $t+1$; earned returns are $t+2,\ldots,t+6$.
+
+The industry series are research portfolios rather than traded instruments. Trading costs are assumed, and VIX measures broad-market rather than industry-specific risk. We will not claim live profitability.
+
+\section{Models and Evaluation Framework}
+For industry $i$, our primary target is the realized root-mean-square daily return over the earned holding period,
+\[
+v_{i,t}=\left(\frac{1}{5}\sum_{h=2}^{6}r_{i,t+h}^{2}\right)^{1/2}.
+\]
+We will compare trailing-five-day volatility with three model types using the same information: a regularized heterogeneous autoregressive (HAR-style) Ridge model [3], gradient-boosted trees, and a small multilayer perceptron. We will evaluate volatility MAE and QLIKE, risk calibration, stability by year, and matched portfolio decisions. High-volatility event detection is secondary, with its threshold set on training data.
+
+Initial training uses 2000--2009; validation uses 2010--2014. Walk-forward refits use trailing five-year windows, completed labels, and training-only preprocessing; overlapping labels are purged at split boundaries. Because 2015--2025 was inspected in earlier work, revised-model results there are exploratory. We will freeze the design before checking newly retrieved 2026 data and acknowledge its short horizon. Validation, not test outcomes, selects the model.
+
+\newpage
+\section{Decision Scenarios and Sensitivity Analysis}
+Each risk model will scale historical \emph{joint} industry-return shocks into scenarios; whole vectors retain cross-industry dependence. A common rolling-mean return forecast supplies their location. Completed historical windows define empirical distribution $\widehat P_t$. We solve
+\[
+\min_{w\in\Delta}\left\{
+\sup_{W_1(Q,\widehat P_t)\leq\varepsilon}
+\operatorname{CVaR}_{0.95,Q}(-w^{\top}R)
++\kappa\lVert w-w_t^-\rVert_1\right\},
+\]
+where $\Delta=\{w\geq0:\mathbf{1}^{\top}w=1\}$ excludes short selling and leverage. Also, $w_t^-$ is the drifted pre-trade portfolio, $\kappa$ is proportional cost, and $\varepsilon$ is a validation-selected Wasserstein radius [4]. Zero radius gives nominal CVaR. We will compare equal weights, inverse-volatility weights, nominal CVaR, DRO, and a direct weight cap under matched conditions. The cap tests whether apparent DRO gains merely reflect diversification.
+
+Backtests use next-close execution, five-day holdings, weight drift, and observed returns. We will report net wealth, volatility, CVaR, drawdown, turnover, and paired block-bootstrap differences. Sensitivity checks vary radius, CVaR level (0.90/0.95), lookback, and assumed costs of 0/5/10/25 basis points per unit traded. Negative results will be reported.
+
+\section{Prototype Concepts and User Interactions}
+A local dashboard will expose the predictor, allocation rule, radius, tail level, and costs; it will show forecasts, weights, realized outcomes, turnover, and matched baselines.
+
+\section{Project Work Plan}
+\begin{tabularx}{\linewidth}{@{}p{0.29\linewidth}X@{}}
+\toprule
+\textbf{Phase} & \textbf{Deliverable}\\\midrule
+Data and target audit & Frozen industry/VIX merge, causal features, and label-timing checks.\\
+Prediction & Three model types, baseline, validation choice, and uncertainty analysis.\\
+Decision analysis & Matched nominal/DRO backtests, controls, and sensitivity results.\\
+Prototype and report & Working interface, reproducible code, demonstration, and final write-up.\\\bottomrule
+\end{tabularx}
+
+Proposed leads are Sane (DRO), Cia (data), Yiyang (models), Cynthia (backtests), and Chern Hui (prototype); all review results. If nonlinear models or DRO add little value, their matched baselines remain the primary finding. We will discuss the change with our TA. Presentations are Dec.~7--11 or Dec.~14--18; the report is due Dec.~18, 2026, at 11:59 p.m. Pacific.
+
+\section{AI Use Statement}
+ChatGPT assisted the revised framing, methodological checks, and LaTeX drafting; ChatGPT and Claude assisted earlier project drafts. The team will verify sources, computations, and conclusions and is responsible for the submitted work.
+
+\textbf{References}\par
+[1] Kenneth R. French, \href{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html}{Data Library}.\quad
+[2] CBOE, \href{https://fred.stlouisfed.org/series/VIXCLS}{VIX via FRED}.\par
+[3] F. Corsi (2009), ``A Simple Approximate Long-Memory Model of Realized Volatility,'' \emph{Journal of Financial Econometrics} 7, 174--196.\par
+[4] P. Mohajerin Esfahani and D. Kuhn (2018), ``Data-Driven Distributionally Robust Optimization Using the Wasserstein Metric,'' \emph{Mathematical Programming} 171, 115--166.
+\end{document}

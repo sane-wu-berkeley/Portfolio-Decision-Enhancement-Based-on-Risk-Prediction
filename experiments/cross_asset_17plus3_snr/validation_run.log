@@ -1,0 +1,20 @@
+Validation monthly refits 12/60
+Validation monthly refits 24/60
+Validation monthly refits 36/60
+Validation monthly refits 48/60
+Validation monthly refits 60/60
+{
+  "radius": 0.00025,
+  "lasso_alpha": 0.03,
+  "validation_rows": 25040,
+  "support_months": {
+    "asset_log_rms_5": 60,
+    "asset_log_rms_20": 60,
+    "asset_log_rms_60": 60,
+    "asset_mean_20": 60,
+    "log_vix_change": 60,
+    "asset_indicator_Cash1Y": 60,
+    "asset_mean_5": 59,
+    "log_vix": 14
+  }
+}

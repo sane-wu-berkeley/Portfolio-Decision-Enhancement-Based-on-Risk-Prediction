@@ -1,0 +1,81 @@
+validation cost=0.0 cvar=0.9: decision 1/150
+validation cost=0.0 cvar=0.9: decision 101/150
+Completed matrix cell validation 0.9 0.0
+validation cost=0.0005 cvar=0.9: decision 1/150
+validation cost=0.0005 cvar=0.9: decision 101/150
+Completed matrix cell validation 0.9 0.0005
+validation cost=0.001 cvar=0.9: decision 1/150
+validation cost=0.001 cvar=0.9: decision 101/150
+Completed matrix cell validation 0.9 0.001
+validation cost=0.0025 cvar=0.9: decision 1/150
+validation cost=0.0025 cvar=0.9: decision 101/150
+Completed matrix cell validation 0.9 0.0025
+validation cost=0.0 cvar=0.95: decision 1/150
+validation cost=0.0 cvar=0.95: decision 101/150
+Completed matrix cell validation 0.95 0.0
+validation cost=0.0005 cvar=0.95: decision 1/150
+validation cost=0.0005 cvar=0.95: decision 101/150
+Completed matrix cell validation 0.95 0.0005
+validation cost=0.001 cvar=0.95: decision 1/150
+validation cost=0.001 cvar=0.95: decision 101/150
+Completed matrix cell validation 0.95 0.001
+validation cost=0.0025 cvar=0.95: decision 1/150
+validation cost=0.0025 cvar=0.95: decision 101/150
+Completed matrix cell validation 0.95 0.0025
+test cost=0.0 cvar=0.9: decision 1/552
+test cost=0.0 cvar=0.9: decision 101/552
+test cost=0.0 cvar=0.9: decision 201/552
+test cost=0.0 cvar=0.9: decision 301/552
+test cost=0.0 cvar=0.9: decision 401/552
+test cost=0.0 cvar=0.9: decision 501/552
+Completed matrix cell test 0.9 0.0
+test cost=0.0005 cvar=0.9: decision 1/552
+test cost=0.0005 cvar=0.9: decision 101/552
+test cost=0.0005 cvar=0.9: decision 201/552
+test cost=0.0005 cvar=0.9: decision 301/552
+test cost=0.0005 cvar=0.9: decision 401/552
+test cost=0.0005 cvar=0.9: decision 501/552
+Completed matrix cell test 0.9 0.0005
+test cost=0.001 cvar=0.9: decision 1/552
+test cost=0.001 cvar=0.9: decision 101/552
+test cost=0.001 cvar=0.9: decision 201/552
+test cost=0.001 cvar=0.9: decision 301/552
+test cost=0.001 cvar=0.9: decision 401/552
+test cost=0.001 cvar=0.9: decision 501/552
+Completed matrix cell test 0.9 0.001
+test cost=0.0025 cvar=0.9: decision 1/552
+test cost=0.0025 cvar=0.9: decision 101/552
+test cost=0.0025 cvar=0.9: decision 201/552
+test cost=0.0025 cvar=0.9: decision 301/552
+test cost=0.0025 cvar=0.9: decision 401/552
+test cost=0.0025 cvar=0.9: decision 501/552
+Completed matrix cell test 0.9 0.0025
+test cost=0.0 cvar=0.95: decision 1/552
+test cost=0.0 cvar=0.95: decision 101/552
+test cost=0.0 cvar=0.95: decision 201/552
+test cost=0.0 cvar=0.95: decision 301/552
+test cost=0.0 cvar=0.95: decision 401/552
+test cost=0.0 cvar=0.95: decision 501/552
+Completed matrix cell test 0.95 0.0
+test cost=0.0005 cvar=0.95: decision 1/552
+test cost=0.0005 cvar=0.95: decision 101/552
+test cost=0.0005 cvar=0.95: decision 201/552
+test cost=0.0005 cvar=0.95: decision 301/552
+test cost=0.0005 cvar=0.95: decision 401/552
+test cost=0.0005 cvar=0.95: decision 501/552
+Completed matrix cell test 0.95 0.0005
+test cost=0.001 cvar=0.95: decision 1/552
+test cost=0.001 cvar=0.95: decision 101/552
+test cost=0.001 cvar=0.95: decision 201/552
+test cost=0.001 cvar=0.95: decision 301/552
+test cost=0.001 cvar=0.95: decision 401/552
+test cost=0.001 cvar=0.95: decision 501/552
+Completed matrix cell test 0.95 0.001
+test cost=0.0025 cvar=0.95: decision 1/552
+test cost=0.0025 cvar=0.95: decision 101/552
+test cost=0.0025 cvar=0.95: decision 201/552
+test cost=0.0025 cvar=0.95: decision 301/552
+test cost=0.0025 cvar=0.95: decision 401/552
+test cost=0.0025 cvar=0.95: decision 501/552
+Completed matrix cell test 0.95 0.0025
+Matrix complete; original frozen files unchanged

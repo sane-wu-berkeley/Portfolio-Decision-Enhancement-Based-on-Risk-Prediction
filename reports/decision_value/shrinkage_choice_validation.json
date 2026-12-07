@@ -1,0 +1,80 @@
+{
+  "pure_ml_definition": "equal arithmetic average of Ridge, forest, and MLP forecasts",
+  "combined_forecast": "(1-shrinkage_weight)*rolling_mean + shrinkage_weight*pure_ml",
+  "candidate_weights": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "selection_period": "2012-2014, 150 nonoverlapping validation holdings",
+  "selection_policy": "nominal mean-CVaR, cost=0.001, confidence=0.95, risk_aversion=0.5",
+  "selection_metric": "realized mean net five-day return minus 0.5 times realized CVaR_0.95 loss",
+  "candidate_metrics": {
+    "0.0": {
+      "net_wealth": 1.6436689430886602,
+      "excess_return_sharpe_annualized": 1.578214417763334,
+      "realized_cvar_loss": 0.03026689255585098,
+      "maximum_drawdown": -0.0676145238604352,
+      "mean_l1_turnover": 0.03839788046046562,
+      "mean_net_five_day_return": 0.0034368987607902137,
+      "mean_minus_lambda_cvar_utility": -0.011696547517135277,
+      "holdings": 150
+    },
+    "0.25": {
+      "net_wealth": 1.62305986698395,
+      "excess_return_sharpe_annualized": 1.5497225211653012,
+      "realized_cvar_loss": 0.030515574568787576,
+      "maximum_drawdown": -0.07277230178760163,
+      "mean_l1_turnover": 0.04503740189052453,
+      "mean_net_five_day_return": 0.0033508169445837493,
+      "mean_minus_lambda_cvar_utility": -0.011906970339810039,
+      "holdings": 150
+    },
+    "0.5": {
+      "net_wealth": 1.5977623682473594,
+      "excess_return_sharpe_annualized": 1.4876417481819493,
+      "realized_cvar_loss": 0.030156767777775595,
+      "maximum_drawdown": -0.07171509146066757,
+      "mean_l1_turnover": 0.08400168927859547,
+      "mean_net_five_day_return": 0.003247863421566891,
+      "mean_minus_lambda_cvar_utility": -0.011830520467320907,
+      "holdings": 150
+    },
+    "0.75": {
+      "net_wealth": 1.6057027969027722,
+      "excess_return_sharpe_annualized": 1.4797293301725107,
+      "realized_cvar_loss": 0.03007265554463623,
+      "maximum_drawdown": -0.07055418949690684,
+      "mean_l1_turnover": 0.13797474116483432,
+      "mean_net_five_day_return": 0.003284957365959947,
+      "mean_minus_lambda_cvar_utility": -0.011751370406358166,
+      "holdings": 150
+    },
+    "1.0": {
+      "net_wealth": 1.5770055713210294,
+      "excess_return_sharpe_annualized": 1.3800600840301838,
+      "realized_cvar_loss": 0.03334404224830384,
+      "maximum_drawdown": -0.09745568721358,
+      "mean_l1_turnover": 0.18984511142582655,
+      "mean_net_five_day_return": 0.0031734498782968724,
+      "mean_minus_lambda_cvar_utility": -0.013498571245855047,
+      "holdings": 150
+    }
+  },
+  "selected_shrinkage_weight": 0.0,
+  "original_files_sha256": {
+    "config/frozen_models.json": "c34c6d5efe8fe3516593753814e76df505278b2d15fb6b9fec2405015ab8c416",
+    "config/dro_frozen_choice.json": "4f25cce3f48e5fa7cbde7a36ff024a9006fcffe3a5bba855dc860770f80b1353",
+    "config/controls_frozen_from_validation.json": "d600b64b8a30df5cab1aa3f7f9c83ba933a6d5882fc3bb90619569f2d32cc647",
+    "reports/test_forecast_metrics.json": "f563bc84a2bdd70286f2933b814f3ceddcf6930f6c05d19085c7d9f7f336f342",
+    "reports/dro_test_comparison.json": "3cb70cf24000366d822d1e71b17dee00132f77919c19233bbf45759846c51609",
+    "reports/control_test_comparison.json": "ed1b79d2d418a80f25c6a9a23f3871a15c5fde3ce3bf59af343ec689a1a6e50b",
+    "data/processed/rolling_mean_test_predictions.csv": "e5814969ab4704848ce51fec6d97bb30af03a5ef1048aeaf88c4917135cbb9ec",
+    "data/processed/ridge_test_predictions.csv": "ef4acedc02e8793e14c1b11ae2b794bcadf18121dce0eb9536588c2d61052f01",
+    "data/processed/random_forest_test_predictions.csv": "b6ac2d35d7427050161b934d5dae8d9e293073de2116c5848936849c18f36bbe",
+    "data/processed/mlp_test_predictions.csv": "13403e708aadef2791951ecc3aed195a3c70220436c681ba6b0492432ad924df"
+  },
+  "caution": "Component model configurations were selected on 2010-2014 validation; shrinkage selection reuses validation outcomes and is exploratory."
+}

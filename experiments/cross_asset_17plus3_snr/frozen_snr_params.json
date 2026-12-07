@@ -1,0 +1,50 @@
+{
+  "asset_cap": 0.15,
+  "ridge_alpha": 100.0,
+  "lasso_alpha": 0.03,
+  "pca_components": 2,
+  "dro_radius": 0.00025,
+  "cvar_alpha": 0.95,
+  "base_cost": 0.001,
+  "scenario_count": 500,
+  "asset_count": 20,
+  "assets": [
+    "Food",
+    "Mines",
+    "Oil",
+    "Clths",
+    "Durbl",
+    "Chems",
+    "Cnsum",
+    "Cnstr",
+    "Steel",
+    "FabPr",
+    "Machn",
+    "Cars",
+    "Trans",
+    "Utils",
+    "Rtail",
+    "Finan",
+    "Other",
+    "Cash1Y",
+    "Bond10Y",
+    "Gold"
+  ],
+  "combination_weights": {
+    "ridge": 0.25,
+    "lasso": 0.25,
+    "pca_ridge": 0.25,
+    "mlp": 0.25
+  },
+  "label_smoothing": "Training target is mean of v[t-4],...,v[t]; all five exits <= refit T. Evaluation uses original v[t].",
+  "scaled_features": "Past 5/20-day mean return divided by matching RMS; log VIX level replaced by 20-day log change; existing 5-day log VIX change retained.",
+  "sparse_screen": "LASSO alpha from four expanding time-series folds in 2000-2009; re-fit LASSO within each trailing five-year month, then Ridge on nonzero features.",
+  "radius_selection": "15% cap; baseline Ridge validation utility only; same radius for all methods",
+  "selection_input_max_date": "2014-12-31",
+  "restricted_input_sha256": {
+    "train_validation_returns.csv": "fcd889aa45b854479dce81cf063dd9fd2919b8b3aa6f0c2e18270a309f38966a",
+    "train_validation_vix.csv": "fc082df10d99456c4ce5e6cd9d99a80acc29f0212d6dcc7c725af9f9cdcac130"
+  },
+  "baseline_validation_forecast_sha256": "2ce11df50da6737a5055536bfc5c656eb25b66eef5375705a11f136646515fee",
+  "baseline_frozen_params_sha256": "5b2e24db1046885927926a70cd8ff1670356cd790531c731d741c795e8a4f052"
+}

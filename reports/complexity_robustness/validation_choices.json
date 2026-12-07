@@ -1,0 +1,80 @@
+{
+  "selected_on": "2010-2014 validation only",
+  "ridge_alpha": 1.0,
+  "forest_spec_name": "d3_l50",
+  "forest_spec": {
+    "n_estimators": 40,
+    "max_depth": 3,
+    "min_samples_leaf": 50
+  },
+  "feature_screen": {
+    "ranking_ascending": [
+      {
+        "feature": "momentum_5",
+        "importance": 0.07384192071011389
+      },
+      {
+        "feature": "cross_momentum_5_mean",
+        "importance": 0.08293599457935863
+      },
+      {
+        "feature": "cross_momentum_5_std",
+        "importance": 0.08508717715739705
+      },
+      {
+        "feature": "volatility_20",
+        "importance": 0.10718359127887984
+      },
+      {
+        "feature": "volatility_5",
+        "importance": 0.10850466433967465
+      },
+      {
+        "feature": "momentum_20",
+        "importance": 0.1581351675340059
+      },
+      {
+        "feature": "momentum_60",
+        "importance": 0.17933597861726397
+      },
+      {
+        "feature": "volatility_60",
+        "importance": 0.2049755057833061
+      }
+    ],
+    "dropped": [
+      "momentum_5",
+      "cross_momentum_5_mean"
+    ],
+    "kept": [
+      "volatility_5",
+      "momentum_20",
+      "volatility_20",
+      "momentum_60",
+      "volatility_60",
+      "cross_momentum_5_std"
+    ],
+    "training_only": true,
+    "screen_forest_mean_train_mae": 0.02218769561868896
+  },
+  "mlp_rule": {
+    "solver": "adam",
+    "hidden_layer_sizes": [
+      8
+    ],
+    "alpha": 100.0,
+    "patience": 10,
+    "max_epochs": 100,
+    "monitor_loss": "MSE on chronological last 20 percent of completed training-window labels",
+    "min_delta": 1e-05,
+    "retrain_full_window_for_best_epoch": true
+  },
+  "original_files_sha256": {
+    "config/frozen_models.json": "c34c6d5efe8fe3516593753814e76df505278b2d15fb6b9fec2405015ab8c416",
+    "reports/test_forecast_metrics.json": "f563bc84a2bdd70286f2933b814f3ceddcf6930f6c05d19085c7d9f7f336f342",
+    "data/processed/rolling_mean_test_predictions.csv": "e5814969ab4704848ce51fec6d97bb30af03a5ef1048aeaf88c4917135cbb9ec",
+    "data/processed/ridge_test_predictions.csv": "ef4acedc02e8793e14c1b11ae2b794bcadf18121dce0eb9536588c2d61052f01",
+    "data/processed/random_forest_test_predictions.csv": "b6ac2d35d7427050161b934d5dae8d9e293073de2116c5848936849c18f36bbe",
+    "data/processed/mlp_test_predictions.csv": "13403e708aadef2791951ecc3aed195a3c70220436c681ba6b0492432ad924df"
+  }
+}

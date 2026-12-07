@@ -1,0 +1,77 @@
+{
+  "period": "holdout",
+  "status": "short later-period check, design frozen before evaluation",
+  "data_audit": {
+    "source_rows": 6726,
+    "vix_missing_at_industry_dates_forward_filled": 0,
+    "source_vix_sha256": "2ca6080f7be64148aa2982e7d1f32288f36610f35a50dc7637831fbcb12cda8b",
+    "panel_rows": 66600,
+    "first_date": "2000-01-03",
+    "last_date": "2026-09-30"
+  },
+  "decision_timing": "features through t; execute t+1; earned returns t+2 through t+6",
+  "model_parameters": {
+    "ridge_alpha": 100.0,
+    "hgb_max_iter": 100,
+    "hgb_max_leaf_nodes": 15,
+    "mlp_hidden": 16,
+    "mlp_alpha": 10.0,
+    "mlp_max_iter": 120
+  },
+  "monthly_refits": 9,
+  "training_size_min": 12480,
+  "training_size_max": 12500,
+  "metrics": {
+    "trailing_5d": {
+      "n": 1810,
+      "mae": 0.005061563960260174,
+      "rmse": 0.007033124488462296,
+      "qlike": -7.239951346851711
+    },
+    "ridge": {
+      "n": 1810,
+      "mae": 0.0036889635390335426,
+      "rmse": 0.005126792337279095,
+      "qlike": -7.728204083101831
+    },
+    "gradient_boosting": {
+      "n": 1810,
+      "mae": 0.0038115425515022243,
+      "rmse": 0.005256745787657645,
+      "qlike": -7.673406037905119
+    },
+    "mlp": {
+      "n": 1810,
+      "mae": 0.0036896600212524694,
+      "rmse": 0.005123373505742534,
+      "qlike": -7.727569927860096
+    }
+  },
+  "paired_mae_improvement": {
+    "ridge_vs_trailing_5d": [
+      0.0013726004212266316,
+      0.001054983773560767,
+      0.0017107898068258818
+    ],
+    "gradient_boosting_vs_trailing_5d": [
+      0.0012500214087579492,
+      0.0009546774455261222,
+      0.001518738328164869
+    ],
+    "gradient_boosting_vs_ridge": [
+      -0.00012257901246868228,
+      -0.00024625442498168526,
+      -2.476666362331539e-06
+    ],
+    "mlp_vs_trailing_5d": [
+      0.0013719039390077045,
+      0.0010497758883535246,
+      0.0017156731634121452
+    ],
+    "mlp_vs_ridge": [
+      -6.96482218926983e-07,
+      -2.694985085837163e-05,
+      2.4431214630130502e-05
+    ]
+  }
+}

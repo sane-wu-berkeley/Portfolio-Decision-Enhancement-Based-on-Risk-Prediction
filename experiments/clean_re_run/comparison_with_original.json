@@ -1,0 +1,157 @@
+{
+  "forecast_common_date_comparison": {
+    "historical_2015_2025": {
+      "common_industry_rows": 27600,
+      "new_extra_rows": 60,
+      "trailing_5d": {
+        "old_mae_common": 0.004683281907328443,
+        "new_mae_common": 0.004683281907328443,
+        "exact_prediction_match_fraction": 1.0
+      },
+      "ridge": {
+        "old_mae_common": 0.003727532548398605,
+        "new_mae_common": 0.0037482268307469143,
+        "exact_prediction_match_fraction": 0.0
+      },
+      "gradient_boosting": {
+        "old_mae_common": 0.004050344580386829,
+        "new_mae_common": 0.004075762045795879,
+        "exact_prediction_match_fraction": 0.0
+      },
+      "mlp": {
+        "old_mae_common": 0.003827149728486116,
+        "new_mae_common": 0.0038483804119002003,
+        "exact_prediction_match_fraction": 0.0
+      }
+    },
+    "short_2026": {
+      "common_industry_rows": 1810,
+      "new_extra_rows": 0,
+      "trailing_5d": {
+        "old_mae_common": 0.005061563960260174,
+        "new_mae_common": 0.005061563960260174,
+        "exact_prediction_match_fraction": 1.0
+      },
+      "ridge": {
+        "old_mae_common": 0.003688963539033542,
+        "new_mae_common": 0.0036963405318056813,
+        "exact_prediction_match_fraction": 0.0
+      },
+      "gradient_boosting": {
+        "old_mae_common": 0.0038115425515022243,
+        "new_mae_common": 0.003789228502883863,
+        "exact_prediction_match_fraction": 0.0
+      },
+      "mlp": {
+        "old_mae_common": 0.0036896600212524694,
+        "new_mae_common": 0.003702605076888913,
+        "exact_prediction_match_fraction": 0.0
+      }
+    },
+    "combined_2015_2026": {
+      "common_industry_rows": 29410,
+      "new_extra_rows": 60,
+      "trailing_5d": {
+        "old_mae_common": 0.004706562781718325,
+        "new_mae_common": 0.004706562781718325,
+        "exact_prediction_match_fraction": 1.0
+      },
+      "ridge": {
+        "old_mae_common": 0.0037251588691415236,
+        "new_mae_common": 0.003745033556313605,
+        "exact_prediction_match_fraction": 0.0
+      },
+      "gradient_boosting": {
+        "old_mae_common": 0.0040356478217237505,
+        "new_mae_common": 0.004058127713505137,
+        "exact_prediction_match_fraction": 0.0
+      },
+      "mlp": {
+        "old_mae_common": 0.0038186881042055003,
+        "new_mae_common": 0.0038394088594904613,
+        "exact_prediction_match_fraction": 0.0
+      }
+    }
+  },
+  "prior_policy_comparison": {
+    "historical_2015_2025": {
+      "old_decisions": 552,
+      "new_decisions": 552,
+      "matched_start": true,
+      "policies": {
+        "equal": {
+          "old_wealth": 3.518418980345478,
+          "new_wealth": 3.518418980345478,
+          "old_cvar": 0.06365208674725926,
+          "new_cvar": 0.06365208674725926,
+          "old_turnover": 0.013892239581095478,
+          "new_turnover": 0.013892239581095478
+        },
+        "nominal_trailing": {
+          "old_wealth": 2.789586335964724,
+          "new_wealth": 2.793191828171005,
+          "old_cvar": 0.05999824362248204,
+          "new_cvar": 0.05998946492076059,
+          "old_turnover": 0.4136204836030321,
+          "new_turnover": 0.4128649520039104
+        },
+        "nominal_ridge": {
+          "old_wealth": 3.514254482609885,
+          "new_wealth": 3.501610352394189,
+          "old_cvar": 0.05898608299964019,
+          "new_cvar": 0.05912654554494943,
+          "old_turnover": 0.08668098707951485,
+          "new_turnover": 0.08590113657579244
+        },
+        "dro_ridge": {
+          "old_wealth": 3.498995564325142,
+          "new_wealth": 3.4765901039705973,
+          "old_cvar": 0.05902665576536618,
+          "new_cvar": 0.05911986317100066,
+          "old_turnover": 0.08378411422167167,
+          "new_turnover": 0.08435158753560337
+        }
+      }
+    },
+    "short_2026": {
+      "old_decisions": 37,
+      "new_decisions": 37,
+      "matched_start": true,
+      "policies": {
+        "equal": {
+          "old_wealth": 1.062944835835181,
+          "new_wealth": 1.062944835835181,
+          "old_cvar": 0.018277045901214428,
+          "new_cvar": 0.018277045901214428,
+          "old_turnover": 0.018523977586543085,
+          "new_turnover": 0.018523977586543085
+        },
+        "nominal_trailing": {
+          "old_wealth": 1.036749851654367,
+          "new_wealth": 1.0374620343782404,
+          "old_cvar": 0.020616048718372304,
+          "new_cvar": 0.020935183856642947,
+          "old_turnover": 0.435417061876269,
+          "new_turnover": 0.436285112584872
+        },
+        "nominal_ridge": {
+          "old_wealth": 1.0477352040841321,
+          "new_wealth": 1.0471942665653835,
+          "old_cvar": 0.02162391284269899,
+          "new_cvar": 0.021635516733184812,
+          "old_turnover": 0.06020834752175236,
+          "new_turnover": 0.05929534126265701
+        },
+        "dro_ridge": {
+          "old_wealth": 1.0485153395137945,
+          "new_wealth": 1.0478731803058159,
+          "old_cvar": 0.02162391286522064,
+          "new_cvar": 0.0216355166754455,
+          "old_turnover": 0.05941773699166262,
+          "new_turnover": 0.059749638840018174
+        }
+      }
+    }
+  },
+  "warning": "Earlier 2015-2025 outputs were inspected before this rerun; code isolation cannot restore statistical independence."
+}

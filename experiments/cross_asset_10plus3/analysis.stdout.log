@@ -1,0 +1,27 @@
+{
+  "cap10": {
+    "equal": 3.247,
+    "nominal_ridge": 2.853,
+    "dro_ridge": 2.89
+  },
+  "cap15": {
+    "equal": 3.247,
+    "nominal_ridge": 2.362,
+    "dro_ridge": 2.417
+  },
+  "cap20": {
+    "equal": 3.247,
+    "nominal_ridge": 2.011,
+    "dro_ridge": 2.091
+  },
+  "cap30": {
+    "equal": 3.247,
+    "nominal_ridge": 1.718,
+    "dro_ridge": 1.76
+  },
+  "no_cap": {
+    "equal": 3.247,
+    "nominal_ridge": 1.192,
+    "dro_ridge": 1.231
+  }
+}

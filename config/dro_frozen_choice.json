@@ -1,0 +1,9 @@
+{
+  "selected_epsilon_0": 0.0,
+  "selected_scale_multiplier": 0.0,
+  "selection_source": "2012-2014 rolling-mean validation only",
+  "selection_metric": "Select epsilon_0 by highest realized mean net five-day return minus 0.5 times realized CVaR_0.95 of net five-day loss on rolling-mean validation holdings; break ties toward smaller radius",
+  "unchanged_test_setting_source": "config/decision_diagnostic.json",
+  "adaptive_radius_rule": "epsilon_t = epsilon_0 * clip(mean(latest 20 residual norms) / max(median(latest 252 residual norms), 1e-8), 0.5, 2)",
+  "calibration_report": "reports/dro_validation_calibration.json"
+}

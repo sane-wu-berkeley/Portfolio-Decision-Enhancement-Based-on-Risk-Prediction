@@ -1,0 +1,116 @@
+{
+  "universe": "industry17",
+  "phase": "validation",
+  "source_max": "2014-12-31",
+  "architecture": {
+    "hidden_layer_sizes": [
+      16
+    ],
+    "activation": "relu",
+    "solver": "adam",
+    "alpha": 10.0,
+    "max_iter": 120,
+    "early_stopping": true,
+    "validation_fraction": 0.1,
+    "n_iter_no_change": 8,
+    "random_state": 42,
+    "target": "log_h_day_daily_RMS"
+  },
+  "horizons": {
+    "1": {
+      "dates": 1256,
+      "asset_rows": 21352,
+      "trailing_mae": 0.007641897714499813,
+      "mlp_mae": 0.005742772954508473,
+      "mlp_rmse": 0.00869702920476657
+    },
+    "2": {
+      "dates": 1255,
+      "asset_rows": 21335,
+      "trailing_mae": 0.0060955704154860915,
+      "mlp_mae": 0.0045240840082306595,
+      "mlp_rmse": 0.0065009163651536745
+    },
+    "5": {
+      "dates": 1252,
+      "asset_rows": 21284,
+      "trailing_mae": 0.004207358471154787,
+      "mlp_mae": 0.0032737706240219154,
+      "mlp_rmse": 0.004780376843230282
+    },
+    "10": {
+      "dates": 1247,
+      "asset_rows": 21199,
+      "trailing_mae": 0.0036315436313318432,
+      "mlp_mae": 0.0028783662996719563,
+      "mlp_rmse": 0.004337697951573167
+    },
+    "15": {
+      "dates": 1242,
+      "asset_rows": 21114,
+      "trailing_mae": 0.0034411353745245365,
+      "mlp_mae": 0.002824633963357664,
+      "mlp_rmse": 0.004291223105022779
+    },
+    "20": {
+      "dates": 1237,
+      "asset_rows": 21029,
+      "trailing_mae": 0.0033098190929460314,
+      "mlp_mae": 0.0028197631447660376,
+      "mlp_rmse": 0.004232955325355345
+    },
+    "30": {
+      "dates": 1227,
+      "asset_rows": 20859,
+      "trailing_mae": 0.003143062926257598,
+      "mlp_mae": 0.0028763930733033457,
+      "mlp_rmse": 0.004203759310176285
+    }
+  },
+  "windows": {
+    "3": {
+      "dates": 1252,
+      "asset_rows": 21284,
+      "trailing_mae": 0.004207358471154787,
+      "mlp_mae": 0.0033148368449487818,
+      "mlp_rmse": 0.004836308502003914
+    },
+    "5": {
+      "dates": 1252,
+      "asset_rows": 21284,
+      "trailing_mae": 0.004207358471154787,
+      "mlp_mae": 0.0032737706240219154,
+      "mlp_rmse": 0.004780376843230282
+    },
+    "10": {
+      "dates": 1252,
+      "asset_rows": 21284,
+      "trailing_mae": 0.004207358471154787,
+      "mlp_mae": 0.003267707247128938,
+      "mlp_rmse": 0.004798522832049462
+    }
+  },
+  "blocks": {
+    "2000-2004": {
+      "dates": 252,
+      "asset_rows": 4284,
+      "trailing_mae": 0.003207940652186513,
+      "mlp_mae": 0.0024939495595454877,
+      "mlp_rmse": 0.0033228365438046654
+    },
+    "2005-2009": {
+      "dates": 252,
+      "asset_rows": 4284,
+      "trailing_mae": 0.00581916586992865,
+      "mlp_mae": 0.00495996941472934,
+      "mlp_rmse": 0.006976712767283692
+    },
+    "2010-2014": {
+      "dates": 246,
+      "asset_rows": 4182,
+      "trailing_mae": 0.003366675180541128,
+      "mlp_mae": 0.002678255917806039,
+      "mlp_rmse": 0.0035976255290993287
+    }
+  }
+}

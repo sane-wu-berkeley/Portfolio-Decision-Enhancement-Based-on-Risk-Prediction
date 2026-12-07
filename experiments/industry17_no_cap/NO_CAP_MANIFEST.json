@@ -1,0 +1,11 @@
+{
+  "design": "matched 17-industry no-cap sensitivity",
+  "asset_cap": null,
+  "cluster_cap": null,
+  "shorting": false,
+  "full_investment": true,
+  "changed_parameter": "remove all portfolio upper-weight bounds",
+  "parent_frozen_params_sha256": "28fec1a8b7a38b3b6c2d48f88ad696446afaeefb272166748a5782a95c76cf22",
+  "parent_test_forecasts_sha256": "00b663c23ca132c5fc310bb10f1d17d8d90abb221c8fac6fe3caa962f7813b68",
+  "radius_note": "0.00025 DRO radius inherited from validation under 20% cap; not reselected"
+}

@@ -1,0 +1,14 @@
+Historical clustering 100/627
+Historical clustering 200/627
+Historical clustering 300/627
+Historical clustering 400/627
+Historical clustering 500/627
+Historical clustering 600/627
+Historical clustering 627/627
+{
+  "weight_each": 0.058823529411764705,
+  "decisions": 590,
+  "wealth": 3.8435901565128923,
+  "cluster_relaxations": 590,
+  "max_effective_cluster_cap": 0.7058823529411765
+}

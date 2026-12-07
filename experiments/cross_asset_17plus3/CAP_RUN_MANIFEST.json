@@ -1,0 +1,25 @@
+{
+  "forecast_input_sha256": {
+    "validation_forecasts.csv": "2ce11df50da6737a5055536bfc5c656eb25b66eef5375705a11f136646515fee",
+    "test_forecasts.csv": "0e697c907e43c533f94100703937ac17296655a68a72039dd89a55026de9317a"
+  },
+  "caps": {
+    "cap10": 0.1,
+    "cap15": 0.15,
+    "cap20": 0.2,
+    "cap30": 0.3,
+    "no_cap": null
+  },
+  "base_cost": 0.001,
+  "cost_grid": [
+    0,
+    0.0005,
+    0.001,
+    0.0025
+  ],
+  "radius_selected_at_cap": 0.2,
+  "selected_radius": 0.0,
+  "common_dates": true,
+  "no_cap_group_constraint": false,
+  "source_data_caveat": "Bond returns are yield approximations; gold price source changes around 2015."
+}

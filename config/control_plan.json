@@ -1,0 +1,13 @@
+{
+  "purpose": "Explore whether a representative positive DRO radius acts mainly through diversification or lower turnover",
+  "status": "Exploratory mechanism analysis; primary validation-selected DRO radius remains zero",
+  "reference_positive_radius_grid_index": 3,
+  "reference_radius_reason": "Middle positive radius from the predeclared validation grid, selected as a mechanism reference without using its test performance",
+  "concentration_cap_candidates": [0.15, 0.2, 0.25, 0.3, 0.4, 0.6, 1.0],
+  "decision_time_l1_turnover_budget_candidates": [0.01, 0.02, 0.03, 0.04, 0.05, 0.1, 0.2, 0.4, 0.8, 2.0],
+  "cap_selection": "On 2012-2014 rolling-mean validation decisions, choose cap with mean sum of squared portfolio weights nearest the reference DRO policy; ties favor weaker cap",
+  "turnover_budget_selection": "On the same validation decisions, choose budget with mean realized L1 turnover nearest the reference DRO policy; ties favor weaker budget",
+  "uncertainty_regime": "High when mean Euclidean norm of latest 20 completed rolling-mean residual vectors divided by median norm of latest 252 exceeds 1; low otherwise",
+  "unchanged_test_setting_source": "config/decision_diagnostic.json",
+  "scenario_source": "Same latest 500 completed rolling-mean residual vectors as existing nominal and DRO comparisons"
+}

@@ -1,0 +1,11 @@
+{
+  "purpose": "Matched nominal mean-CVaR diagnostic of how frozen forecasts change decisions; not the final DRO sensitivity study",
+  "decision_grid": "Every fifth eligible test decision date, starting with the first date",
+  "scenario_residual_source": "Rolling-mean validation and test out-of-sample residual vectors completed by the decision close",
+  "maximum_joint_residual_vectors": 500,
+  "risk_aversion": 0.5,
+  "cvar_confidence": 0.95,
+  "transaction_cost_per_absolute_weight_traded": 0.001,
+  "ground_rule": "All policies use the same residual sample and execution dates; nominal radius is zero",
+  "parameter_status": "Illustrative fixed diagnostic settings; not selected to maximize test performance"
+}
