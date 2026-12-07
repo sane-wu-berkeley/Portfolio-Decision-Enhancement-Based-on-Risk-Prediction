@@ -1,0 +1,9 @@
+Experiment,Script or Source,Status,Settings or Scope,Result,Caveat
+10-industry main test,02_test_evaluate.py,Rerun completed,"15% cap, 10 bp, 590 combined decisions",Main figures agree with saved report to 3 decimals,Manual comparison of reported totals; per-date matching not independently tested
+Main bootstrap,03_uncertainty_analysis.py,Rerun completed,"5,000 resamples; seed 20261204; 12-decision blocks",Key nominal/DRO CIs consistent with saved output,Intervals condition on fitted policy paths
+10-industry cap sensitivity,run_cap_sensitivity.py,Rerun completed,"15%, 20%, 30%, no cap; 10 bp main comparison",20/30/no-cap wealth matches reported values,15% main results from clean_re_run; 10% equal weight forced by constraints
+Cap comparison and concentration,analyze_caps.py,Rerun completed,Matched 590 decisions by reported metadata,"Saved cap result, concentration summary and PDF agree on headline metrics",Full row-wise decision date audit not yet completed
+"Cap-specific CVaR, turnover, drawdown",Saved decision_results.json,Reviewed saved rerun output,"20%, 30%, no-cap JSONs","All metrics extracted, not independently recalculated from raw returns",Use sourced metrics only
+Cost sensitivity across cap cases,RESULTS.json / CAP_COMPARISON.md.pdf,Saved outputs reviewed,"0,5,10,25 bp; policies reoptimized",Reported sensitivity table available,Individual cost JSON outputs not supplied separately
+17-industry extension,Not run,Not rerun,Other universe,Not verified by Cynthia,Check scope with team
+Mixed-asset extensions,Not run,Not rerun,10+3 / 17+3,Not verified by Cynthia,Check scope with team
