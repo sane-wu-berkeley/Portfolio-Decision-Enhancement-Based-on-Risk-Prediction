@@ -1,0 +1,28 @@
+universe,code,description
+10,NoDur,Consumer nondurables
+10,Durbl,Consumer durables
+10,Manuf,Manufacturing
+10,Enrgy,Energy
+10,HiTec,Business equipment (high technology)
+10,Telcm,Telecommunications
+10,Shops,Wholesale and retail and some services
+10,Hlth,Healthcare
+10,Utils,Utilities
+10,Other,Other industries
+17,Food,Food
+17,Mines,Mining and minerals
+17,Oil,Oil and petroleum products
+17,Clths,Textiles apparel and footwear
+17,Durbl,Consumer durables
+17,Chems,Chemicals
+17,Cnsum,Consumer products
+17,Cnstr,Construction and materials
+17,Steel,Steel and related metals
+17,FabPr,Fabricated products
+17,Machn,Machinery and business equipment
+17,Cars,Automobiles
+17,Trans,Transportation
+17,Utils,Utilities
+17,Rtail,Retail stores
+17,Finan,Finance and insurance
+17,Other,Other industries

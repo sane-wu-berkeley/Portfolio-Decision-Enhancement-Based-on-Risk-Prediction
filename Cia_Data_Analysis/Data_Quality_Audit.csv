@@ -1,0 +1,5 @@
+universe,dates,assets,asset_day_values,first,last,missing,duplicate_dates,sorted,nonfinite,raw_missing_codes,max_equity_decimal_diff,max_RF_decimal_diff,returns_le_minus_100pct,abs_daily_returns_gt_20pct
+10,6726,10,67260,2000-01-03,2026-09-30,0,0,True,0,0,9.974659986866641e-17,0.0,0,0
+17,6726,17,114342,2000-01-03,2026-09-30,0,0,True,0,0,9.974659986866641e-17,0.0,0,1
+10+3,6725,13,87425,2000-01-04,2026-09-30,0,0,True,0,0,9.974659986866641e-17,0.0,0,0
+17+3,6725,20,134500,2000-01-04,2026-09-30,0,0,True,0,0,9.974659986866641e-17,0.0,0,1
