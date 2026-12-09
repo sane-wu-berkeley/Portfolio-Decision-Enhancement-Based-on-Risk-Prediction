@@ -1,0 +1,6 @@
+# Prototype-only dependencies (on top of the project's requirements.lock.txt)
+streamlit>=1.40
+plotly>=5.20
+pandas>=2.2
+numpy>=1.26
+# Optional: only check_prototype.py's optimizer cross-check needs cvxpy (already in requirements.lock.txt)
