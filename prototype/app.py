@@ -1,0 +1,201 @@
+"""Team 5 interactive portfolio prototype (Streamlit).
+
+Run from the project root:
+    streamlit run prototype/app.py
+
+The app only reads saved forecasts and saved backtest decisions from
+``experiments/``. It never refits a forecast model or re-solves a portfolio.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import prototype_data as pdx  # noqa: E402
+
+SELECTED = "#257de0"   # categorical slot 1
+EQUAL = "#f47230"      # categorical slot 2
+GRID = "#e6e6e6"
+MUTED = "#666666"
+
+st.set_page_config(page_title="Team 5 · Risk-forecast portfolio prototype", layout="wide")
+
+
+def pct(x: float, digits: int = 2) -> str:
+    return f"{100 * x:.{digits}f}%"
+
+
+# ------------------------------------------------------------------ sidebar
+st.sidebar.title("Inputs")
+universe = st.sidebar.radio("Asset universe", list(pdx.UNIVERSES), index=0,
+                            format_func=lambda k: pdx.UNIVERSES[k],
+                            help="Treasury and gold are included by choosing a mixed universe, "
+                                 "never by toggling them onto an equity-only result.")
+rule = st.sidebar.radio("Decision rule", list(pdx.RULES), index=1, format_func=pdx.RULES.get)
+model_keys = list(pdx.RISK_MODELS)
+risk_model = st.sidebar.selectbox("Risk forecast model", model_keys, index=1,
+                                  format_func=lambda k: pdx.RISK_MODELS[k][0],
+                                  disabled=(rule == "equal"))
+radius_star = pdx.selected_radius(universe)
+use_radius = st.sidebar.radio(
+    "DRO radius", [True, False], index=0, disabled=(rule != "dro"),
+    format_func=lambda b: (f"Validation-selected ({radius_star:g})" if b else "Zero (= nominal CVaR)"))
+cap = st.sidebar.select_slider("Per-asset cap", list(pdx.CAPS), value="15" if universe in ("10",) else "20",
+                               format_func=pdx.CAPS.get)
+cost_bp = st.sidebar.select_slider("Transaction cost (bp per unit turnover)", pdx.COSTS_BP, value=10)
+period = st.sidebar.selectbox("Backtest window", list(pdx.PERIODS), format_func=pdx.PERIODS.get)
+
+sel = pdx.Selection(universe, risk_model, cap, cost_bp, rule, use_radius, period)
+res = pdx.resolve(sel)
+policy = res.policy
+
+dec = pdx.decisions(universe, cap, period)
+dates = sorted(dec["decision_date"].unique())
+date = st.sidebar.select_slider("Decision date for recommended weights", dates, value=dates[-1])
+
+# ------------------------------------------------------------------ header
+st.title("Risk-forecast portfolio prototype")
+st.caption("IEOR 242A · Team 5 · Reads saved forecasts and saved backtest decisions only. "
+           "No model is refit and no portfolio is re-optimized in this app.")
+st.markdown(f"**Showing:** {pdx.POLICY_LABELS[policy]} · {pdx.UNIVERSES[universe]} · cap {pdx.CAPS[cap]} · "
+            f"{cost_bp} bp cost · {pdx.PERIODS[period]}")
+for note in res.notes:
+    st.info(note)
+
+# ------------------------------------------------------------------ backtest KPIs
+metrics_all = pdx.summary_metrics(universe, cap)
+cost_used = res.cost_bp_for_metrics
+by_cost = metrics_all.get(period, {})
+if cost_used not in by_cost:
+    st.warning(f"The saved cost sensitivity covers only the continuous 2015–2026 window; "
+               f"metrics for this window are shown at {pdx.BASE_COST_BP} bp.")
+    cost_used = pdx.BASE_COST_BP
+m = by_cost[cost_used][policy]
+eq = by_cost[cost_used]["equal"]
+
+st.subheader("Historical backtest (saved results)")
+cols = st.columns(5)
+kpis = [
+    ("Terminal wealth ($1 start)", f"{m['terminal_wealth']:.3f}", f"{m['terminal_wealth'] - eq['terminal_wealth']:+.3f} vs equal", False),
+    ("Annualized excess Sharpe", f"{m['excess_sharpe_annualized']:.3f}", f"{m['excess_sharpe_annualized'] - eq['excess_sharpe_annualized']:+.3f} vs equal", False),
+    ("Realized 5-day CVaR 95%", pct(m["cvar_95_net_loss"]), f"{100*(m['cvar_95_net_loss'] - eq['cvar_95_net_loss']):+.2f} pp vs equal", True),
+    ("Max drawdown (daily)", pct(m["daily_max_drawdown"], 1), f"{100*(m['daily_max_drawdown'] - eq['daily_max_drawdown']):+.1f} pp vs equal", False),
+    ("Mean turnover per rebalance", pct(m["mean_l1_turnover"], 1), f"{100*(m['mean_l1_turnover'] - eq['mean_l1_turnover']):+.1f} pp vs equal", True),
+]
+for col, (label, value, delta, inverse) in zip(cols, kpis):
+    col.metric(label, value, delta, delta_color="inverse" if inverse else "normal")
+st.caption(f"{m['decisions']} five-day decisions. Metrics at {cost_used} bp come from the saved "
+           f"{'base run' if cost_used == pdx.BASE_COST_BP else 'cost-sensitivity run (re-optimized at that cost)'}.")
+
+left, right = st.columns([5, 6])
+with left:
+    paths = pdx.wealth_paths(universe, cap, period, sorted({policy, "equal"}))
+    fig = go.Figure()
+    series = [(policy, SELECTED, pdx.POLICY_LABELS[policy])]
+    if policy != "equal":
+        series.append(("equal", EQUAL, "Equal weight"))
+    for p, color, name in series:
+        fig.add_trace(go.Scatter(x=pd.to_datetime(paths.index), y=paths[p], name=name, mode="lines",
+                                 line=dict(color=color, width=2),
+                                 hovertemplate="wealth %{y:.3f}<extra>" + name + "</extra>"))
+    fig.update_layout(title=f"Wealth path, {pdx.BASE_COST_BP} bp base run", height=360,
+                      margin=dict(l=10, r=10, t=40, b=10), hovermode="x unified",
+                      plot_bgcolor="white", legend=dict(orientation="h", y=-0.15),
+                      yaxis=dict(gridcolor=GRID, title="Wealth"), xaxis=dict(gridcolor=GRID))
+    st.plotly_chart(fig, width="stretch")
+    if cost_bp != pdx.BASE_COST_BP:
+        st.caption("The cost-sensitivity runs saved summary metrics only, so the path is the saved 10 bp path.")
+
+with right:
+    st.markdown("**All saved policies at this cap and cost**")
+    rows = []
+    for p, mm in by_cost[cost_used].items():
+        if p.startswith("group"):
+            continue
+        rows.append({"Policy": pdx.POLICY_LABELS.get(p, p).replace("Nominal CVaR · ", "CVaR · "), "Wealth": mm["terminal_wealth"],
+                     "Sharpe": mm["excess_sharpe_annualized"], "CVaR 95%": 100 * mm["cvar_95_net_loss"],
+                     "Max DD %": 100 * mm["daily_max_drawdown"], "Turnover %": 100 * mm["mean_l1_turnover"],
+                     "_sel": p == policy})
+    table = pd.DataFrame(rows).sort_values("Wealth", ascending=False)
+    styled = (table.drop(columns="_sel").style
+              .format({"Wealth": "{:.3f}", "Sharpe": "{:.3f}", "CVaR 95%": "{:.2f}",
+                       "Max DD %": "{:.1f}", "Turnover %": "{:.1f}"})
+              .apply(lambda r: ["font-weight: 700; background-color: #e8f1fc" if table.loc[r.name, "_sel"] else ""
+                                for _ in r], axis=1))
+    st.dataframe(styled, hide_index=True, width="stretch")
+
+# ------------------------------------------------------------------ recommendation
+st.subheader(f"Recommended portfolio for decision date {date}")
+assets = pdx.asset_list(universe)
+row = dec[(dec["decision_date"] == date) & (dec["policy"] == policy)].iloc[0]
+weights = np.array([row[f"weight_{a}"] for a in assets])
+weights = np.where(np.abs(weights) < 1e-8, 0.0, weights)
+equal_w = np.full(len(assets), 1 / len(assets))
+snap = pdx.forecast_snapshot(universe, date)
+shown_model = "ridge" if rule == "dro" else risk_model
+risk_col = pdx.risk_column(universe, shown_model)
+pr = pdx.portfolio_risk(universe, date, shown_model, weights, res.radius)
+pr_eq = pdx.portfolio_risk(universe, date, shown_model, equal_w)
+turnover = float(row["turnover_l1"])
+
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Predicted 5-day CVaR 95%", pct(pr["cvar"]), f"{100*(pr['cvar'] - pr_eq['cvar']):+.2f} pp vs equal",
+          delta_color="inverse")
+c2.metric("Expected 5-day return (trailing mean)", pct(pr["trailing_mean"], 3),
+          f"{100*(pr['trailing_mean'] - pr_eq['trailing_mean']):+.3f} pp vs equal")
+c3.metric("Turnover at this rebalance", pct(turnover, 1))
+c4.metric(f"Trading cost at {cost_bp} bp (bp of wealth)", f"{cost_bp * turnover:.2f}")
+extra = (f" DRO robust objective (CVaR + radius/(1−α)·‖w‖₂): {pct(pr['robust_cvar'])}."
+         if "robust_cvar" in pr else "")
+st.caption(f"Predicted CVaR uses the same {pr['scenarios']} completed joint residual scenarios as the saved backtest, "
+           f"scaled by the saved {pdx.RISK_MODELS[shown_model][0]} forecasts for this date.{extra} "
+           f"Turnover is measured from the drifted previous holdings of the saved {pdx.BASE_COST_BP} bp path.")
+
+wl, wr = st.columns([3, 2])
+with wl:
+    labels = [f"{a}" for a in assets]
+    fig = go.Figure()
+    fig.add_trace(go.Bar(x=labels, y=100 * weights, name=pdx.POLICY_LABELS[policy], marker_color=SELECTED,
+                         hovertemplate="%{x}: %{y:.1f}%<extra></extra>"))
+    if policy != "equal":
+        fig.add_trace(go.Scatter(x=labels, y=100 * equal_w, name="Equal weight", mode="markers",
+                                 marker=dict(color=EQUAL, size=10, symbol="line-ew-open", line=dict(width=3)),
+                                 hovertemplate="%{x}: %{y:.1f}% equal weight<extra></extra>"))
+    if cap != "none":
+        fig.add_hline(y=int(cap), line_dash="dot", line_color=MUTED,
+                      annotation_text=f"cap {pdx.CAPS[cap]}", annotation_position="top right")
+    fig.update_layout(title="Recommended weights", height=360, margin=dict(l=10, r=10, t=40, b=10),
+                      plot_bgcolor="white", yaxis=dict(title="Weight (%)", gridcolor=GRID),
+                      legend=dict(orientation="h", y=-0.2), bargap=0.25)
+    st.plotly_chart(fig, width="stretch")
+with wr:
+    detail = pd.DataFrame({
+        "Asset": assets,
+        "Description": [pdx.ASSET_NAMES.get(a, a) for a in assets],
+        "Weight %": 100 * weights,
+        "Pred. risk %": 100 * snap[risk_col].to_numpy(),
+        "5-day mean %": 100 * snap["return_mean"].to_numpy(),
+    })
+    st.markdown(f"**Per-asset forecasts ({pdx.RISK_MODELS[shown_model][0]})**")
+    st.dataframe(detail.drop(columns="Description").style.format({"Weight %": "{:.1f}", "Pred. risk %": "{:.2f}",
+                                      "5-day mean %": "{:.3f}"}),
+                 hide_index=True, width="stretch", height=360)
+    st.caption("Pred. risk %: forecast daily RMS of the five earned returns (t+2 … t+6). "
+               "5-day mean %: trailing five-year mean of completed five-day returns (the return input).")
+
+st.download_button("Download these weights (CSV)", detail.to_csv(index=False).encode(),
+                   file_name=f"weights_{universe}_{cap}_{policy}_{date}.csv", mime="text/csv")
+
+st.divider()
+st.markdown(
+    "**Read this before using the numbers.** Everything above is a historical backtest of saved research results, "
+    "not a forecast of future returns and not investment advice. French industry portfolios are research "
+    "constructs, transaction costs are assumed, and the 2015–2026 period had already been inspected during the "
+    "project, so it is exploratory rather than a fresh holdout. Treasury series are yield-duration approximations. "
+    "Settings and sources: `FROZEN_SETTINGS_AND_RUN.md`; prototype notes: `prototype/README.md`.")
