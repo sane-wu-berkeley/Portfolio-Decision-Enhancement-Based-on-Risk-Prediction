@@ -265,9 +265,20 @@ def policy_model(policy: str) -> str:
     return policy[len("nominal_"):]
 
 
+@lru_cache(maxsize=1)
+def decision_close_results() -> tuple[dict, pd.DataFrame]:
+    folder = EXP / "matched_timing"
+    metrics = json.loads((folder / "results.json").read_text())["decision_close"]
+    return metrics, pd.read_csv(folder / "decision_close.csv")
+
+
 def wealth_paths(universe: str, cap: str, period: str, policies: list[str],
                  cost_bp: int = BASE_COST_BP) -> pd.DataFrame:
     df = cost_decisions(universe, cap, period, cost_bp)
+    return compound_paths(df, policies)
+
+
+def compound_paths(df: pd.DataFrame, policies: list[str]) -> pd.DataFrame:
     df = df[df["policy"].isin(policies)]
     piv = df.pivot(index="exit_date", columns="policy", values="net_five_day_return").sort_index()
     wealth = (1 + piv).cumprod()

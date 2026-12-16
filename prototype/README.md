@@ -10,6 +10,10 @@ decisions under `experiments/`, plus independently reproduced cost-specific path
 forecast model and never re-solves a portfolio, so it starts in a few seconds and always shows
 the same numbers as the report.
 
+## Decision and execution timing
+
+For 10 industries, the 15% cap, 10 bp and the continuous period, the dashboard defaults to **Decision close**. These targets use the drifted portfolio available at the forecast close. The actual fee uses the trade against the drifted position at the next close. Select **Execution close** to reproduce the original simulation, which assumes the optimizer can observe holdings at the execution close and trade immediately at that price. Other settings use that earlier convention. Both paths assume exact target-weight fills.
+
 ## Run it
 
 From the project root:
@@ -61,7 +65,7 @@ The check compares compounded wealth with saved summaries for 20 universe and ca
 | Universe | Caps | Folder(s) read |
 |---|---|---|
 | 10 industries | 10% | `experiments/industry10_cap10/` |
-| | 15% (main) | `experiments/clean_re_run/` |
+| | 15% (main) | `experiments/matched_timing/` and `experiments/clean_re_run/` |
 | | 20%, 30%, none | `experiments/industry10_cap_sensitivity/{cap20,cap30,no_cap}/` |
 | 17 industries | 10–30%, none | `experiments/industry17_cap{10,15,20,30}/`, `industry17_no_cap/` |
 | 10 + 3 | all | `experiments/cross_asset_10plus3/{cap10,…,no_cap}/` |

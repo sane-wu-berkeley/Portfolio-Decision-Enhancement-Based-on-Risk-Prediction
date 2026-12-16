@@ -1,5 +1,11 @@
 # Team 5 portfolio project
 
+## When Do Risk Forecasts Improve Portfolio Decisions?
+
+[Final report](outputs/Team5_Final_Consolidated_Report.pdf) · [Prototype](prototype/README.md) · [Reproduction guide](FROZEN_SETTINGS_AND_RUN.md)
+
+The primary 10-industry comparison fixes allocations at the forecast close and charges for actual trades at the next close. The [matched timing study](experiments/matched_timing/) compares this rule with the original execution-close simulation on the same 590 dates. All 2015–2026 comparisons are exploratory because the team inspected these years during development.
+
 ## Current final-analysis map (December 2026)
 
 The sections below record the project's earlier **return-forecasting stage** and are historical background. The final report and prototype use **five-day RMS risk forecasts**, with Ridge as the main risk model and histogram gradient boosting as the tree comparison. The older five-day return target and random-forest results are not prototype inputs.

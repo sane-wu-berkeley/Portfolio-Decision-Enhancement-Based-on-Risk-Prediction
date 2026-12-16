@@ -2,6 +2,14 @@
 
 Use this sheet to reproduce the **saved final-report analysis**. The project contains several successive experiments; there is no single parameter file that governs every table. This sheet identifies the source for each result and keeps the main ten-industry study distinct from later exploratory extensions. The dashboard reads saved outputs. Its launch and verification steps appear below.
 
+## Reproduce the timing comparison in Table 4
+
+Run `.venv/bin/python experiments/matched_timing/compare_timing.py` with the installed environment. It reads frozen ten-industry forecasts, replays all eight original policies and verifies their saved weights, trades and returns. It then sets the targets a day earlier on the identical 590 dates using the same 500 shocks per decision. The script writes only `experiments/matched_timing/decision_close.csv` and `experiments/matched_timing/results.json`. A dollar grows to 3.684 for the decision-close Ridge policy and 3.685 for the execution-close simulation. The 15% cap, assumed 10 bp cost and preselected DRO radius apply to both runs.
+
+The primary comparison fixes the target at the forecast close, using the holdings at that close in the penalty. The prior position then earns the return through the next close. Actual trades are charged against the drifted position there. The first trade starts from equal weights at execution in both simulations. The earlier grid uses the execution-close holdings in the objective as well, an idealization that presumes simultaneous observation and execution. The sensitivity tests in other universes and at other caps or costs retain their original conventions.
+
+The team inspected the evaluation years during development. The timing comparison and uncertainty intervals describe these paths conditional on the settings used. A prospective assessment would require later observations collected after the design was fixed.
+
 ## What is frozen
 
 | Item | Final-report ten-industry reference |
@@ -23,7 +31,7 @@ Use this sheet to reproduce the **saved final-report analysis**. The project con
 | Selection | Ridge/PCA/radius from pre-2015 validation; LASSO/K-means from training-only CV/silhouette; fixed nonlinear settings inherited from an earlier pilot |
 | Uncertainty | Paired moving-block intervals, 12 portfolio decisions or 60 daily origins per block, 5,000 draws, base seed 20261204 |
 
-The authoritative machine-readable file is [`experiments/clean_re_run/frozen_params.json`](experiments/clean_re_run/frozen_params.json). Its companion SHA-256 file and the input hashes are checked by the evaluation script. The main ten-industry forecast/portfolio results in the consolidated report are from this **clean rerun**, including wealth 3.761 for equal weights and 3.685 for capped nominal Ridge on the continuous 2015–2026 path. The original `risk_forecast_final` pilot instead used Ridge alpha 100 and a separately selected DRO radius; do not substitute its results or settings.
+The authoritative machine-readable file is [`experiments/clean_re_run/frozen_params.json`](experiments/clean_re_run/frozen_params.json). Its companion SHA-256 file and the input hashes are checked by the evaluation script. The ten-industry forecasts and original execution-close results come from this **clean rerun**, including wealth 3.761 for equal weights and 3.685 for capped nominal Ridge on the continuous 2015–2026 path. The original `risk_forecast_final` pilot instead used Ridge alpha 100 and a separately selected DRO radius; do not substitute its results or settings.
 
 ### Settings that differ across reported universes
 
@@ -40,7 +48,7 @@ The later 3/5/10-year lookback and 1/2/5/10/15/20/30-day horizon checks are **se
 
 ## Run environment
 
-Run commands from the extracted project root. The analysis was tested on Python 3.14.6. The commands below **write into their own experiment folders and replace those folders' generated outputs**. Use a copy of the project when you want to preserve the exact existing result files byte-for-byte. Do not copy a parameter file between universes.
+Run commands from the repository root. The analysis was tested on Python 3.14.6. The commands below **write into their own experiment folders and replace those folders' generated outputs**. Use a copy of the project when you want to preserve the exact existing result files byte-for-byte. Do not copy a parameter file between universes.
 
 Create an environment on macOS or Linux and check the installed dependencies.
 
@@ -51,7 +59,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip check
 ```
 
-## Reproduce the primary ten-industry tables
+## Reproduce the base ten-industry forecasts and execution-close tables
 
 The selection step reads only the physically restricted 2000–2014 inputs. The evaluation step verifies the frozen parameter hash and then loads the later data.
 

@@ -49,6 +49,22 @@ for u in ("10", "17", "10+3", "17+3"):
             np.testing.assert_allclose(observed, np.sort(losses)[-25:].mean(), atol=1e-12, rtol=0)
 print("predicted CVaR check: OK (24 cases)")
 
+# The matched paths share the calendar and start from the same position.
+timing_metrics, timed = pdx.decision_close_results()
+reference = pdx.decisions("10", "15", "combined_2015_2026")
+paths = pdx.compound_paths(timed, list(timing_metrics))
+assert (timed.latest_shock_exit <= timed.decision_date).all()
+for name, values in timing_metrics.items():
+    new = timed[timed.policy == name]
+    old = reference[reference.policy == name]
+    for key in ("decision_date", "execution_date", "exit_date"):
+        np.testing.assert_array_equal(new[key].values, old[key].values)
+    np.testing.assert_allclose(paths[name].iloc[-1], values["terminal_wealth"], atol=1e-10)
+    np.testing.assert_allclose(new.turnover_l1.mean(), values["mean_l1_turnover"], atol=1e-10)
+    if name == "equal":
+        np.testing.assert_allclose(new.net_five_day_return.values, old.net_five_day_return.values, atol=1e-12)
+print("Matched timing paths verified for all eight policies.")
+
 try:
     import cvxpy as cp
 except ImportError:

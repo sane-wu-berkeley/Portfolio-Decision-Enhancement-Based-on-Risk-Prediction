@@ -61,12 +61,11 @@ policy = res.policy
 
 dec = pdx.decisions(universe, cap, period)
 dates = sorted(dec["decision_date"].unique())
-date = st.sidebar.select_slider("Decision date for recommended weights", dates, value=dates[-1])
+date = st.sidebar.select_slider("Forecast date for portfolio weights", dates, value=dates[-1])
 
 # ------------------------------------------------------------------ header
 st.title("Risk-forecast portfolio prototype")
-st.caption("IEOR 242A · Team 5 · Reads saved forecasts and saved backtest decisions only. "
-           "No model is refit and no portfolio is re-optimized in this app.")
+st.caption("IEOR 242A · Team 5 · Exploratory backtest. The team reviewed these years during development.")
 st.markdown(f"**Showing:** {pdx.POLICY_LABELS[policy]} · {pdx.UNIVERSES[universe]} · cap {pdx.CAPS[cap]} · "
             f"{cost_bp} bp cost · {pdx.PERIODS[period]}")
 for note in res.notes:
@@ -85,11 +84,25 @@ if cost_path is not None and not cost_path.exists():
     st.warning("The saved cost-specific path for this selection has not been generated yet; "
                f"showing the {pdx.BASE_COST_BP} bp base run until it is available.")
     cost_used = pdx.BASE_COST_BP
-m = by_cost[cost_used][policy]
-eq = by_cost[cost_used]["equal"]
-shown_dec = pdx.cost_decisions(universe, cap, period, cost_used)
+matched = (universe == "10" and cap == "15" and cost_bp == 10 and period == "combined_2015_2026")
+decision_close = matched and st.sidebar.radio(
+    "When are targets fixed?", ["Decision close", "Execution close"],
+    help="Both runs execute at the next close and pay costs on the actual trade.") == "Decision close"
+if decision_close:
+    metrics, shown_dec = pdx.decision_close_results()
+    st.caption("Decision-close targets use holdings known on the forecast date. "
+               "Actual turnover and costs use holdings at the next close.")
+else:
+    metrics = by_cost[cost_used]
+    shown_dec = pdx.cost_decisions(universe, cap, period, cost_used)
+    st.caption("Execution-close simulation. Optimized targets use holdings observed at the same close "
+               "as the assumed fill. This idealized timing can introduce look-ahead.")
+    if not matched:
+        st.sidebar.caption("Compare both timings with 10 industries, a 15% cap, 10 bp and the continuous window.")
+m = metrics[policy]
+eq = metrics["equal"]
 
-st.subheader("Historical backtest (saved results)")
+st.subheader("Historical backtest")
 cols = st.columns(5)
 kpis = [
     ("Terminal wealth ($1 start)", f"{m['terminal_wealth']:.3f}", f"{m['terminal_wealth'] - eq['terminal_wealth']:+.3f} vs equal", False),
@@ -105,7 +118,7 @@ st.caption(f"{m['decisions']} five-day decisions. Metrics at {cost_used} bp come
 
 left, right = st.columns([5, 6])
 with left:
-    paths = pdx.wealth_paths(universe, cap, period, sorted({policy, "equal"}), cost_used)
+    paths = pdx.compound_paths(shown_dec, sorted({policy, "equal"}))
     fig = go.Figure()
     series = [(policy, SELECTED, pdx.POLICY_LABELS[policy])]
     if policy != "equal":
@@ -137,7 +150,7 @@ with left:
 with right:
     st.markdown("**All saved policies at this cap and cost**")
     rows = []
-    for p, mm in by_cost[cost_used].items():
+    for p, mm in metrics.items():
         if p.startswith("group"):
             continue
         rows.append({"Policy": pdx.POLICY_LABELS.get(p, p).replace("Nominal CVaR · ", "CVaR · "), "Wealth": mm["terminal_wealth"],
@@ -153,7 +166,7 @@ with right:
     st.dataframe(styled, hide_index=True, width="stretch")
 
 # ------------------------------------------------------------------ recommendation
-st.subheader(f"Recommended portfolio for decision date {date}")
+st.subheader(f"Portfolio for forecast date {date}")
 assets = pdx.asset_list(universe)
 row = shown_dec[(shown_dec["decision_date"] == date) & (shown_dec["policy"] == policy)].iloc[0]
 weights = np.array([row[f"weight_{a}"] for a in assets])
@@ -192,7 +205,7 @@ with wl:
     if cap != "none":
         fig.add_hline(y=int(cap), line_dash="dot", line_color=MUTED,
                       annotation_text=f"cap {pdx.CAPS[cap]}", annotation_position="top right")
-    fig.update_layout(title="Recommended weights", height=360, margin=dict(l=10, r=10, t=40, b=10),
+    fig.update_layout(title="Target weights", height=360, margin=dict(l=10, r=10, t=40, b=10),
                       plot_bgcolor="white", yaxis=dict(title="Weight (%)", gridcolor=GRID),
                       legend=dict(orientation="h", y=-0.2), bargap=0.25)
     st.plotly_chart(fig, width="stretch")
@@ -212,7 +225,7 @@ with wr:
                "5-day mean %: trailing five-year mean of completed five-day returns (the return input).")
 
 st.download_button("Download these weights (CSV)", detail.to_csv(index=False).encode(),
-                   file_name=f"weights_{universe}_{cap}_{policy}_{date}.csv", mime="text/csv")
+                   file_name=f"weights_{'decision' if decision_close else 'execution'}_{universe}_{cap}_{policy}_{date}.csv", mime="text/csv")
 
 st.divider()
 st.markdown(
