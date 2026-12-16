@@ -1,7 +1,8 @@
 """Read-only data layer for the Team 5 interactive prototype.
 
-Everything here reads files that the frozen experiments already saved under
-``experiments/``. Nothing is refit and no portfolio is re-optimized. The only
+Everything here reads frozen experiments and cost-specific paths reproduced
+offline under ``prototype/cost_paths/``. Nothing is refit or re-optimized in
+the dashboard. The only
 calculation that is not a lookup is the predicted portfolio CVaR for a chosen
 decision date: it rebuilds the 500-scenario bank exactly as the saved
 backtests did (completed standardized residuals scaled by the selected model's
@@ -161,6 +162,20 @@ def decisions(universe: str, cap: str, period: str) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
+def cost_path_file(universe: str, cap: str, period: str, cost_bp: int) -> Path | None:
+    if cost_bp == BASE_COST_BP or period != "combined_2015_2026":
+        return None
+    cap_folder = "no_cap" if cap == "none" else f"cap{cap}"
+    return (ROOT / "prototype/cost_paths" / universe / cap_folder /
+            f"{period}_{cost_bp:02}bp_decisions.csv")
+
+
+@lru_cache(maxsize=None)
+def cost_decisions(universe: str, cap: str, period: str, cost_bp: int) -> pd.DataFrame:
+    path = cost_path_file(universe, cap, period, cost_bp)
+    return decisions(universe, cap, period) if path is None else pd.read_csv(path)
+
+
 def asset_list(universe: str, cap: str = "15") -> list[str]:
     cols = decisions(universe, cap, "combined_2015_2026").columns
     return [c[len("weight_"):] for c in cols if c.startswith("weight_")]
@@ -224,8 +239,9 @@ def scenario_matrix(universe: str, date: str, model: str) -> np.ndarray:
 
 
 def empirical_cvar(losses: np.ndarray, alpha: float = 0.95) -> float:
-    tail = max(1, int(np.ceil((1 - alpha) * len(losses))))
-    return float(np.sort(losses)[-tail:].mean())
+    """Evaluate the same empirical CVaR epigraph as the optimizer."""
+    eta = np.quantile(losses, alpha, method="inverted_cdf")
+    return float(eta + np.maximum(losses - eta, 0).mean() / (1 - alpha))
 
 
 def portfolio_risk(universe: str, date: str, model: str, weights: np.ndarray, radius: float = 0.0) -> dict:
@@ -249,11 +265,40 @@ def policy_model(policy: str) -> str:
     return policy[len("nominal_"):]
 
 
-def wealth_paths(universe: str, cap: str, period: str, policies: list[str]) -> pd.DataFrame:
-    df = decisions(universe, cap, period)
+def wealth_paths(universe: str, cap: str, period: str, policies: list[str],
+                 cost_bp: int = BASE_COST_BP) -> pd.DataFrame:
+    df = cost_decisions(universe, cap, period, cost_bp)
     df = df[df["policy"].isin(policies)]
     piv = df.pivot(index="exit_date", columns="policy", values="net_five_day_return").sort_index()
     wealth = (1 + piv).cumprod()
     first = df["execution_date"].min()
     start = pd.DataFrame({p: [1.0] for p in wealth.columns}, index=[first])
     return pd.concat([start, wealth])
+
+
+@lru_cache(maxsize=None)
+def sp500tr_wealth_path(universe: str, cap: str, period: str) -> pd.Series:
+    """Gross S&P 500 total-return index on the saved execution/exit calendar.
+
+    This is an external, passive reference, never an optimized asset or a
+    replacement for the equal-weight policy baseline.
+    """
+    levels = pd.read_csv(ROOT / "prototype/benchmarks/sp500tr_daily.csv")
+    if levels["date"].duplicated().any() or (levels["index_level"] <= 0).any():
+        raise ValueError("Invalid S&P 500 total-return index snapshot")
+    levels = levels.set_index("date")["index_level"]
+    dates = decisions(universe, cap, period)
+    dates = dates.loc[dates["policy"] == "equal", ["execution_date", "exit_date"]]
+    dates = dates.drop_duplicates().sort_values("exit_date")
+    if dates.empty:
+        raise ValueError("No saved decision dates for S&P 500 comparison")
+    missing = (set(dates["execution_date"]) | set(dates["exit_date"])) - set(levels.index)
+    if missing:
+        raise ValueError(f"S&P 500 TR is missing {len(missing)} saved execution/exit dates")
+    executions = dates["execution_date"].to_numpy()
+    exits = dates["exit_date"].to_numpy()
+    if not np.array_equal(executions[1:], exits[:-1]):
+        raise ValueError("Saved intervals are not continuous; passive benchmark needs review")
+    period_returns = levels.loc[exits].to_numpy() / levels.loc[executions].to_numpy() - 1
+    values = np.r_[1.0, np.cumprod(1 + period_returns)]
+    return pd.Series(values, index=[executions[0], *exits], name="S&P 500 TR (gross)")

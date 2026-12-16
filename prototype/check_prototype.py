@@ -20,8 +20,34 @@ for (u, c) in pdx.RESULT_DIRS:
             saved = m[period][10][pol]["terminal_wealth"]
             if abs(w[pol].iloc[-1] - saved) > 1e-8:
                 ok = False; print("WEALTH MISMATCH", u, c, period, pol, w[pol].iloc[-1], saved)
+    for bp in (0, 5, 25):
+        path = pdx.cost_path_file(u, c, "combined_2015_2026", bp)
+        if path is None or not path.exists():
+            ok = False; print("MISSING COST PATH", u, c, bp)
+            continue
+        policies = ("equal", "nominal_trailing", "nominal_ridge", "dro_ridge")
+        wealth = pdx.wealth_paths(u, c, "combined_2015_2026", list(policies), bp)
+        for pol in policies:
+            saved = m["combined_2015_2026"][bp][pol]["terminal_wealth"]
+            if abs(wealth[pol].iloc[-1] - saved) > 2e-5:
+                ok = False; print("COST WEALTH MISMATCH", u, c, bp, pol, wealth[pol].iloc[-1], saved)
     assert sorted(m["combined_2015_2026"]) == [0, 5, 10, 25], (u, c)
 print("terminal wealth check:", "OK" if ok else "FAILED")
+
+# A floating-point ceil of (1 - .95) * 500 would incorrectly include a 26th loss.
+for u in ("10", "17", "10+3", "17+3"):
+    frame = pdx.decisions(u, "15", "combined_2015_2026")
+    assets = pdx.asset_list(u)
+    for date in (frame.decision_date.min(), frame.decision_date.max()):
+        for pol in ("nominal_trailing", "nominal_ridge", "dro_ridge"):
+            weights = frame[(frame.decision_date == date) & (frame.policy == pol)][
+                [f"weight_{a}" for a in assets]].to_numpy()[0]
+            model = pdx.policy_model(pol)
+            losses = -(pdx.scenario_matrix(u, date, model) @ weights)
+            assert len(losses) == 500
+            observed = pdx.portfolio_risk(u, date, model, weights)["cvar"]
+            np.testing.assert_allclose(observed, np.sort(losses)[-25:].mean(), atol=1e-12, rtol=0)
+print("predicted CVaR check: OK (24 cases)")
 
 try:
     import cvxpy as cp

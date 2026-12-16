@@ -50,6 +50,10 @@ cap = st.sidebar.select_slider("Per-asset cap", list(pdx.CAPS), value="15" if un
                                format_func=pdx.CAPS.get)
 cost_bp = st.sidebar.select_slider("Transaction cost (bp per unit turnover)", pdx.COSTS_BP, value=10)
 period = st.sidebar.selectbox("Backtest window", list(pdx.PERIODS), format_func=pdx.PERIODS.get)
+show_sp500 = st.sidebar.checkbox(
+    "Show S&P 500 total-return benchmark", value=True,
+    help="An external buy-and-hold index comparison on the same execution and exit dates. "
+         "Dividends are reinvested; index returns are shown before fees and trading costs.")
 
 sel = pdx.Selection(universe, risk_model, cap, cost_bp, rule, use_radius, period)
 res = pdx.resolve(sel)
@@ -76,8 +80,14 @@ if cost_used not in by_cost:
     st.warning(f"The saved cost sensitivity covers only the continuous 2015–2026 window; "
                f"metrics for this window are shown at {pdx.BASE_COST_BP} bp.")
     cost_used = pdx.BASE_COST_BP
+cost_path = pdx.cost_path_file(universe, cap, period, cost_used)
+if cost_path is not None and not cost_path.exists():
+    st.warning("The saved cost-specific path for this selection has not been generated yet; "
+               f"showing the {pdx.BASE_COST_BP} bp base run until it is available.")
+    cost_used = pdx.BASE_COST_BP
 m = by_cost[cost_used][policy]
 eq = by_cost[cost_used]["equal"]
+shown_dec = pdx.cost_decisions(universe, cap, period, cost_used)
 
 st.subheader("Historical backtest (saved results)")
 cols = st.columns(5)
@@ -95,7 +105,7 @@ st.caption(f"{m['decisions']} five-day decisions. Metrics at {cost_used} bp come
 
 left, right = st.columns([5, 6])
 with left:
-    paths = pdx.wealth_paths(universe, cap, period, sorted({policy, "equal"}))
+    paths = pdx.wealth_paths(universe, cap, period, sorted({policy, "equal"}), cost_used)
     fig = go.Figure()
     series = [(policy, SELECTED, pdx.POLICY_LABELS[policy])]
     if policy != "equal":
@@ -104,13 +114,25 @@ with left:
         fig.add_trace(go.Scatter(x=pd.to_datetime(paths.index), y=paths[p], name=name, mode="lines",
                                  line=dict(color=color, width=2),
                                  hovertemplate="wealth %{y:.3f}<extra>" + name + "</extra>"))
-    fig.update_layout(title=f"Wealth path, {pdx.BASE_COST_BP} bp base run", height=360,
+    if show_sp500:
+        sp500_path = pdx.sp500tr_wealth_path(universe, cap, period)
+        fig.add_trace(go.Scatter(
+            x=pd.to_datetime(sp500_path.index), y=sp500_path.to_numpy(),
+            name="S&P 500 TR (gross)", mode="lines",
+            line=dict(color="#315b51", width=2, dash="dot"),
+            hovertemplate="wealth %{y:.3f}<extra>S&P 500 TR (gross)</extra>"))
+    fig.update_layout(title=f"Wealth path, {cost_used} bp", height=360,
                       margin=dict(l=10, r=10, t=40, b=10), hovermode="x unified",
                       plot_bgcolor="white", legend=dict(orientation="h", y=-0.15),
                       yaxis=dict(gridcolor=GRID, title="Wealth"), xaxis=dict(gridcolor=GRID))
-    st.plotly_chart(fig, width="stretch")
-    if cost_bp != pdx.BASE_COST_BP:
-        st.caption("The cost-sensitivity runs saved summary metrics only, so the path is the saved 10 bp path.")
+    st.plotly_chart(fig, width="stretch", alt="Historical wealth of the selected portfolio, equal weights, and optional S&P 500 total return benchmark")
+    if show_sp500:
+        st.metric("S&P 500 TR terminal wealth ($1 start, gross)", f"{sp500_path.iloc[-1]:.3f}")
+        st.caption("External index reference on the same saved holding dates. It includes reinvested dividends "
+                   "and assumes no index fees or trading costs. It is not a selectable asset or a policy "
+                   "subject to this universe's weight cap; portfolio KPI deltas above still use equal weights.")
+    st.caption(f"Portfolio paths use the {cost_used} bp decisions and net returns; "
+               "the S&P 500 reference is gross of fees and trading costs.")
 
 with right:
     st.markdown("**All saved policies at this cap and cost**")
@@ -133,7 +155,7 @@ with right:
 # ------------------------------------------------------------------ recommendation
 st.subheader(f"Recommended portfolio for decision date {date}")
 assets = pdx.asset_list(universe)
-row = dec[(dec["decision_date"] == date) & (dec["policy"] == policy)].iloc[0]
+row = shown_dec[(shown_dec["decision_date"] == date) & (shown_dec["policy"] == policy)].iloc[0]
 weights = np.array([row[f"weight_{a}"] for a in assets])
 weights = np.where(np.abs(weights) < 1e-8, 0.0, weights)
 equal_w = np.full(len(assets), 1 / len(assets))
@@ -150,12 +172,12 @@ c1.metric("Predicted 5-day CVaR 95%", pct(pr["cvar"]), f"{100*(pr['cvar'] - pr_e
 c2.metric("Expected 5-day return (trailing mean)", pct(pr["trailing_mean"], 3),
           f"{100*(pr['trailing_mean'] - pr_eq['trailing_mean']):+.3f} pp vs equal")
 c3.metric("Turnover at this rebalance", pct(turnover, 1))
-c4.metric(f"Trading cost at {cost_bp} bp (bp of wealth)", f"{cost_bp * turnover:.2f}")
+c4.metric(f"Trading cost at {cost_used} bp (bp of wealth)", f"{cost_used * turnover:.2f}")
 extra = (f" DRO robust objective (CVaR + radius/(1−α)·‖w‖₂): {pct(pr['robust_cvar'])}."
          if "robust_cvar" in pr else "")
 st.caption(f"Predicted CVaR uses the same {pr['scenarios']} completed joint residual scenarios as the saved backtest, "
            f"scaled by the saved {pdx.RISK_MODELS[shown_model][0]} forecasts for this date.{extra} "
-           f"Turnover is measured from the drifted previous holdings of the saved {pdx.BASE_COST_BP} bp path.")
+           f"Turnover is measured from the drifted previous holdings of the saved {cost_used} bp path.")
 
 wl, wr = st.columns([3, 2])
 with wl:

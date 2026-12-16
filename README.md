@@ -1,5 +1,18 @@
 # Team 5 portfolio project
 
+## Current final-analysis map (December 2026)
+
+The sections below record the project's earlier **return-forecasting stage** and are historical background. The final report and prototype use **five-day RMS risk forecasts**, with Ridge as the main risk model and histogram gradient boosting as the tree comparison. The older five-day return target and random-forest results are not prototype inputs.
+
+- Main 10-industry risk study: `experiments/clean_re_run/` (authoritative `frozen_params.json`, `test_forecasts.csv`, and saved decisions).
+- 17-industry risk study: `experiments/industry17_cap20/`, with cap variants in their separate folders.
+- Mixed assets: `experiments/cross_asset_10plus3/` and `experiments/cross_asset_17plus3/`; the Treasury returns are approximations.
+- Final report source: `outputs/Team5_Final_Consolidated_Report.tex`; prototype: `prototype/app.py` with data routing in `prototype/prototype_data.py`.
+- Reproduction commands and distinct frozen settings: `FROZEN_SETTINGS_AND_RUN.md`.
+- Cia's saved-result subgroup checks: `experiments/cia_review_refinement/RESULTS.md`.
+
+The prototype maps 10/17/10+3/17+3 to those risk-forecast folders and reads saved decisions. Its data consistency check is `prototype/check_prototype.py`. No result from the old `src/` return-forecasting scripts should be presented as a final risk forecast.
+
 **Project:** When Should We Trust Return Forecasts? Robust Portfolio Allocation under Prediction Errors and Transaction Costs  
 **Original team:** Sane Wu, Cia Chen, Yiyang Luo, Cynthia Cui, Chern Hui Er  
 **Working arrangement:** Sane is handling the project solo for now; the proposal's team assignments remain proposals, not completed work.

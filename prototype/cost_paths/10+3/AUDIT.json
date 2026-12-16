@@ -1,0 +1,122 @@
+[
+  {
+    "universe": "10+3",
+    "cap": "10",
+    "cost_bp": 0,
+    "rows": 2360,
+    "path": "prototype/cost_paths/10+3/cap10/combined_2015_2026_00bp_decisions.csv",
+    "status": "matched_saved_summary"
+  },
+  {
+    "universe": "10+3",
+    "cap": "10",
+    "cost_bp": 5,
+    "rows": 2360,
+    "path": "prototype/cost_paths/10+3/cap10/combined_2015_2026_05bp_decisions.csv",
+    "status": "matched_saved_summary"
+  },
+  {
+    "universe": "10+3",
+    "cap": "10",
+    "cost_bp": 25,
+    "rows": 2360,
+    "path": "prototype/cost_paths/10+3/cap10/combined_2015_2026_25bp_decisions.csv",
+    "status": "matched_saved_summary"
+  },
+  {
+    "universe": "10+3",
+    "cap": "15",
+    "cost_bp": 0,
+    "rows": 2360,
+    "path": "prototype/cost_paths/10+3/cap15/combined_2015_2026_00bp_decisions.csv",
+    "status": "matched_saved_summary"
+  },
+  {
+    "universe": "10+3",
+    "cap": "15",
+    "cost_bp": 5,
+    "rows": 2360,
+    "path": "prototype/cost_paths/10+3/cap15/combined_2015_2026_05bp_decisions.csv",
+    "status": "matched_saved_summary"
+  },
+  {
+    "universe": "10+3",
+    "cap": "15",
+    "cost_bp": 25,
+    "rows": 2360,
+    "path": "prototype/cost_paths/10+3/cap15/combined_2015_2026_25bp_decisions.csv",
+    "status": "matched_saved_summary"
+  },
+  {
+    "universe": "10+3",
+    "cap": "20",
+    "cost_bp": 0,
+    "rows": 2360,
+    "path": "prototype/cost_paths/10+3/cap20/combined_2015_2026_00bp_decisions.csv",
+    "status": "matched_saved_summary"
+  },
+  {
+    "universe": "10+3",
+    "cap": "20",
+    "cost_bp": 5,
+    "rows": 2360,
+    "path": "prototype/cost_paths/10+3/cap20/combined_2015_2026_05bp_decisions.csv",
+    "status": "matched_saved_summary"
+  },
+  {
+    "universe": "10+3",
+    "cap": "20",
+    "cost_bp": 25,
+    "rows": 2360,
+    "path": "prototype/cost_paths/10+3/cap20/combined_2015_2026_25bp_decisions.csv",
+    "status": "matched_saved_summary"
+  },
+  {
+    "universe": "10+3",
+    "cap": "30",
+    "cost_bp": 0,
+    "rows": 2360,
+    "path": "prototype/cost_paths/10+3/cap30/combined_2015_2026_00bp_decisions.csv",
+    "status": "matched_saved_summary"
+  },
+  {
+    "universe": "10+3",
+    "cap": "30",
+    "cost_bp": 5,
+    "rows": 2360,
+    "path": "prototype/cost_paths/10+3/cap30/combined_2015_2026_05bp_decisions.csv",
+    "status": "matched_saved_summary"
+  },
+  {
+    "universe": "10+3",
+    "cap": "30",
+    "cost_bp": 25,
+    "rows": 2360,
+    "path": "prototype/cost_paths/10+3/cap30/combined_2015_2026_25bp_decisions.csv",
+    "status": "matched_saved_summary"
+  },
+  {
+    "universe": "10+3",
+    "cap": "none",
+    "cost_bp": 0,
+    "rows": 2360,
+    "path": "prototype/cost_paths/10+3/no_cap/combined_2015_2026_00bp_decisions.csv",
+    "status": "matched_saved_summary"
+  },
+  {
+    "universe": "10+3",
+    "cap": "none",
+    "cost_bp": 5,
+    "rows": 2360,
+    "path": "prototype/cost_paths/10+3/no_cap/combined_2015_2026_05bp_decisions.csv",
+    "status": "matched_saved_summary"
+  },
+  {
+    "universe": "10+3",
+    "cap": "none",
+    "cost_bp": 25,
+    "rows": 2360,
+    "path": "prototype/cost_paths/10+3/no_cap/combined_2015_2026_25bp_decisions.csv",
+    "status": "matched_saved_summary"
+  }
+]

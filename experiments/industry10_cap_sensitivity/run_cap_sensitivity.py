@@ -104,7 +104,8 @@ def score(state: dict, alpha: float) -> dict:
 
 def run_period(daily_rows: list[dict], forecasts: dict, params: dict,
                assets: tuple[str, ...], period: str, cap: float | None,
-               cost: float, save_path: Path | None = None) -> dict:
+               cost: float, save_path: Path | None = None,
+               policies: tuple[str, ...] = POLICIES) -> dict:
     dates = [row["date"] for row in daily_rows]
     loc = {day:i for i,day in enumerate(dates)}
     returns = np.array([[float(row[a]) for a in assets] for row in daily_rows])
@@ -130,7 +131,7 @@ def run_period(daily_rows: list[dict], forecasts: dict, params: dict,
         if forecasts[a][assets[0]]["exit_date"] != forecasts[b][assets[0]]["execution_date"]:
             raise ValueError("Noncontiguous holdings")
     states = {policy:{"w":np.full(len(assets),1/len(assets)),"net":[],"rf":[],
-                      "turnover":[],"daily_wealth":[1.0]} for policy in POLICIES}
+                      "turnover":[],"daily_wealth":[1.0]} for policy in policies}
     opt = Optimizer(len(assets), params["scenario_count"], params["cvar_alpha"], cap, cost)
     completed=[];bankpos=0;output=[]
     for number,day in enumerate(decisions):

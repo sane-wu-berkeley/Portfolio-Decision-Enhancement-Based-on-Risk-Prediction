@@ -5,7 +5,8 @@ setting and see the recommended weights, the forecasts behind them, and how that
 performed historically against equal weights.
 
 **The app only reads saved results.** It loads the per-date forecasts and per-date backtest
-decisions that the frozen experiments already wrote under `experiments/`. It never refits a
+decisions under `experiments/`, plus independently reproduced cost-specific paths under
+`prototype/cost_paths/`. It never refits a
 forecast model and never re-solves a portfolio, so it starts in a few seconds and always shows
 the same numbers as the report.
 
@@ -24,9 +25,7 @@ Streamlit opens `http://localhost:8501`. To check that the prototype reproduces 
 python prototype/check_prototype.py
 ```
 
-It verifies (1) that compounding the saved five-day net returns reproduces every saved terminal
-wealth for all 20 universe × cap settings and 3 windows, and (2) that re-solving the saved CVaR problem at the first
-decision date on the rebuilt scenario bank gives the saved weights (max difference ≤ 1e-7). Check (2) needs `cvxpy`.
+The check compares compounded wealth with saved summaries for 20 universe and cap combinations. It also checks the continuous cost paths and verifies that predicted 95% CVaR averages the largest 25 losses in 500 scenarios. With CVXPY installed, it re-solves selected first-date portfolios and requires maximum absolute weight differences below 0.001.
 
 ## Inputs
 
@@ -40,13 +39,17 @@ decision date on the rebuilt scenario bank gives the saved weights (max differen
 | Transaction cost | 0, 5, 10, 25 bp per unit of L1 turnover | 10 bp is the base run. |
 | Backtest window | Continuous 2015–Sep 2026, 2015–2025, short 2026 | |
 | Decision date | any saved five-day rebalance date | Defaults to the latest one (2026-09-21). |
+| S&P 500 total-return benchmark | Show or hide an external index comparison | Uses the same saved execution and exit dates; dividends reinvested, with no index fees or trading costs. It is not a portfolio policy or asset-universe choice. |
 
 ## Outputs
 
 * **Historical backtest:** terminal wealth from $1, annualized excess Sharpe, realized 5-day 95% CVaR,
   daily max drawdown and mean turnover, each with its difference from equal weights. A table
   lists every saved policy at the same universe, cap and cost.
-* **Wealth path** of the selected policy and of equal weights.
+* **Wealth path** of the selected policy and of equal weights at the displayed transaction cost.
+  An optional S&P 500 total-return line and its terminal wealth provide an
+  external, gross buy-and-hold reference. The KPI differences continue to use
+  equal weights as the matched policy baseline.
 * **Recommended weights** for the chosen date with the cap and equal weights marked, and a
   per-asset table of the forecast five-day risk and the trailing-mean return input. The weights can be downloaded as CSV.
 * **Predicted portfolio CVaR (95%)**, **expected five-day return** under the trailing-mean assumption,
@@ -71,6 +74,16 @@ policy and date), `test_decision_results.json` or `decision_results.json` (saved
 `cross_asset_10plus3`, `cross_asset_17plus3`), and radii from those folders' `frozen_params.json`.
 See `FROZEN_SETTINGS_AND_RUN.md` for how each was produced.
 
+The optional S&P 500 line reads the frozen `prototype/benchmarks/sp500tr_daily.csv`
+snapshot. Its source, alignment rule and limitations are documented in
+`prototype/benchmarks/README.md`. It does not enter any saved model or policy.
+
+For 0/5/25 bp in the continuous window, `prototype/cost_paths/` contains per-date
+decisions reproduced from the frozen forecast files and the original optimizer.
+`generate_cost_paths.py` records an audit and checks terminal wealth, CVaR, and
+turnover against each existing cost-sensitivity summary before retaining a path.
+The ten-industry 10% cap uses the exact equal-weight identity instead of a new solve.
+
 **Predicted portfolio CVaR.** For the chosen date the app rebuilds the scenario bank exactly as the
 backtests did: the 500 most recent completed joint residual vectors
 `(r − trailing mean) / trailing risk`, scaled by the selected model's saved risk forecast and added to the
@@ -80,9 +93,8 @@ an evaluation of saved weights, not an optimization.
 
 ## Limits you will see in the app
 
-* Weights and wealth paths were saved only for the 10 bp base run. The 0/5/25 bp runs re-optimized
-  at each cost but saved only summary metrics, so the KPI row and policy table change with the cost
-  input while the weights, the wealth path and the per-date turnover stay on the 10 bp path. The app says so on screen.
+* Cost-specific weights and wealth paths are available for the continuous 2015–2026 window
+  for equal weight, trailing, Ridge, and DRO at 0/5/10/25 bp.
 * Cost sensitivity was saved only for equal weight, trailing, Ridge and DRO. Exploratory models fall back to 10 bp with a note.
 * The cost grid was saved only for the continuous 2015–2026 window; other windows show 10 bp.
 * The cluster ("group cap") policies are in the saved files but not exposed, because their 40% cluster cap was often relaxed.
@@ -94,6 +106,6 @@ an evaluation of saved weights, not an optimization.
 |---|---|
 | `app.py` | Streamlit interface |
 | `prototype_data.py` | read-only loaders, input → saved-policy mapping, scenario-bank CVaR |
+| `generate_cost_paths.py` | reproducible cost-path generation and summary checks |
+| `cost_paths/` | audited per-date 0/5/25 bp paths for the continuous window |
 | `check_prototype.py` | consistency checks against saved results |
-| `screenshots/` | screenshots used in the report |
-| `REPORT_SECTION.md` | draft prototype section for the final report |

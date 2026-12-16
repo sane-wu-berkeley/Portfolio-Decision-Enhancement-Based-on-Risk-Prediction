@@ -63,7 +63,8 @@ def score(state: dict, alpha: float, mod) -> dict:
 
 
 def backtest(panel: dict, all_rows: list[dict], params: dict, mod,
-             period: str, cost: float, primary: bool = False) -> dict:
+             period: str, cost: float, primary: bool = False,
+             save_path: Path | None = None) -> dict:
     grouped = mod.read_grouped(all_rows)
     if period == "combined_2015_2026":
         candidates = sorted(d for d in grouped if d >= "2015-01-01")
@@ -154,7 +155,7 @@ def backtest(panel: dict, all_rows: list[dict], params: dict, mod,
             s["net"].append(wealth/before-1)
             s["rf"].append(block_rf)
             s["turnover"].append(turnover)
-            if primary:
+            if primary or save_path is not None:
                 output_rows.append({"period":period,"decision_date":day,"execution_date":execution,
                     "exit_date":exit_date,"policy":policy,"net_five_day_return":s["net"][-1],
                     "turnover_l1":turnover,"group_cap_used":effective_cap if policy.startswith("group") else "",
@@ -164,6 +165,8 @@ def backtest(panel: dict, all_rows: list[dict], params: dict, mod,
     results={p:score(s,params["cvar_alpha"],mod) for p,s in states.items()}
     if primary:
         mod.save_csv(HERE/f"{period}_decisions.csv",output_rows)
+    elif save_path is not None:
+        mod.save_csv(save_path,output_rows)
     return {"period":period,"first_decision":decisions[0],"last_exit":exit_date,
             "decision_count":len(decisions),"cost":cost,"metrics":results,
             "group_cap_relaxations":relaxed if primary else None,

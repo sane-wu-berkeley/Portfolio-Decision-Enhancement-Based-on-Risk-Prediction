@@ -1,6 +1,6 @@
 # Frozen settings and reproduction
 
-Use this sheet to reproduce the **saved final-report analysis**. The project contains several successive experiments; there is no single parameter file that governs every table. This sheet identifies the source for each result and keeps the main ten-industry study distinct from later exploratory extensions. The prototype is outside this workflow.
+Use this sheet to reproduce the **saved final-report analysis**. The project contains several successive experiments; there is no single parameter file that governs every table. This sheet identifies the source for each result and keeps the main ten-industry study distinct from later exploratory extensions. The dashboard reads saved outputs. Its launch and verification steps appear below.
 
 ## What is frozen
 
@@ -21,7 +21,7 @@ Use this sheet to reproduce the **saved final-report analysis**. The project con
 | Main cap/cost | 15% per industry; 10 basis points per unit of L1 turnover |
 | DRO | Euclidean-ground, type-1 Wasserstein radius **0.0001** in the clean rerun; zero radius is nominal CVaR |
 | Selection | Ridge/PCA/radius from pre-2015 validation; LASSO/K-means from training-only CV/silhouette; fixed nonlinear settings inherited from an earlier pilot |
-| Uncertainty | Paired moving-block intervals, 12 portfolio decisions per block, 2,000 draws, seed 42 |
+| Uncertainty | Paired moving-block intervals, 12 portfolio decisions or 60 daily origins per block, 5,000 draws, base seed 20261204 |
 
 The authoritative machine-readable file is [`experiments/clean_re_run/frozen_params.json`](experiments/clean_re_run/frozen_params.json). Its companion SHA-256 file and the input hashes are checked by the evaluation script. The main ten-industry forecast/portfolio results in the consolidated report are from this **clean rerun**, including wealth 3.761 for equal weights and 3.685 for capped nominal Ridge on the continuous 2015–2026 path. The original `risk_forecast_final` pilot instead used Ridge alpha 100 and a separately selected DRO radius; do not substitute its results or settings.
 
@@ -40,11 +40,13 @@ The later 3/5/10-year lookback and 1/2/5/10/15/20/30-day horizon checks are **se
 
 ## Run environment
 
-Run commands from the project root, `/Users/sanewu/Desktop/242/Team5_Portfolio_Project`. The saved virtual environment exists at `.venv/`, and pinned dependencies are in `requirements.lock.txt`. The commands below **write into their own experiment folders and replace those folders' generated outputs**. Use a copy of the project when you want to preserve the exact existing result files byte-for-byte. Do not copy a parameter file between universes.
+Run commands from the extracted project root. The analysis was tested on Python 3.14.6. The commands below **write into their own experiment folders and replace those folders' generated outputs**. Use a copy of the project when you want to preserve the exact existing result files byte-for-byte. Do not copy a parameter file between universes.
 
-The following commands use the installed environment:
+Create an environment on macOS or Linux and check the installed dependencies.
 
 ```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.lock.txt -r prototype/requirements.txt
 .venv/bin/python -V
 .venv/bin/python -m pip check
 ```
@@ -121,4 +123,15 @@ The report source is `outputs/Team5_Final_Consolidated_Report.tex`. It includes 
 tectonic -X compile outputs/Team5_Final_Consolidated_Report.tex --outdir outputs
 ```
 
-The report is an analysis draft until the required interactive prototype is built and documented. The files above provide analysis reproducibility; they are not prototype run instructions.
+## Read the results and launch the prototype
+
+The following commands use the saved forecasts and trades. The first two regenerate the comparison and subgroup tables. The prototype check verifies wealth, scenario tails and selected first-date weights. It does not write new decisions.
+
+```sh
+.venv/bin/python src/compare_weekly_targets.py
+.venv/bin/python experiments/cia_review_refinement/analyze.py
+.venv/bin/python prototype/check_prototype.py
+.venv/bin/python -m streamlit run prototype/app.py
+```
+
+For Table 1, the analysis aligns 2,760 trading dates across ten industries in 2015–2025. It uses 5,000 circular paired resamples of 60-day blocks with seed 20261215. Each block preserves all ten industries. The comparison is exploratory. The existing risk backtest additionally extends through September 2026. See `prototype/README.md` for available settings and saved cost paths.
